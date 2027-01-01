@@ -4,7 +4,7 @@ import { Chess } from 'chess.js'
 import { ArrowRight, ArrowUpRight, Lightbulb, RotateCcw, Swords } from 'lucide-react'
 import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
-import { dailyPuzzle, loadStore, recordPuzzle } from '../lib/store.js'
+import { dailyPuzzle, recordPuzzle } from '../lib/store.js'
 
 export default function Home() {
   const puzzle = useMemo(dailyPuzzle, [])
@@ -13,8 +13,6 @@ export default function Home() {
   const [showHint, setShowHint] = useState(false)
   const [attempts, setAttempts] = useState(0)
   const pGame = useMemo(() => new Chess(pFen), [pFen])
-  const st = loadStore(); const games = st.games || []; const pl = st.puzzleLog || []
-  const solved = pl.filter(x => x.solved).length
   function puzzleMove(m) {
     if (pState === 'solved') return
     const g = new Chess(pFen)
@@ -36,15 +34,11 @@ export default function Home() {
         <div>
           <span className="hero-sticker">Pixel chess · No account</span>
           <h1 className="font-castle mt-3 text-[64px] leading-[0.85] sm:text-[96px] lg:text-[118px]">Think<br/>beyond<br/>the <span className="hero-mark">move.</span></h1>
-          <p className="mt-5 max-w-md text-[17px] font-medium leading-relaxed text-[var(--muted)]">Play, learn and analyze chess in one clean arena. Your games, streaks and library save on this device — nothing to sign up for.</p>
+          <p className="mt-5 max-w-md text-[17px] font-medium leading-relaxed text-[var(--muted)]">Play, learn and analyze chess in one clean arena. No sign-up. Everything saves on this device.</p>
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link to="/play" className="px-btn px-green flex h-14 w-full items-center justify-center gap-2 px-8 text-[15px] sm:w-auto"><Swords size={18}/>Play chess</Link>
             <Link to="/puzzles" className="px-btn px-soft flex h-14 w-full items-center justify-center gap-2 px-8 text-[15px] sm:w-auto">Puzzles<ArrowRight size={17}/></Link>
           </div>
-          {(games.length > 0 || solved > 0) && (
-            <p className="mt-6 font-pixel text-[12px] uppercase tracking-wider text-[var(--muted)]">
-              {games.length} games · {solved} puzzles solved · {(st.lessonsDone||[]).length}/16 lessons
-            </p>)}
         </div>
         <div id="daily" className="board-stage scroll-mt-28">
                     <div className="mb-3 flex items-end justify-between gap-3">
@@ -68,7 +62,6 @@ export default function Home() {
         </div>
       </header>
 
-      <div aria-hidden className="checker-strip" />
       {/* Three doors. That's the whole product. */}
       <nav aria-label="Start" className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
         {paths.map(([num,to,c,t,title,sub],i) => (
@@ -79,21 +72,6 @@ export default function Home() {
           </Link>
         ))}
       </nav>
-
-      {games.length > 0 && (
-        <section className="mt-10">
-          <div className="flex items-end justify-between"><h2 className="font-castle text-4xl leading-none">Recent games</h2>
-          <Link to="/statistics" className="font-pixel py-2 text-[12px] uppercase text-[var(--accent)]">Statistics</Link></div>
-          <div className="mt-3">
-            {games.slice(0,4).map((g,i)=>(
-              <div key={i} className="flex items-center gap-3 border-b border-[var(--line)] py-3.5">
-                <span className={`px-chip px-2.5 py-1 text-[11px] ${g.result==='win'?'px-green':g.result==='loss'?'px-red':'px-soft'}`}>{g.result}</span>
-                <span className="min-w-0 flex-1 truncate font-bold">{g.title||'Game'} <span className="font-semibold text-[var(--muted)]">· {new Date(g.date).toLocaleDateString()}</span></span>
-                {g.pgn && <button className="px-btn px-soft px-4 py-2.5 text-[12px]" onClick={()=>{sessionStorage.setItem('gambitra_review_pgn',g.pgn);location.href='/review'}}>Review</button>}
-              </div>))}
-          </div>
-        </section>
-      )}
     </div>
   )
 }

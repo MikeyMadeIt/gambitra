@@ -478,3 +478,33 @@ button,a.px-btn,a.px-chip{min-width:0;max-width:100%}
   .px-btn{font-size:13px;letter-spacing:.02em}
   .px-chip{font-size:12.5px;letter-spacing:.02em}
 }
+
+/* ===== v7 SIMPLE + VISIBLE — fewer pages, richer surface =====
+   Removed pages: About, standalone Game Review (now Analysis tab),
+   standalone Statistics (now Library progress strip), Home recent-games.
+   Design: deeper arena glow + checker, brass-edged panels, bigger hero. */
+body{background-image:
+  radial-gradient(1100px 600px at 88% -14%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),
+  radial-gradient(760px 480px at -14% 22%,rgba(201,162,39,.14),transparent 60%),
+  radial-gradient(700px 520px at 112% 78%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 62%),
+  repeating-conic-gradient(color-mix(in srgb,var(--ink) 2.4%,transparent) 0% 25%,transparent 0% 50%);
+  background-size:auto,auto,auto,64px 64px;background-attachment:fixed}
+.px-panel,.px-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 94%,#fff),var(--surface));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gold) 45%,transparent),0 2px 4px rgba(0,0,0,.16),0 20px 46px rgba(0,0,0,.2)}
+.dark .px-panel,.dark .px-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 90%,#fff),var(--surface))}
+.top-island{box-shadow:inset 0 1px 0 rgba(227,188,74,.35),0 20px 48px rgba(0,0,0,.48)}
+.hero-ghost{-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 22%,transparent)}
+.door-tile{position:relative;overflow:hidden}
+.door-tile::after{content:"";position:absolute;inset:auto -30px -46px auto;width:150px;height:150px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.16) 0% 25%,transparent 0% 50%);background-size:30px 30px;pointer-events:none}
+.stats-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stats-strip>div{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff),var(--surface));
+  border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gold) 45%,transparent),0 12px 30px rgba(0,0,0,.16)}
+.stats-strip strong{display:block;font-family:var(--font-mono);font-size:30px;line-height:1;color:var(--accent-deep)}
+.dark .stats-strip strong{color:#e3bc4a}
+.stats-strip span{display:block;margin-top:3px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.analysis-tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px;max-width:420px}
+.analysis-tabs button{flex:1;min-height:48px;border-radius:999px;font-family:var(--font-pixel);font-size:13px;text-transform:uppercase;color:var(--muted)}
+.analysis-tabs button.is-active{background:linear-gradient(180deg,#5d9248,#406b32);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+@media(max-width:639px){.stats-strip strong{font-size:24px}.stats-strip span{font-size:10px}}

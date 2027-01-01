@@ -4,7 +4,7 @@ const srv=spawn('npx',['vite','preview','--port','4176','--strictPort'],{cwd:'/h
 await new Promise(r=>setTimeout(r,2500))
 const exe=process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell'
 const browser=await chromium.launch({executablePath:exe,args:['--no-sandbox']})
-const routes=['/','/play','/play?mode=ai','/analysis','/openings','/puzzles','/academy','/review','/library','/statistics','/settings','/about','/privacy','/terms']
+const routes=['/','/play','/play?mode=ai','/analysis','/openings','/puzzles','/academy','/analysis?tab=review','/library','/settings','/privacy','/terms']
 let bad=0
 for(const w of [320,360,390,768,1280]){
  for(const route of routes){

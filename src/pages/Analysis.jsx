@@ -45,7 +45,7 @@ function pvSan(fen, pv) {
   return out.join(' ')
 }
 
-export default function Analysis() {
+function PositionAnalysis() {
   const [params] = useSearchParams()
   const [fen, setFen] = useState(() => params.get('fen') || sessionStorage.getItem('gambitra_analysis_fen') || new Chess().fen())
   const [hist, setHist] = useState([]) // SAN list from startFen
@@ -197,7 +197,7 @@ export default function Analysis() {
             )}
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button variant="soft" onClick={() => { setHist(hist.slice(0, Math.max(0, ply - 1))); setPly(p => Math.max(0, p - 1)) }} disabled={!ply}>Undo</Button>
-              <Link to="/review"><Button variant="blue" className="w-full">Game review</Button></Link>
+              <Link to="/analysis?tab=review"><Button variant="blue" className="w-full">Game review</Button></Link>
             </div>
           </section>
           <section className="px-panel p-4 sm:p-5">
@@ -376,4 +376,22 @@ function guessOpening(sans) {
     ['d4 d5 c4', 'Queen’s Gambit'], ['e4 e6', 'French Defense'], ['e4 c6', 'Caro-Kann Defense'],
     ['d4 d5 Bf4', 'London System'], ['d4 Nf6 c4 g6', 'King’s Indian Defense'], ['e4 e5', 'Open Game'], ['d4', 'Queen’s Pawn Game']]
   return table.find(([p]) => s.startsWith(p))?.[1] || null
+}
+
+export default function Analysis() {
+  const [params, setParams] = useSearchParams()
+  const tab = params.get('tab') === 'review' ? 'review' : 'position'
+  return (
+    <div>
+      <div className="mx-auto w-full max-w-[1180px] px-3.5 pt-5 sm:px-5 sm:pt-6 lg:pt-10">
+        <div className="analysis-tabs" role="tablist" aria-label="Analysis mode">
+          {[['position','Position'],['review','Game review']].map(([v,l]) => (
+            <button key={v} role="tab" aria-selected={tab===v} onClick={() => setParams(v==='review' ? {tab:'review'} : {})}
+              className={tab===v ? 'is-active' : ''}>{l}</button>
+          ))}
+        </div>
+      </div>
+      {tab === 'review' ? <Review /> : <PositionAnalysis />}
+    </div>
+  )
 }

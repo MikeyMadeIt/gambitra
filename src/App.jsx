@@ -1,17 +1,15 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Swords, Puzzle, Sun, Moon, Menu, X, Star, Bot, Users, ChevronRight, HardDrive } from 'lucide-react'
 // Route-level code splitting: first load ships shell + home only; Play,
 // Analysis (Stockfish UI), Study and Personal chunks load on demand.
 const Home = lazy(() => import('./pages/Home.jsx'))
 const Play = lazy(() => import('./pages/Play.jsx'))
 const Analysis = lazy(() => import('./pages/Analysis.jsx'))
-const Review = lazy(() => import('./pages/Analysis.jsx').then(m => ({ default: m.Review })))
 const Openings = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Openings })))
 const Puzzles = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Puzzles })))
 const Academy = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Academy })))
 const Library = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.Library })))
-const Statistics = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.Statistics })))
 const SettingsPage = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.SettingsPage })))
 import { loadStore, saveStore } from './lib/store.js'
 import { PrefsCtx, SCHEMES, GITHUB_URL } from './lib/prefs.js'
@@ -23,8 +21,7 @@ const NAV = [
   ['/', 'wp', 'Home'], ['/play', 'bn', 'Play'],
   ['/analysis', 'wb', 'Analysis'], ['/openings', 'br', 'Openings'],
   ['/puzzles', 'wq', 'Puzzles'], ['/academy', 'bk', 'Academy'],
-  ['/review', 'wn', 'Game Review'], ['/library', 'wr', 'Library'],
-  ['/statistics', 'bq', 'Statistics'], ['/settings', 'bp', 'Settings'],
+  ['/library', 'wr', 'Library'], ['/settings', 'bp', 'Settings'],
 ]
 function Legal({ title, body }) {
   return (<div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-10 lg:pb-16 lg:pt-14">
@@ -38,7 +35,7 @@ function Footer() {
   return (<footer className="px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
     <div className="footer-band mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-4 text-[13px] font-semibold">
       <span className="flex min-w-0 items-center gap-2"><Piece color="b" type="n" className="h-6 w-6"/>Gambitra · Think beyond the move · Local-first</span>
-      <span className="flex flex-wrap gap-x-4 gap-y-1">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[#e3bc4a]">{l}</Link>)}
+      <span className="flex flex-wrap gap-x-4 gap-y-1">{[['/privacy','Privacy'],['/terms','Terms']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[#e3bc4a]">{l}</Link>)}
       <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[#e3bc4a]">GitHub</a></span>
     </div></footer>)
 }
@@ -123,11 +120,10 @@ function Shell() {
           <Route path="/openings" element={<Openings />} />
           <Route path="/puzzles" element={<Puzzles />} />
           <Route path="/academy" element={<Academy />} />
-          <Route path="/review" element={<Review />} />
+          <Route path="/review" element={<Navigate to="/analysis?tab=review" replace />} />
           <Route path="/library" element={<Library />} />
-          <Route path="/statistics" element={<Statistics />} />
+          <Route path="/statistics" element={<Navigate to="/library" replace />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/about" element={<Legal title="About Gambitra" body="Gambitra is a local-first pixel chess arena built to teach why a move is good — not just which move to play. Play the built-in engine or a friend, solve daily puzzles, explore 12 openings, learn in the Academy, and analyze any position with real Stockfish running in your browser. No account, no sign-up: your games, stats, streaks and library are saved on this device. Built in the open on GitHub." />} />
           <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra is local-only. Your preferences, games, puzzle attempts, lessons and library items live in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies. Stockfish analysis runs locally in your browser (engine file is self-hosted with Gambitra). Export a backup or clear everything anytime in Settings → Data." />} />
           <Route path="/terms" element={<Legal title="Terms" body="Gambitra is a free, local-first chess learning arena provided as-is. Your stats and saved data live on your device; export a backup in Settings if you want to keep them. Engine evaluations come from Stockfish (GPL-3.0) running in your browser and are guidance, not guarantees. Do not use engine assistance in rated games elsewhere. Pixel artwork is original or credited in the README." />} />
           <Route path="*" element={<Legal title="Off the board" body="That square does not exist. Head back home and choose a battle." />} />
@@ -137,7 +133,7 @@ function Shell() {
       </div></main>
       <nav className="bottom-nav bottom-dock fixed z-30 lg:hidden" aria-label="Primary">
         <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{borderRadius:12,background:'var(--rail)',color:'var(--rail-ink)'}}>
-          {[['/', 'wp', 'Home'], ['/puzzles', 'wq', 'Puzzles'], ['/play', 'bn', 'Play'], ['/academy', 'bk', 'Learn'], ['/settings', 'bp', 'More']].map(([to, pc, label], i) => i === 2 ? (
+          {[['/', 'wp', 'Home'], ['/puzzles', 'wq', 'Puzzles'], ['/play', 'bn', 'Play'], ['/academy', 'bk', 'Learn'], ['/library', 'wr', 'Library']].map(([to, pc, label], i) => i === 2 ? (
             <NavLink key={to} to={to} aria-label="Play" className="dock-play relative -top-5 mx-auto flex h-16 w-16 items-center justify-center sm:h-[72px] sm:w-[72px]">
               <Piece color="w" type="n" className="h-10 w-10 sm:h-12 sm:w-12" />
             </NavLink>

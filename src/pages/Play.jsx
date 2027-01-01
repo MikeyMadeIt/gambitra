@@ -386,7 +386,7 @@ export default function Play() {
               <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{' · saved to your local stats'}</p>
               <div className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
                 <button onClick={() => newGame()} className="px-btn px-green flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Play again</button>
-                <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/review' }} className="px-btn px-blue flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Analyze game</button>
+                <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/analysis?tab=review' }} className="px-btn px-blue flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Analyze game</button>
                 <Link to="/" className="px-btn px-soft flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Home</Link>
               </div>
             </div>

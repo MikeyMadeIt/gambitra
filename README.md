@@ -2,6 +2,9 @@
 
 Interactive chess platform for playing, learning, practicing, and analyzing chess.
 
+**Simpler + richer (v7.0.0, 2027-01-01):** removed unnecessary pages — About deleted, Game Review is now a tab inside Analysis (`/review` redirects), Statistics merged into Library as a progress strip (`/statistics` redirects), Home recent-games/stats line removed, footer trimmed to Privacy/Terms/GitHub, mobile dock Library instead of More, Settings local-first blurb removed. Core kept: Home, Play, Puzzles, Openings, Academy, Analysis, Library, Settings. Visible design lift: deeper arena glow + checker background, brass-edged gradient panels, stronger hero ghost wordmark, patterned door tiles.
+
+
 **Button-safety fix (v6.1.0, 2027-01-01):** every button audited at 320/360/390/768/1280px across all routes — button text now wraps instead of clipping, long labels shortened, Analysis board controls re-gridded, footer links wrap, chip rows fade to show scroll. Also fixed an Openings page crash (TDZ). QA: `scripts/qa-buttons.mjs` (0 bad pages), `scripts/qa-v61.mjs`.
 
 **Tournament Table (v6.0.0, 2027-01-01):** gameplay screens redesigned — ink-green + bone + brass identity replaces violet/lime candy; classic cream/green board with walnut edge, slim player bars (avatar, name, ELO, captures, big clock), turn status line, Hint/Analyze/Takeback/Draw/Resign action row within thumb reach, move log as a clean White/Black pairs table, lobby rebuilt with mode tiles, opponent cards with ELO, play-as and time-control grids, sticky Start button. Premoves, Stockfish hint, increment clocks and the stronger engine from v5 kept. Local-only, no account.
