@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
-import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy, Globe, Swords, ChevronLeft, Timer, Lock, Music, Volume2, VolumeX, DoorOpen } from 'lucide-react'
+import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy, Swords, ChevronLeft, Timer, Music, Volume2, VolumeX, DoorOpen } from 'lucide-react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import Board from '../components/Board.jsx'
@@ -29,10 +29,10 @@ const fmt = (s) => {
 }
 
 export default function Play() {
-  const { view, setView, profile, openAuth, settings } = usePrefs()
+  const { view, setView, settings } = usePrefs()
   const [params] = useSearchParams()
   const [stage, setStage] = useState('lobby') // lobby | game
-  const [lobbyMode, setLobbyMode] = useState(() => ['ai','local','online'].includes(params.get('mode')) ? params.get('mode') : 'ai')
+  const [lobbyMode, setLobbyMode] = useState(() => ['ai','local'].includes(params.get('mode')) ? params.get('mode') : 'ai')
   const [fen, setFen] = useState(() => new Chess().fen())
   const [mode, setMode] = useState('ai')           // ai | local
   const [playerColor, setPlayerColor] = useState(settings.color === 'b' ? 'b' : 'w')
@@ -60,7 +60,7 @@ export default function Play() {
 
   const finish = useCallback((title, detail, result) => {
     setOver({ title, detail, result }); setStatus(detail)
-    // Counted only with a profile; guest games stay uncounted.
+    // Every finished game counts locally on this device.
     if (!recordedRef.current && result) {
       recordedRef.current = true
       recordGame({ id: Date.now(), title: mode === 'ai' ? `Vs ${LEVELS[level].label} Engine` : 'Local duel', result,
@@ -165,20 +165,20 @@ export default function Play() {
   for (let i = 0; i < history.length; i += 2) pairs.push([history[i], history[i + 1]])
 
 
-  const eloOf = (color) => mode==='ai' ? (color===playerColor ? (profile?'—':'GUEST') : ({casual:'~400',club:'~900',master:'~1600'}[level]||'—')) : '—'
-  const nameOf = (color) => mode==='ai' ? (color===playerColor ? (profile?.name||'YOU') : 'GAMBITRA CPU') : (color==='w'?'WHITE':'BLACK')
+  const eloOf = (color) => mode==='ai' ? (color===playerColor ? 'LOCAL' : ({casual:'~400',club:'~900',master:'~1600'}[level]||'—')) : '—'
+  const nameOf = (color) => mode==='ai' ? (color===playerColor ? 'YOU' : 'GAMBITRA CPU') : (color==='w'?'WHITE':'BLACK')
   const VsPlate = ({ color, caps, adv, flip }) => {
     const active = game.turn()===color && !over
     const low = minutes && clocks[color] < 30
     return (
       <div className={`vs-plate flex min-w-0 flex-1 items-center gap-1.5 p-1.5 min-[420px]:gap-2 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-2 outline-[var(--gold)]':''}`}>
-        <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':profile?'hero':'guest'} className="block h-10 w-10 min-[420px]:h-12 min-[420px]:w-12 sm:h-14 sm:w-14" /></span>
+        <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':'hero'} className="block h-10 w-10 min-[420px]:h-12 min-[420px]:w-12 sm:h-14 sm:w-14" /></span>
         <span className="min-w-0 flex-1">
           <span className={`flex items-center gap-1.5 truncate text-[13px] font-bold uppercase min-[420px]:text-[15px] leading-tight ${flip?'flex-row-reverse':''}`}>
             <Piece color={color} type="k" className="h-5 w-5 shrink-0" />{nameOf(color)}
             {thinking && color!==playerColor && mode==='ai' && <span className="flex gap-0.5">{[0,1,2].map(i=><span key={i} className="think-dot h-1.5 w-1.5 bg-[#e8b93e]" style={{animationDelay:`${i*.18}s`}}/>)}</span>}
           </span>
-          <span className="block font-mono text-base leading-none min-[420px]:text-lg"><span className="text-[#e8b93e]">ELO</span> {eloOf(color)}{adv>0&&<span className="text-[#a3d635]"> +{adv}</span>}</span>
+          <span className="block font-mono text-base leading-none min-[420px]:text-lg">{eloOf(color)==='LOCAL' ? <span className="text-[#a3d635]">LOCAL PLAYER</span> : <><span className="text-[#e8b93e]">ELO</span> {eloOf(color)}</>}{adv>0&&<span className="text-[#a3d635]"> +{adv}</span>}</span>
           <span className={`mt-0.5 flex h-5 items-center overflow-hidden ${flip?'flex-row-reverse':''}`}>
             <span className="flex -space-x-1.5">{caps.map((t,i)=><Piece key={i} color={color==='w'?'b':'w'} type={t} className="h-5 w-5 shrink-0"/>)}</span>
           </span>
@@ -193,7 +193,6 @@ export default function Play() {
   if (stage === 'lobby') {
     const MODES = [
       { id: 'ai', Icon: Bot, piece: ['b','k'], title: 'Vs Computer', sub: 'Three engine personalities. No waiting, instant rematch.', cls: 'px-green', tag: 'GO' },
-      { id: 'online', Icon: Globe, piece: ['w','q'], title: 'Play Online', sub: 'Real opponents, ratings, matchmaking — needs an account.', cls: 'px-blue', tag: 'P7' },
       { id: 'local', Icon: Users, piece: ['b','n'], title: 'Vs Friend', sub: 'Pass-and-play duel on this device.', cls: 'px-orange', tag: '2P' },
     ]
     return (
@@ -201,7 +200,7 @@ export default function Play() {
         <Eyebrow>Play chess</Eyebrow>
         <h1 className="font-castle mt-1 text-[54px] leading-[0.82] sm:text-[84px]">Choose Your Battle</h1>
         <p className="mt-2 max-w-lg text-[15px] font-medium text-[var(--muted)]">Pick a mode, set the terms, then the board appears — like a real game lobby.</p>
-        <div className="mt-5 grid gap-2.5 sm:mt-7 sm:gap-3 md:grid-cols-3" role="group" aria-label="Game mode">
+        <div className="mt-5 grid gap-2.5 sm:mt-7 sm:gap-3 md:grid-cols-2" role="group" aria-label="Game mode">
           {MODES.map(({ id, Icon, piece, title, sub, cls, tag }, i) => (
             <motion.button key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}
               onClick={() => setLobbyMode(id)} aria-pressed={lobbyMode === id}
@@ -212,30 +211,12 @@ export default function Play() {
               </span>
               <span className="font-pixel relative mt-3 block text-[18px] uppercase [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>
               <span className="relative mt-1 block text-[14.5px] font-semibold leading-snug text-white/85">{sub}</span>
-              {id === 'online' && <span className="relative mt-2 flex items-center gap-1 font-pixel text-[12px] uppercase"><Lock size={12} />Account required</span>}
             </motion.button>
           ))}
         </div>
         <motion.section key={lobbyMode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
           className="px-panel mt-4 p-4 sm:p-6">
-          {lobbyMode === 'online' ? (
-            <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
-              <div>
-                <h2 className="font-castle text-5xl leading-[0.9]">{profile ? `Almost there, ${profile.name}.` : 'Online needs an account.'}</h2>
-                <p className="mt-1.5 max-w-md text-sm font-medium leading-relaxed text-[var(--muted)]">
-                  Matchmaking, ratings and cloud games arrive in <strong className="text-[var(--ink)]">Phase 7</strong> with Supabase accounts.
-                  {profile ? ' Your guest profile is saved on this device — it becomes your arena name when accounts open.' : ' Create a guest profile now so your name is ready on day one.'}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-extrabold">
-                  {['Bullet 1+0', 'Blitz 3+2', 'Rapid 10+0', 'Rated ladder'].map(t => <span key={t} className="px-chip px-soft px-3 py-1.5">{t} · soon</span>)}
-                </div>
-              </div>
-              <div className="flex flex-col gap-2.5">
-                {!profile && <Button size="lg" onClick={() => openAuth('signup')}>Sign Up Free</Button>}
-                <Button size="lg" variant="soft" onClick={() => setLobbyMode('ai')}><Bot size={18} />Play Vs Computer instead</Button>
-              </div>
-            </div>
-          ) : (
+          {
             <div className="grid min-w-0 gap-5 lg:grid-cols-[1fr_320px] lg:gap-6">
               <div className="min-w-0">
                 {lobbyMode === 'ai' && <>
@@ -276,18 +257,18 @@ export default function Play() {
               <div className="px-panel flex min-w-0 flex-col justify-end gap-3 p-4 sm:p-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Match summary</p>
                 <p className="text-lg font-black leading-snug">
-                  {lobbyMode === 'ai' ? `${profile?.name || 'You'} (${playerColor === 'w' ? 'White' : 'Black'}) vs ${LEVELS[level].label} Engine` : 'White vs Black · local duel'}
+                  {lobbyMode === 'ai' ? `You (${playerColor === 'w' ? 'White' : 'Black'}) vs ${LEVELS[level].label} Engine` : 'White vs Black · local duel'}
                 </p>
                 <p className="text-sm font-semibold text-[var(--muted)]">{minutes ? `${minutes} minutes each` : 'No clock'} · {view === '3d' ? '3D arena board' : '2D board'}</p>
                 <Segmented label="Board view" value={view} onChange={setView} options={[
                   { value: '2d', label: '2D board', icon: <Square size={15} /> },
                   { value: '3d', label: '3D arena', icon: <Box size={15} /> }]} />
-                <Button size="lg" className="w-full" onClick={() => { setMode(lobbyMode); newGame({ mode: lobbyMode }); setStage('game') }}>
+                <Button size="lg" className="w-full" onClick={() => { setMode(lobbyMode); newGame({ mode: lobbyMode }); setStage('game'); scrollTo({top:0}) }}>
                   <Swords size={19} />Start Game
                 </Button>
               </div>
             </div>
-          )}
+          }
         </motion.section>
         <p className="mt-4 text-center text-[13px] font-semibold text-[var(--muted)]">
           Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio. <Link to="/#daily" className="inline-flex min-h-11 items-center font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
@@ -325,7 +306,7 @@ export default function Play() {
               ))}
               <PixelIcon name={over.result === 'win' ? 'trophy' : over.result === 'loss' ? 'heart' : 'shield'} className="bob mx-auto mb-1 h-14 w-14" />
               <p className="font-castle text-5xl leading-[0.9]">{over.title}</p>
-              <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{profile ? ' · counted in your stats' : ' · guest game, uncounted'}</p>
+              <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{' · saved to your local stats'}</p>
               <div className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
                 <button onClick={() => newGame()} className="px-btn px-green flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Play again</button>
                 <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/review' }} className="px-btn px-blue flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Analyze game</button>

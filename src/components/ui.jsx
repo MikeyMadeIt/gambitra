@@ -16,8 +16,8 @@ export function Button({ variant, size, className, ...props }) {
 }
 export function Segmented({ options, value, onChange, label, className }) {
   return (
-    <div role="group" aria-label={label} className={cn('grid gap-1.5 border-[3px] border-[#171008] bg-black/25 p-1.5', className)}
-      style={{ gridTemplateColumns: `repeat(${options.length},1fr)`, borderRadius: 8 }}>
+    <div role="group" aria-label={label} className={cn('grid gap-1.5 border border-[var(--line)] bg-black/20 p-1.5', className)}
+      style={{ gridTemplateColumns: `repeat(${options.length},1fr)`, borderRadius: 14 }}>
       {options.map(o => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
           className={cn('flex h-12 min-w-0 items-center justify-center gap-1 px-1.5 font-pixel text-[13px] uppercase sm:gap-1.5 sm:px-2 sm:text-[14px]',
@@ -29,5 +29,5 @@ export function Segmented({ options, value, onChange, label, className }) {
   )
 }
 export function Eyebrow({ children, className }) {
-  return <p className={cn('font-display text-[10px] uppercase text-[var(--accent)] [text-shadow:2px_2px_0_rgba(0,0,0,.45)]', className)}>{children}</p>
+  return <p className={cn('font-display text-[10px] uppercase text-[var(--accent)] tracking-[0.14em]', className)}>{children}</p>
 }

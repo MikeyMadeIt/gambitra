@@ -5,9 +5,9 @@ export function loadStore() {
 }
 export function saveStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch {} }
 export function patchStore(patch){ const s=loadStore(); Object.assign(s, typeof patch==='function'?patch(s):patch); saveStore(s); return s }
-// Personal records: only written when a profile exists (guest play is uncounted).
-export function recordGame(rec){ const s=loadStore(); if(!s.profile) return false; s.games=[rec,...(s.games||[])].slice(0,100); saveStore(s); return true }
-export function recordPuzzle(rec){ const s=loadStore(); if(!s.profile) return false; s.puzzleLog=[rec,...(s.puzzleLog||[])].slice(0,200); saveStore(s); return true }
+// Local-only records: everything counts on this device, no account needed.
+export function recordGame(rec){ const s=loadStore(); s.games=[rec,...(s.games||[])].slice(0,100); saveStore(s); return true }
+export function recordPuzzle(rec){ const s=loadStore(); s.puzzleLog=[rec,...(s.puzzleLog||[])].slice(0,200); saveStore(s); return true }
 export function toast(msg){ window.dispatchEvent(new CustomEvent('gambitra-toast',{detail:msg})) }
 // Daily puzzles: verified mate-in-1 positions (solution SAN checked in QA script)
 export const PUZZLES = [

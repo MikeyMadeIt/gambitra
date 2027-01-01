@@ -47,7 +47,6 @@ function pvSan(fen, pv) {
 
 export default function Analysis() {
   const [params] = useSearchParams()
-  const { profile, openAuth } = usePrefs()
   const [fen, setFen] = useState(() => params.get('fen') || sessionStorage.getItem('gambitra_analysis_fen') || new Chess().fen())
   const [hist, setHist] = useState([]) // SAN list from startFen
   const [startFen, setStartFen] = useState(fen)
@@ -120,7 +119,6 @@ export default function Analysis() {
     else { if (arrowFrom !== sq) setArrows(a => [...a, [arrowFrom, sq]]); setArrowFrom(null) }
   }
   function savePosition() {
-    if (!profile) { openAuth('signup'); return }
     patchStore(s => ({ library: [{ id: Date.now(), kind: 'position', title: 'Position ' + new Date().toLocaleDateString(), fen: curFen, date: Date.now() }, ...(s.library || [])] }))
     toast('Saved to Library')
   }
@@ -227,7 +225,6 @@ export default function Analysis() {
 }
 
 export function Review() {
-  const { profile, openAuth } = usePrefs()
   const [pgn, setPgn] = useState(() => sessionStorage.getItem('gambitra_review_pgn') || '')
   const [parsed, setParsed] = useState(() => { const p = sessionStorage.getItem('gambitra_review_pgn'); return p ? parseGame(p) : null })
   const [ply, setPly] = useState(0)
@@ -260,7 +257,7 @@ export function Review() {
         setEvals([...ev]); setBests([...bs])
       }
       toast('Review complete')
-    } catch (e) { if (e.name !== 'AbortError') setErr('Stockfish could not load — no fake review shown. Retry when online.') }
+    } catch (e) { if (e.name !== 'AbortError') setErr('Stockfish could not load — no fake review shown. Check your connection and retry.') }
     setProgress(null)
   }
   const rows = parsed ? parsed.hist.map((m, i) => {
@@ -295,14 +292,13 @@ export function Review() {
             </label>
             <Button variant="soft" className="flex-1" onClick={() => { const sample = '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 Nxe4 8. O-O Nxc3 9. bxc3 Bxc3 10. Qb3 Bxa1 11. Bxf7+ Kf8 12. Bg5 Ne7 13. Ne5 Bxd4 14. Bg6 d5 15. Qf3+ Bf5 16. Bxf5 Bxe5 17. Be6+ Bf6 18. Bxf6 gxf6 19. Qxf6+ Ke8 20. Qf7#'; setPgn(sample); load(sample) }}>Sample game</Button>
           </div>
-          {profile && games.length > 0 && <>
+          {games.length > 0 && <>
             <p className="mb-2 mt-5 text-[12px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Your recent games</p>
             <div className="space-y-2">{games.slice(0, 5).map((g, i) => (
               <button key={i} onClick={() => g.pgn && load(g.pgn)} className="px-bar px-blue flex min-h-14 w-full items-center gap-3 px-3.5 py-2.5 text-left sm:px-4">
                 <PixelIcon name="sword" className="h-7 w-7" /><span className="flex-1 font-semibold">{g.title || 'Game'} · {g.result}</span><span className="text-sm opacity-80">{new Date(g.date).toLocaleDateString()}</span>
               </button>))}</div>
           </>}
-          {!profile && <p className="mt-4 text-sm font-semibold text-[var(--muted)]">Guest reviews work but are not saved or counted. <button className="inline-flex min-h-11 items-center font-extrabold text-[var(--accent)] underline" onClick={() => openAuth('signup')}>Create a profile</button> to keep recent games.</p>}
         </section>
       )}
       {parsed && (
@@ -350,8 +346,7 @@ export function Review() {
                 <Button onClick={reviewAll} disabled={!!progress}><Play size={15} />{evals.length ? 'Re-run review' : 'Run Stockfish review'}</Button>
                 <Button variant="danger" onClick={() => { abortRef.current?.abort(); stopEngine(); setProgress(null) }} disabled={!progress}>Stop</Button>
                 <Button variant="orange" onClick={() => {
-                  if (!profile) { openAuth('signup'); return }
-                  patchStore(s => ({ library: [{ id: Date.now(), kind: 'game', title: 'Reviewed game', pgn, result: parsed.headers.Result || '*', date: Date.now() }, ...(s.library || [])] }))
+                                patchStore(s => ({ library: [{ id: Date.now(), kind: 'game', title: 'Reviewed game', pgn, result: parsed.headers.Result || '*', date: Date.now() }, ...(s.library || [])] }))
                   toast('Review saved to Library')
                 }}><Save size={15} />Save review</Button>
                 <Button variant="blue" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', curFen); location.href = '/analysis' }}>Open in Analysis</Button>

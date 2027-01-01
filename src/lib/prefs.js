@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-export const PrefsCtx = createContext({ scheme: 'volt', setScheme: () => {}, view: '2d', setView: () => {}, theme: 'dark', toggleTheme: () => {}, profile: null, setProfile: () => {}, openAuth: () => {}, settings:{}, setSettings:()=>{} })
+export const PrefsCtx = createContext({ scheme: 'volt', setScheme: () => {}, view: '2d', setView: () => {}, theme: 'dark', toggleTheme: () => {}, settings:{}, setSettings:()=>{} })
 export const usePrefs = () => useContext(PrefsCtx)
 export const SCHEMES = [
   { id: 'volt', label: 'Arena Green', note: 'Charcoal + chess green', sw: ['#eeeed2', '#769656', '#81b64c'] },

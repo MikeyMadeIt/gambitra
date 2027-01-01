@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Search, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, SkipForward, Check, X, Heart, Play, Lock, Flame } from 'lucide-react'
+import { Search, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, SkipForward, Check, X, Heart, Play, Flame } from 'lucide-react'
 import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import PixelIcon from '../components/PixelIcon.jsx'
@@ -20,7 +20,6 @@ export function Openings() {
   const [q, setQ] = useState(''), [cat, setCat] = useState('All')
   const [sel, setSel] = useState(null), [ply, setPly] = useState(0), [alt, setAlt] = useState(false)
   const [quiz, setQuiz] = useState(null)
-  const { profile, openAuth } = usePrefs()
   const list = OPENINGS.filter(o => (cat === 'All' || o.cat === cat) && (o.name + o.eco).toLowerCase().includes(q.toLowerCase()))
   const line = sel ? (alt ? sel.alt : sel.line) : []
   const game = useMemo(() => sel ? fenAfter(line, ply) : new Chess(), [sel, alt, ply])
@@ -104,7 +103,6 @@ export function Openings() {
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <Button onClick={() => {
-                    if (!profile) { openAuth('signup'); return }
                     patchStore(s => ({ library: [{ id: Date.now(), kind: 'opening', title: sel.name, openingId: sel.id, date: Date.now() }, ...(s.library || [])] }))
                     toast('Saved to Library')
                   }}><Heart size={15} />Save to Library</Button>
@@ -127,7 +125,6 @@ export function Openings() {
 
 export function Puzzles() {
   const [params] = useSearchParams()
-  const { profile, openAuth } = usePrefs()
   const [cat, setCat] = useState(params.get('cat') || 'All'), [diff, setDiff] = useState('All')
   const pool = PUZZLE_SET.filter(p => (cat === 'All' || p.cat === cat) && (diff === 'All' || p.diff === diff))
   const [idx, setIdx] = useState(0)
@@ -177,11 +174,11 @@ export function Puzzles() {
       <Eyebrow>Tactical Puzzles</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Train Your Tactics</h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {profile ? <>
+        <>
           <span className="px-chip px-gold flex items-center gap-1.5 px-3 py-2 text-[13px]"><Flame size={14} />Solved {solved}</span>
           <span className="px-chip px-soft px-3 py-2 text-[13px]">Accuracy {accuracy == null ? '—' : accuracy + '%'}</span>
           <span className="px-chip px-soft px-3 py-2 text-[13px]">Attempts {log.length}</span>
-        </> : <span className="px-chip px-soft flex flex-wrap items-center gap-1.5 px-3 py-2 text-[13px]"><Lock size={13} />Guest puzzles uncounted —<button className="inline-flex min-h-8 items-center font-extrabold underline" onClick={() => openAuth('signup')}>create a profile</button>to track streaks</span>}
+        </>
       </div>
       <div className="chip-row mt-4" role="group" aria-label="Puzzle category">
         {PUZZLE_CATS.map(c => <button key={c} onClick={() => { setCat(c); setIdx(0) }} aria-pressed={cat === c} className={`px-chip px-3 py-2 text-[12px] ${cat === c ? 'px-gold' : 'px-soft'}`}>{c}</button>)}
@@ -209,7 +206,7 @@ export function Puzzles() {
                 <Button variant="blue" onClick={giveUp} disabled={state !== 'open'}>Show solution</Button>
                 <Button onClick={() => setIdx(i => i + 1)}><SkipForward size={15} />{state === 'solved' || state === 'shown' ? 'Next puzzle' : 'Skip'}</Button>
               </div>
-              <p className="mt-3 text-sm font-semibold text-[var(--muted)]">Puzzle {(idx % pool.length) + 1} of {pool.length} in this filter · score: {state === 'solved' ? (tries === 0 ? '+10' : '+5') : '—'}{profile ? '' : ' (guest, uncounted)'}</p>
+              <p className="mt-3 text-sm font-semibold text-[var(--muted)]">Puzzle {(idx % pool.length) + 1} of {pool.length} in this filter · score: {state === 'solved' ? (tries === 0 ? '+10' : '+5') : '—'}{' · counted locally'}</p>
             </section>
             <section className="px-panel p-4 sm:p-5">
               <p className="font-display text-[11px]">HOW TO SOLVE</p>
@@ -227,7 +224,6 @@ export function Puzzles() {
 }
 
 export function Academy() {
-  const { profile, openAuth } = usePrefs()
   const [path, setPath] = useState('All')
   const [sel, setSel] = useState(null), [ply, setPly] = useState(0), [picked, setPicked] = useState(null)
   const done = loadStore().lessonsDone || []
@@ -240,7 +236,6 @@ export function Academy() {
   }, [sel, ply])
   function open(l) { setSel(l); setPly(0); setPicked(null); scrollTo({ top: 0, behavior: 'smooth' }) }
   function complete() {
-    if (!profile) { openAuth('signup'); return }
     patchStore(s => ({ lessonsDone: [...new Set([...(s.lessonsDone || []), sel.id])] }))
     sfx.win(); toast('Lesson complete')
   }
@@ -250,8 +245,8 @@ export function Academy() {
       <Eyebrow>Chess Academy</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Learn Chess. Master the Board.</h1>
       <p className="mt-1 font-semibold text-[var(--muted)]">
-        {profile ? `${done.length} / ${LESSONS.length} lessons completed.` : 'Guest lessons are not counted — create a profile to track progress.'}
-        {done.length > 0 && profile && <> <button className="font-extrabold text-[var(--accent)] underline" onClick={() => { const l = LESSONS.find(x => !done.includes(x.id)); if (l) open(l) }}>Continue learning</button></>}
+        {`${done.length} / ${LESSONS.length} lessons completed on this device.`}
+        {done.length > 0 && <> <button className="font-extrabold text-[var(--accent)] underline" onClick={() => { const l = LESSONS.find(x => !done.includes(x.id)); if (l) open(l) }}>Continue learning</button></>}
       </p>
       {!sel && <>
         <div className="chip-row mt-4" role="group" aria-label="Learning path">
@@ -262,14 +257,14 @@ export function Academy() {
             <article key={l.id} className="px-panel flex flex-col p-4 sm:p-5">
               <span className="flex items-start justify-between">
                 <Piece color={l.piece[0]} type={l.piece[1]} className="h-11 w-11 sm:h-14 sm:w-14" />
-                {done.includes(l.id) && profile
+                {done.includes(l.id)
                   ? <span className="px-chip px-green flex items-center gap-1 px-2.5 py-1 text-[12px]"><Check size={13} />Done</span>
                   : <span className="px-chip px-soft px-2.5 py-1 text-[12px]">{l.mins} min</span>}
               </span>
               <h2 className="font-pixel mt-2 text-[17px] uppercase">{l.title}</h2>
               <p className="text-[13px] font-extrabold uppercase tracking-wider text-[var(--muted)]">{l.path} · {l.cat}</p>
               <p className="mt-1 line-clamp-3 flex-1 font-medium text-[var(--muted)]">{l.body}</p>
-              <button onClick={() => open(l)} className="px-btn px-green mt-3 flex h-12 items-center justify-center text-[14px]">{done.includes(l.id) && profile ? 'Review lesson' : 'Start lesson'}</button>
+              <button onClick={() => open(l)} className="px-btn px-green mt-3 flex h-12 items-center justify-center text-[14px]">{done.includes(l.id) ? 'Review lesson' : 'Start lesson'}</button>
             </article>
           ))}
         </div>
@@ -306,11 +301,10 @@ export function Academy() {
                 </div>
                 {picked != null && <p className="mt-2 font-medium">{sel.quiz.why}</p>}
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <Button onClick={complete} disabled={picked == null}><Check size={15} />{profile && done.includes(sel.id) ? 'Completed ✓' : 'Complete lesson'}</Button>
+                  <Button onClick={complete} disabled={picked == null}><Check size={15} />{done.includes(sel.id) ? 'Completed ✓' : 'Complete lesson'}</Button>
                   {next ? <Button variant="blue" onClick={() => open(next)}>Next: {next.title}</Button>
                     : <Link to="/puzzles"><Button variant="blue" className="w-full">Train puzzles</Button></Link>}
                 </div>
-                {!profile && <p className="mt-2 text-sm font-semibold text-[var(--muted)]">Completion counts only with a profile.</p>}
               </section>
             </aside>
           </div>

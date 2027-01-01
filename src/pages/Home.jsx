@@ -2,18 +2,16 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { motion } from 'motion/react'
-import { Bot, Puzzle, BookOpen, Swords, Lightbulb, ArrowRight, LineChart, GraduationCap, Users, Globe, Flame, Lock } from 'lucide-react'
+import { Bot, Puzzle, Swords, Lightbulb, ArrowRight, LineChart, Users, Flame, HardDrive } from 'lucide-react'
 import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
-import { usePrefs } from '../lib/prefs.js'
-import { dailyPuzzle, loadStore } from '../lib/store.js'
+import { dailyPuzzle, loadStore, recordPuzzle } from '../lib/store.js'
 import PixelIcon from '../components/PixelIcon.jsx'
 
 // Marquee: a shuffled parade of black/white pieces (seeded so it is stable per load)
 const MARQUEE = ['wq','bn','wr','bp','wk','bb','wn','bq','wp','br','wb','bk','wn','bp','wq','bn','wr','bb','wp','bk','wb','bq','wk','br']
 export default function Home() {
-  const { openAuth, profile } = usePrefs()
   const puzzle = useMemo(dailyPuzzle, [])
   const [pFen, setPFen] = useState(puzzle.fen)
   const [pState, setPState] = useState('open')
@@ -26,7 +24,7 @@ export default function Home() {
     try { g.move({ ...m, promotion: m.promotion || 'q' }) } catch { return }
     setAttempts(a => a + 1)
     setPFen(g.fen())
-    if (g.isCheckmate()) setPState('solved') // guest solve uncounted: streaks/stats need an account
+    if (g.isCheckmate()) { setPState('solved'); recordPuzzle({ id:'daily-'+puzzle.date, category:'Daily', solved:true, tries:attempts+1, date:Date.now() }) }
     else { setPState('wrong'); setTimeout(() => { setPFen(puzzle.fen); setPState('open') }, 1100) }
   }
   const modes = [
@@ -52,7 +50,7 @@ export default function Home() {
         <Piece color="w" type="q" className="floaty pointer-events-none absolute right-1 top-20 h-16 w-16 opacity-25 md:hidden" />
         <div className="relative max-w-xl">
           <p className="px-chip px-orange inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px]">
-            <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
+            <Flame size={13} /> The local chess arena
           </p>
           <h1 className="font-castle mt-3 text-[58px] sm:mt-4 leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:3px_3px_0_rgba(0,0,0,.45)]">Purpose.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
@@ -60,13 +58,11 @@ export default function Home() {
           </p>
           <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link to="/play" className="w-full sm:w-auto"><Button size="lg" className="w-full sm:min-w-44"><Swords size={19} />Start Playing</Button></Link>
-            {profile
-              ? <a href="#daily" className="w-full sm:w-auto"><Button size="lg" variant="soft" className="w-full sm:w-auto"><Puzzle size={18} />Daily puzzle</Button></a>
-              : <Link to="/academy" className="w-full sm:w-auto"><Button size="lg" variant="blue" className="w-full sm:w-auto">Explore Chess</Button></Link>}
+            <a href="#daily" className="w-full sm:w-auto"><Button size="lg" variant="soft" className="w-full sm:w-auto"><Puzzle size={18} />Daily puzzle</Button></a>
           </div>
           <p className="mt-4 flex max-w-md items-start gap-2 text-[13px] font-semibold leading-relaxed text-[var(--muted)]">
-            <Lock size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" />
-            Guest play is free and uncounted. Stats, saved games, and analysis unlock with an account — real accounts arrive in Phase 7.
+            <HardDrive size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" />
+            No account. No sign-up. Your games, stats, streaks and library save automatically on this device.
           </p>
         </div>
         <div aria-hidden className="relative mt-9 overflow-hidden sm:mt-12 border-y-[3px] border-[#171008] bg-black/20 py-3"
@@ -120,7 +116,7 @@ export default function Home() {
             </button>
           </div>
           <p className="mt-2.5 text-[13px] font-semibold text-[var(--muted)]">
-            {pState === 'solved' ? `Solved in ${attempts} ${attempts === 1 ? 'try' : 'tries'} — guest solves are not counted.` : attempts ? `${attempts} ${attempts === 1 ? 'try' : 'tries'} so far. One move mates.` : 'One move mates. Tap a piece to see its legal squares.'}
+            {pState === 'solved' ? `Solved in ${attempts} ${attempts === 1 ? 'try' : 'tries'} — counted in your local stats.` : attempts ? `${attempts} ${attempts === 1 ? 'try' : 'tries'} so far. One move mates.` : 'One move mates. Tap a piece to see its legal squares.'}
           </p>
           {showHint && <p className="px-panel mt-2 max-w-[480px] px-4 py-3 text-[15px] font-medium">{puzzle.hint}</p>}
         </div>
@@ -151,7 +147,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Explore + (profile only) progress & recent */}
+      {/* Explore + local progress & recent */}
       <section className="mt-10 sm:mt-14">
         <Eyebrow>Explore Gambitra</Eyebrow>
         <h2 className="font-castle mt-1 text-5xl leading-[0.9]">One arena, every tool.</h2>
@@ -163,7 +159,7 @@ export default function Home() {
             </Link>))}
         </div>
       </section>
-      {profile && (() => { const st = loadStore(); const games = st.games || []; const pl = st.puzzleLog || []
+      {(() => { const st = loadStore(); const games = st.games || []; const pl = st.puzzleLog || []
         const solved = pl.filter(x=>x.solved).length
         return (<section className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-2 lg:gap-6">
           <div>
@@ -180,7 +176,7 @@ export default function Home() {
           <div>
             <Eyebrow>Recent games</Eyebrow>
             <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Review and grow.</h2>
-            {games.length === 0 ? <p className="px-panel mt-4 p-5 font-semibold">No counted games yet — finish one vs Computer and it lands here.</p> :
+            {games.length === 0 ? <p className="px-panel mt-4 p-5 font-semibold">No games yet — finish one vs Computer and it lands here automatically.</p> :
               <div className="mt-4 space-y-2">{games.slice(0,5).map((g,i)=>(
                 <div key={i} className="px-panel flex items-center gap-3 px-4 py-3">
                   <PixelIcon name={g.result==='win'?'trophy':g.result==='loss'?'heart':'shield'} className="h-8 w-8 shrink-0" />

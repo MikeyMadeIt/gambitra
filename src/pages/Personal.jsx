@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, Trash2, Lock, Download, Upload, Sun, Moon, Box, Square, Volume2, VolumeX, Music } from 'lucide-react'
+import { Search, Trash2, Download, Upload, Sun, Moon, Box, Square, Volume2, VolumeX, Music } from 'lucide-react'
 import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import PixelIcon from '../components/PixelIcon.jsx'
@@ -10,24 +10,10 @@ import { loadStore, patchStore, saveStore, toast } from '../lib/store.js'
 import { usePrefs, SCHEMES } from '../lib/prefs.js'
 import SchemePicker from '../components/SchemePicker.jsx'
 
-function Gate({ what }) {
-  const { openAuth } = usePrefs()
-  return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-10 text-center lg:pb-16 lg:pt-14">
-      <PixelIcon name="key" className="mx-auto h-16 w-16 sm:h-20 sm:w-20" />
-      <h1 className="font-castle mt-2 text-6xl">{what} needs a profile</h1>
-      <p className="mx-auto mt-2 max-w-md font-medium text-[var(--muted)]">Guests play free, but {what.toLowerCase()} is only counted and shown for players with a profile. Real cloud accounts arrive in Phase 7 (Supabase); a guest profile keeps your data on this device.</p>
-      <Button size="lg" className="mt-5 w-full sm:w-auto" onClick={() => openAuth('signup')}>Create guest profile</Button>
-    </div>
-  )
-}
-
 export function Library() {
-  const { profile } = usePrefs()
   const nav = useNavigate()
   const [q, setQ] = useState(''), [filter, setFilter] = useState('all'), [sort, setSort] = useState('new')
   const [note, setNote] = useState(''), [tick, setTick] = useState(0)
-  if (!profile) return <Gate what="Your library" />
   const store = loadStore()
   const items = [...(store.library || []), ...(store.games || []).map(g => ({ ...g, kind: 'game', title: g.title || 'Played game' }))]
     .filter(x => (filter === 'all' || x.kind === filter) && (x.title || '').toLowerCase().includes(q.toLowerCase()))
@@ -54,7 +40,7 @@ export function Library() {
         <div className="px-panel mt-5 p-5 text-center sm:mt-6 sm:p-8">
           <PixelIcon name="book" className="mx-auto h-16 w-16" />
           <p className="mt-2 font-bold">Nothing saved here yet.</p>
-          <p className="font-medium text-[var(--muted)]">Save positions from Analysis, openings from the Explorer, or finish a game while signed in.</p>
+          <p className="font-medium text-[var(--muted)]">Save positions from Analysis, openings from the Explorer, or finish a game — everything saves locally, no account needed.</p>
           <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
             <Link to="/analysis" className="w-full sm:w-auto"><Button className="w-full">Analysis Studio</Button></Link>
             <Link to="/openings" className="w-full sm:w-auto"><Button variant="blue" className="w-full">Opening Explorer</Button></Link>
@@ -92,8 +78,6 @@ export function Library() {
 }
 
 export function Statistics() {
-  const { profile } = usePrefs()
-  if (!profile) return <Gate what="Statistics" />
   const s = loadStore()
   const games = s.games || [], puzzles = s.puzzleLog || [], lessons = s.lessonsDone || []
   const wins = games.filter(g => g.result === 'win').length
@@ -118,7 +102,7 @@ export function Statistics() {
     <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Statistics</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Your Numbers, Honestly</h1>
-      <p className="mt-1 font-semibold text-[var(--muted)]">Counted only from games, puzzles and lessons finished with your profile on this device. No rating is shown — Gambitra has no rated ladder yet.</p>
+      <p className="mt-1 font-semibold text-[var(--muted)]">Counted from every game, puzzle and lesson you finish on this device. No account, no rating ladder — just your real local numbers.</p>
       <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
         {cards.map(([label, value, icon]) => (
           <div key={label} className="px-panel p-3 text-center last:col-span-2 sm:p-4 sm:last:col-span-1">
@@ -160,7 +144,7 @@ export function Statistics() {
 }
 
 export function SettingsPage() {
-  const { scheme, setScheme, view, setView, theme, toggleTheme, profile, setProfile, openAuth, settings, setSettings } = usePrefs()
+  const { scheme, setScheme, view, setView, theme, toggleTheme, settings, setSettings } = usePrefs()
   const set = (k, v) => setSettings({ ...settings, [k]: v })
   const Toggle = ({ k, label, icon }) => (
     <button onClick={() => set(k, settings[k] === false ? true : false)} aria-pressed={settings[k] !== false}
@@ -198,15 +182,8 @@ export function SettingsPage() {
             options={[{ value: 'w', label: 'White' }, { value: 'random', label: 'Random' }, { value: 'b', label: 'Black' }]} />
         </section>
         <section className="px-panel p-4 sm:p-6">
-          <p className="mb-3 font-display text-[11px]">ACCOUNT</p>
-          {profile ? <>
-            <p className="flex items-center gap-3 text-lg font-extrabold"><span className="flex h-11 w-11 items-center justify-center border-[3px] border-[#171008] bg-[#69b93e] font-pixel text-white">{profile.name.slice(0, 1).toUpperCase()}</span>{profile.name}</p>
-            <p className="mt-1 font-medium text-[var(--muted)]">Guest profile on this device. Username/email/password accounts, online play and cloud sync arrive in Phase 7 (Supabase) — nothing is uploaded today.</p>
-            <Button variant="danger" className="mt-3 w-full sm:w-auto" onClick={() => { setProfile(null); toast('Profile removed from this device') }}>Remove profile</Button>
-          </> : <>
-            <p className="font-medium text-[var(--muted)]">No profile yet — guest games, puzzles and lessons are uncounted.</p>
-            <Button className="mt-3 w-full sm:w-auto" onClick={() => openAuth('signup')}>Sign up free</Button>
-          </>}
+          <p className="mb-3 font-display text-[11px]">LOCAL-FIRST</p>
+          <p className="font-medium text-[var(--muted)]">No account, no sign-up, nothing uploaded. Your games, stats, streaks, lessons and library live in this browser on this device. Export a backup below before switching devices or clearing browser data.</p>
         </section>
         <section className="px-panel p-4 sm:p-6">
           <p className="mb-3 font-display text-[11px]">DATA</p>
@@ -231,7 +208,7 @@ export function SettingsPage() {
               if (confirm('Clear all Gambitra data on this device? This cannot be undone.')) { localStorage.removeItem('gambitra_v1'); toast('Local data cleared'); setTimeout(() => location.reload(), 600) }
             }}><Trash2 size={15} />Clear local data</Button>
           </div>
-          <p className="mt-3 text-sm font-medium text-[var(--muted)]">Account deletion will live here once real accounts exist (Phase 7). Today, clearing local data removes everything.</p>
+          <p className="mt-3 text-sm font-medium text-[var(--muted)]">Clearing local data removes everything Gambitra saved on this device.</p>
         </section>
       </div>
     </div>

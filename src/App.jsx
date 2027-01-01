@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
-import { Swords, Puzzle, Sun, Moon, Menu, X, Star, LogIn, UserPlus, Globe, Bot, Users, ChevronRight } from 'lucide-react'
+import { Swords, Puzzle, Sun, Moon, Menu, X, Star, Bot, Users, ChevronRight, HardDrive } from 'lucide-react'
 // Route-level code splitting: first load ships shell + home only; Play,
 // Analysis (Stockfish UI), Study and Personal chunks load on demand.
 const Home = lazy(() => import('./pages/Home.jsx'))
@@ -27,52 +27,6 @@ const NAV = [
   ['/review', 'wn', 'Game Review'], ['/library', 'wr', 'Library'],
   ['/statistics', 'bq', 'Statistics'], ['/settings', 'bp', 'Settings'],
 ]
-function AuthModal({ mode, setMode, close, profile, setProfile }) {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [err, setErr] = useState('')
-  const nav = useNavigate()
-  function guest(e) {
-    e.preventDefault()
-    const n = name.trim()
-    if (n.length < 3) { setErr('Pick a username with at least 3 characters.'); return }
-    setProfile({ name: n, guest: true })
-    close(); nav('/play?mode=online')
-  }
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={mode === 'signup' ? 'Sign up' : 'Log in'} onClick={close}>
-      <div className="auth-sheet page-in px-panel w-full max-w-md p-5 sm:p-6" onClick={e => e.stopPropagation()}>
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span>
-            <div><h2 className="font-castle text-4xl leading-[0.9]">{mode === 'signup' ? 'Join Gambitra' : 'Welcome back'}</h2>
-            <p className="text-[13px] font-semibold text-[var(--muted)]">Think beyond the move.</p></div>
-          </div>
-          <button onClick={close} aria-label="Close" className="px-chip px-red flex h-11 w-11 shrink-0 items-center justify-center"><X size={17} /></button>
-        </div>
-        <div className="mt-5 grid grid-cols-2 gap-1.5 border-[3px] border-[#171008] bg-black/25 p-1.5" style={{borderRadius:8}} role="group" aria-label="Auth mode">
-          {[['signup', 'Sign up'], ['login', 'Log in']].map(([m, label]) => (
-            <button key={m} onClick={() => { setMode(m); setErr('') }} aria-pressed={mode === m}
-              className={`h-11 font-pixel text-[14px] uppercase ${mode === m ? 'px-chip px-gold' : 'text-[var(--muted)]'}`}>{label}</button>
-          ))}
-        </div>
-        <form onSubmit={guest} className="mt-4 space-y-3">
-          <label className="block"><span className="mb-1 block text-[13px] font-extrabold">Username</span>
-            <input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. KnightRiderPH" autoComplete="username"
-              className="px-input h-12 w-full px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
-          <label className="block"><span className="mb-1 block text-[13px] font-extrabold">Email <span className="font-semibold text-[var(--muted)]">(for Phase 7 accounts)</span></span>
-            <input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="you@example.com" autoComplete="email"
-              className="px-input h-12 w-full px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
-          {err && <p className="text-sm font-bold text-[#fb7185]" role="alert">{err}</p>}
-          <Button type="submit" size="lg" className="w-full">{mode === 'signup' ? <><UserPlus size={18} />Create guest profile</> : <><LogIn size={18} />Continue as guest</>}</Button>
-        </form>
-        <p className="mt-4 border-[3px] border-[#171008] bg-black/20 px-4 py-3 text-[14px] font-semibold leading-relaxed text-[var(--muted)]" style={{borderRadius:8}}>
-          Honest bit: real accounts, online matchmaking and cloud sync land in <strong className="text-[var(--ink)]">Phase 7 (Supabase)</strong>. Today this saves a guest profile on your device only — no password, nothing uploaded, and guest games are not counted until real accounts open.
-        </p>
-      </div>
-    </div>
-  )
-}
 function Legal({ title, body }) {
   return (<div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-10 lg:pb-16 lg:pt-14">
     <Piece color="b" type="n" className="bob h-16 w-16 sm:h-24 sm:w-24" />
@@ -94,11 +48,11 @@ function Footer() {
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex min-h-12 items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
-        {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=online', 'Play Online'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle']])}
+        {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle'], ['/statistics', 'Statistics']])}
         {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy'], ['/review', 'Game Review'], ['/library', 'Library'], ['/statistics', 'Statistics'], ['/about','About'], ['/privacy', 'Privacy'], ['/terms', 'Terms']])}
       </div>
       <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
-        <span>© 2027 Gambitra · Guest play is uncounted — stats need an account</span>
+        <span>© 2027 Gambitra · Local-first — your games and stats stay on this device</span>
         <span>Pixel Staunton after Cburnett (BSD) · Stockfish GPL-3.0 in Analysis</span>
       </div>
     </footer>
@@ -109,20 +63,18 @@ function Shell() {
   const [theme, setTheme] = useState(init.theme || 'dark')
   const [scheme, setScheme] = useState(SCHEMES.some(s => s.id === init.scheme) ? init.scheme : 'volt')
   const [view, setView] = useState(init.view || '2d')
-  const [profile, setProfileState] = useState(init.profile || null)
   const [settings, setSettings] = useState(init.settings || {})
   const [toastMsg, setToastMsg] = useState('')
   const [menu, setMenu] = useState(false)
-  const [auth, setAuth] = useState(null)
   const loc = useLocation()
   useEffect(() => { setMenu(false); scrollTo(0,0) }, [loc.pathname])
   useEffect(() => { const fn = e => { setToastMsg(e.detail); setTimeout(() => setToastMsg(''), 2600) }; addEventListener('gambitra-toast', fn); return () => removeEventListener('gambitra-toast', fn) }, [])
-  useEffect(() => { const fn = e => { if (e.key === 'Escape') { setAuth(null); setMenu(false) } }; addEventListener('keydown', fn); return () => removeEventListener('keydown', fn) }, [])
+  useEffect(() => { const fn = e => { if (e.key === 'Escape') setMenu(false) }; addEventListener('keydown', fn); return () => removeEventListener('keydown', fn) }, [])
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.dataset.scheme = scheme
-    const s = loadStore(); s.theme = theme; s.scheme = scheme; s.view = view; s.profile = profile; s.settings = settings; saveStore(s)
-  }, [theme, scheme, view, profile, settings])
+    const s = loadStore(); s.theme = theme; s.scheme = scheme; s.view = view; delete s.profile; s.settings = settings; saveStore(s)
+  }, [theme, scheme, view, settings])
   function toggleTheme(e) {
     const next = theme === 'dark' ? 'light' : 'dark'
     const x = e?.clientX ?? innerWidth - 40, y = e?.clientY ?? 40
@@ -132,7 +84,7 @@ function Shell() {
       document.startViewTransition(() => setTheme(next))
     else setTheme(next)
   }
-  const prefs = { scheme, setScheme, view, setView, theme, toggleTheme, profile, setProfile: setProfileState, settings, setSettings, openAuth: (m = 'signup') => setAuth(m) }
+  const prefs = { scheme, setScheme, view, setView, theme, toggleTheme, settings, setSettings }
   const Brand = ({ small }) => (
     <Link to="/" className="flex items-center gap-2.5">
       <span className={`px-chip px-gold flex items-center justify-center ${small ? 'h-11 w-11' : 'h-12 w-12'}`}><Piece color="b" type="n" className={small ? 'h-9 w-9' : 'h-10 w-10'} /></span>
@@ -152,17 +104,6 @@ function Shell() {
       ))}
     </nav>
   )
-  const AuthButtons = ({ compact }) => profile ? (
-    <Link to="/settings" className="px-chip px-gold flex items-center gap-2.5 py-1.5 pl-1.5 pr-4">
-      <span className="flex h-8 w-8 items-center justify-center border-2 border-[#171008] bg-[#69b93e] font-pixel text-sm text-white">{profile.name.slice(0, 1).toUpperCase()}</span>
-      <span className="max-w-[110px] truncate text-sm font-extrabold">{profile.name}</span>
-    </Link>
-  ) : (
-    <div className="flex items-center gap-2">
-      <button onClick={() => setAuth('login')} className="px-btn px-blue h-11 whitespace-nowrap px-2 text-[11px] min-[420px]:px-3 min-[420px]:text-[12px] sm:px-5 sm:text-[13px]">Log In</button>
-      <button onClick={() => setAuth('signup')} className="px-btn px-green h-11 whitespace-nowrap px-2 text-[11px] min-[420px]:px-3 min-[420px]:text-[12px] sm:px-5 sm:text-[13px]">Sign Up</button>
-    </div>
-  )
   return (
     <PrefsCtx.Provider value={prefs}>
     <div className="min-h-screen">
@@ -175,21 +116,21 @@ function Shell() {
         <div className="mt-5 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
         <div className="mt-auto space-y-3 pt-5">
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-dark flex items-center justify-center gap-2 px-3 py-2.5 text-[14px]"><GithubIcon size={16} />GitHub<Star size={14} /></a>
-          <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Play · Analyze · Learn.<br />Guest games uncounted — stats need a profile.</p>
+          <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Play · Analyze · Learn.<br />Local-first — no account, your data stays here.</p>
         </div>
       </aside>
       <header className="fixed inset-x-0 top-0 z-30 lg:left-60" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-1.5 px-2.5 min-[420px]:gap-2 sm:px-5">
           <div className="lg:hidden"><Brand small /></div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick">
-            {[['/play?mode=ai', Bot, 'Vs Computer'], ['/play?mode=online', Globe, 'Online'], ['/play?mode=local', Users, 'Vs Friend'], ['/puzzles', Puzzle, 'Puzzles']].map(([to, Icon, label]) => (
+            {[['/play?mode=ai', Bot, 'Vs Computer'], ['/play?mode=local', Users, 'Vs Friend'], ['/puzzles', Puzzle, 'Puzzles'], ['/academy', Users, 'Academy']].map(([to, Icon, label]) => (
               <Link key={label} to={to} className="flex items-center gap-1.5 px-3 py-2 font-pixel text-[13px] uppercase text-[var(--rail-muted)] transition hover:bg-white/[0.08] hover:text-[var(--rail-ink)]" style={{borderRadius:8}}><Icon size={16} />{label}</Link>
             ))}
           </nav>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="px-chip px-dark hidden h-11 w-11 items-center justify-center sm:flex"><GithubIcon size={18} /></a>
             <button onClick={toggleTheme} aria-label="Toggle dark theme" className="px-chip px-orange hidden h-11 w-11 items-center justify-center sm:flex">{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
-            <AuthButtons />
+            <Link to="/play" className="px-btn px-green flex h-11 items-center gap-1.5 whitespace-nowrap px-3 text-[12px] sm:px-5 sm:text-[13px]"><Swords size={16} />Play</Link>
             <button onClick={() => setMenu(m => !m)} aria-label="Menu" aria-expanded={menu} className="px-chip px-orange flex h-11 w-10 shrink-0 items-center justify-center lg:hidden">{menu ? <X size={18} /> : <Menu size={18} />}</button>
           </div>
         </div>
@@ -216,9 +157,9 @@ function Shell() {
           <Route path="/library" element={<Library />} />
           <Route path="/statistics" element={<Statistics />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/about" element={<Legal title="About Gambitra" body="Gambitra is a pixel chess arena built to teach why a move is good — not just which move to play. Play the built-in engine or a friend, solve daily puzzles, explore 12 openings, learn in the Academy, and analyze any position with real Stockfish running locally in your browser. Guest play is free and uncounted; stats, saved games and cloud sync arrive with real accounts in Phase 7. Built in the open on GitHub." />} />
-          <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra stores your guest profile, preferences, and — only when a profile exists — games, puzzle attempts, lessons and library items in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies today. Stockfish analysis runs locally in your browser (engine file is self-hosted with Gambitra). Clear everything anytime in Settings → Data. Real accounts (Phase 7, Supabase) will update this page before launch." />} />
-          <Route path="/terms" element={<Legal title="Terms" body="Gambitra is a free chess learning arena provided as-is. Guest play is uncounted; stats and saved data require a profile and live on your device until cloud accounts arrive. Engine evaluations come from Stockfish (GPL-3.0) running in your browser and are guidance, not guarantees. Do not use engine assistance in rated games elsewhere. Pixel artwork is original or credited in the README." />} />
+          <Route path="/about" element={<Legal title="About Gambitra" body="Gambitra is a local-first pixel chess arena built to teach why a move is good — not just which move to play. Play the built-in engine or a friend, solve daily puzzles, explore 12 openings, learn in the Academy, and analyze any position with real Stockfish running in your browser. No account, no sign-up: your games, stats, streaks and library are saved on this device. Built in the open on GitHub." />} />
+          <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra is local-only. Your preferences, games, puzzle attempts, lessons and library items live in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies. Stockfish analysis runs locally in your browser (engine file is self-hosted with Gambitra). Export a backup or clear everything anytime in Settings → Data." />} />
+          <Route path="/terms" element={<Legal title="Terms" body="Gambitra is a free, local-first chess learning arena provided as-is. Your stats and saved data live on your device; export a backup in Settings if you want to keep them. Engine evaluations come from Stockfish (GPL-3.0) running in your browser and are guidance, not guarantees. Do not use engine assistance in rated games elsewhere. Pixel artwork is original or credited in the README." />} />
           <Route path="*" element={<Legal title="Off the board" body="That square does not exist. Head back home and choose a battle." />} />
         </Routes>
         </Suspense>
@@ -238,7 +179,6 @@ function Shell() {
         </div>
       </nav>
       {toastMsg && <div role="status" className="toast px-chip px-green fixed bottom-24 left-1/2 z-50 w-max max-w-[92vw] -translate-x-1/2 px-4 py-2.5 text-center text-[14px] lg:bottom-8">{toastMsg}</div>}
-      {auth && <AuthModal mode={auth} setMode={setAuth} close={() => setAuth(null)} profile={profile} setProfile={setProfileState} />}
     </div>
     </PrefsCtx.Provider>
   )

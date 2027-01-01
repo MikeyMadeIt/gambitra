@@ -182,3 +182,45 @@ a.px-bar:hover,button.px-bar:hover{border-color:color-mix(in srgb,var(--accent) 
 .move-row{border:1px solid rgba(0,0,0,.35);border-radius:10px}
 .proof-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:640px){.proof-strip{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v2.0 local arena — clean, maangas, product-grade =====
+   No account UI anywhere. Pixel identity in pieces + display type;
+   everything else calm, spacious, high-contrast. */
+:root{--bg:#eef1ea;--surface:#ffffff;--surface2:#e6ebdf;--ink:#14181f;--muted:#59636f;--line:#d5dbcd;--rail:#0c0f0d;--gold:#e3ac3f}
+.dark{--bg:#0b0e0c;--surface:#141815;--surface2:#1c221e;--ink:#f5f3ea;--muted:#a7b0a4;--line:#28302a;--rail:#080a09}
+body{background-image:
+  radial-gradient(1100px 560px at 88% -14%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),
+  radial-gradient(760px 460px at -12% 24%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 60%),
+  linear-gradient(180deg,color-mix(in srgb,var(--accent) 4%,transparent),transparent 340px)}
+.font-castle{font-weight:700}
+.px-panel,.px-bar{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 96%,#fff),var(--surface));
+  box-shadow:0 1px 2px rgba(0,0,0,.18),0 18px 44px rgba(0,0,0,.16)}
+.dark .px-panel,.dark .px-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff),var(--surface))}
+a.px-bar:hover,button.px-bar:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 60%,var(--line));
+  box-shadow:0 2px 4px rgba(0,0,0,.18),0 26px 56px rgba(0,0,0,.24)}
+.px-bar.px-green{background:linear-gradient(155deg,color-mix(in srgb,#6aa84f 30%,var(--surface)),var(--surface) 64%)}
+.px-bar.px-blue{background:linear-gradient(155deg,color-mix(in srgb,#4a7fb5 30%,var(--surface)),var(--surface) 64%)}
+.px-bar.px-orange{background:linear-gradient(155deg,color-mix(in srgb,#d98a2b 30%,var(--surface)),var(--surface) 64%)}
+.px-bar.px-red{background:linear-gradient(155deg,color-mix(in srgb,#c94f4f 28%,var(--surface)),var(--surface) 64%)}
+.px-btn{border-radius:14px;border:1px solid rgba(0,0,0,.32);letter-spacing:.05em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.18),0 4px 0 rgba(0,0,0,.38),0 14px 30px rgba(0,0,0,.2)}
+.px-btn:hover{filter:brightness(1.08) saturate(1.05)}
+.px-btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 rgba(0,0,0,.38)}
+.px-green{background:linear-gradient(180deg,#86c957,#5c9a42)}
+.px-chip{border-radius:11px;border:1px solid rgba(0,0,0,.32);box-shadow:0 3px 0 rgba(0,0,0,.32)}
+.px-badge{border-radius:9px;background:rgba(10,12,10,.55);backdrop-filter:blur(4px)}
+.px-input{border-radius:14px;background:color-mix(in srgb,var(--surface) 80%,var(--bg))}
+.board-frame{border-radius:18px;padding:9px;background:linear-gradient(165deg,#5d3f2a,#3e2a1a 55%,#2e1f13);
+  box-shadow:inset 0 0 0 1px rgba(255,220,170,.25),inset 0 1px 0 rgba(255,255,255,.14),0 30px 70px rgba(0,0,0,.45)}
+.vs-plate{border-radius:18px;background:linear-gradient(180deg,#20261f,#141814);border:1px solid rgba(255,255,255,.1)}
+.turn-banner{color:#8fd0ff;letter-spacing:.18em}
+.proof-strip{gap:12px}
+.proof-strip .px-panel{padding:18px}
+header{border-bottom:1px solid rgba(255,255,255,.07)}
+aside{border-right:1px solid rgba(255,255,255,.07)}
+.bottom-nav>div{border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;
+  box-shadow:0 22px 50px rgba(0,0,0,.5)!important;backdrop-filter:blur(14px)}
+footer{border-top:1px solid rgba(255,255,255,.07)}
+::scrollbar{width:10px}::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 45%,var(--surface2));border-radius:99px;border:2px solid var(--bg)}
+@media(max-width:639px){.board-frame{padding:6px;border-radius:14px}.px-panel,.px-bar{border-radius:17px}}
