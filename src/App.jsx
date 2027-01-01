@@ -35,11 +35,11 @@ function Legal({ title, body }) {
   </div>)
 }
 function Footer() {
-  return (<footer className="pb-28 pt-6 lg:pb-8" style={{color:'var(--muted)'}}>
-    <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 text-[13px] font-semibold sm:px-6">
+  return (<footer className="px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
+    <div className="footer-band mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-4 text-[13px] font-semibold">
       <span className="flex items-center gap-2"><Piece color="b" type="n" className="h-6 w-6"/>Gambitra · Think beyond the move · Local-first</span>
-      <span className="flex gap-4">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[var(--accent)]">{l}</Link>)}
-      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[var(--accent)]">GitHub</a></span>
+      <span className="flex gap-4">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[#a3e635]">{l}</Link>)}
+      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[#a3e635]">GitHub</a></span>
     </div></footer>)
 }
 function Shell() {
@@ -71,7 +71,7 @@ function Shell() {
   const prefs = { scheme, setScheme, view, setView, theme, toggleTheme, settings, setSettings }
   const Brand = ({ small }) => (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className={`px-chip px-gold flex items-center justify-center ${small ? 'h-11 w-11' : 'h-12 w-12'}`}><Piece color="b" type="n" className={small ? 'h-9 w-9' : 'h-10 w-10'} /></span>
+      <span className={`brand-chip flex items-center justify-center ${small ? 'h-11 w-11' : 'h-12 w-12'}`}><Piece color="b" type="n" className={small ? 'h-9 w-9' : 'h-10 w-10'} /></span>
       <span className="leading-none">
         <span className={`font-castle block leading-[0.85] ${small ? 'brand-word text-[26px]' : 'text-[36px]'}`}>Gambitra</span>
         <span className={`block text-[9px] font-extrabold uppercase tracking-[0.22em] opacity-60 ${small ? 'hidden min-[420px]:block' : ''}`}>Think beyond the move</span>
@@ -91,12 +91,12 @@ function Shell() {
   return (
     <PrefsCtx.Provider value={prefs}>
     <div className="min-h-screen">
-      <header className="fixed inset-x-0 top-0 z-30" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
+      <header className="top-island">
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-1.5 px-2.5 min-[420px]:gap-2 sm:px-5">
           <div><Brand small /></div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {[['/play','Play'],['/puzzles','Puzzles'],['/openings','Openings'],['/academy','Academy'],['/analysis','Analyze'],['/library','Library']].map(([to,label])=>(
-              <NavLink key={to} to={to} className={({isActive})=>`px-3.5 py-2.5 font-pixel text-[13px] uppercase transition ${isActive?'text-[var(--accent)]':'text-[var(--rail-muted)] hover:text-[var(--rail-ink)]'}`}>{label}</NavLink>))}
+              <NavLink key={to} to={to} className={({isActive})=>`nav-pill px-4 py-2.5 font-pixel text-[13px] uppercase transition ${isActive?'is-active':'text-[var(--rail-muted)] hover:bg-white/10 hover:text-[var(--rail-ink)]'}`}>{label}</NavLink>))}
           </nav>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="px-chip px-dark hidden h-11 w-11 items-center justify-center sm:flex"><GithubIcon size={18} /></a>
@@ -114,7 +114,7 @@ function Shell() {
         )}
       </header>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[#69b93e] focus:px-4 focus:py-3 focus:font-pixel focus:text-white">Skip to content</a>
-      <main id="main" className="pt-16"><div key={loc.pathname} className="page-in">
+      <main id="main" className="pt-[92px]"><div key={loc.pathname} className="page-in">
         <Suspense fallback={<div className="flex min-h-[50vh] flex-col items-center justify-center gap-3" role="status" aria-label="Loading page"><Piece color="b" type="n" className="bob h-16 w-16" /><p className="font-pixel text-sm uppercase tracking-widest text-[var(--muted)]">Entering the hall…</p></div>}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -135,14 +135,14 @@ function Shell() {
         </Suspense>
         <Footer />
       </div></main>
-      <nav className="bottom-nav fixed inset-x-2.5 bottom-3 z-30 sm:inset-x-3 lg:hidden" aria-label="Primary">
+      <nav className="bottom-nav bottom-dock fixed z-30 lg:hidden" aria-label="Primary">
         <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{borderRadius:12,background:'var(--rail)',color:'var(--rail-ink)'}}>
           {[['/', 'wp', 'Home'], ['/puzzles', 'wq', 'Puzzles'], ['/play', 'bn', 'Play'], ['/academy', 'bk', 'Learn'], ['/settings', 'bp', 'More']].map(([to, pc, label], i) => i === 2 ? (
-            <NavLink key={to} to={to} aria-label="Play" className="px-btn px-green relative -top-4 mx-auto flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
+            <NavLink key={to} to={to} aria-label="Play" className="dock-play relative -top-5 mx-auto flex h-16 w-16 items-center justify-center sm:h-[72px] sm:w-[72px]">
               <Piece color="w" type="n" className="h-10 w-10 sm:h-12 sm:w-12" />
             </NavLink>
           ) : (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 py-1.5 font-pixel text-[11px] uppercase transition ${isActive ? 'bg-white/[0.12] text-[#ffe08a]' : 'text-[var(--rail-muted)]'}`} style={{borderRadius:8}}>
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `dock-item flex min-h-14 flex-col items-center justify-center gap-0.5 py-1.5 font-pixel text-[11px] uppercase transition ${isActive ? 'is-active' : 'text-[var(--rail-muted)]'}`} style={{borderRadius:8}}>
               <Piece color={pc[0]} type={pc[1]} className="h-7 w-7" />{label}
             </NavLink>
           ))}

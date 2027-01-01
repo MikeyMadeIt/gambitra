@@ -6,6 +6,8 @@ Interactive chess platform for playing, learning, practicing, and analyzing ches
 
 **Local-only (v2.0.0, 2027-01-01):** no account, no login/sign-up, no online mode. Every game, puzzle, lesson, stat, streak and library item counts automatically and lives in localStorage on the device; export/import a backup in Settings → Data. Visual system refreshed: clean premium arena depth, glass bottom bar, refined cards/buttons/board frame.
 
+**Violet Arena (v4.0.0, 2027-01-01):** dramatic visible redesign — violet-night + lime identity, floating island top bar, pill bottom dock with raised Play, checker-floor loading screen with letter tiles, outlined GAMBITRA hero with sticker badges and tilted daily board, colored Play/Learn/Analyze door tiles, offset-shadow cards, pill buttons, violet board frame with lime trim. Still local-only, no account.
+
 Engines: Play opponent is the built-in Gambitra minimax engine (Casual/Club/Master). Analysis/Review use **real Stockfish** (stockfish.js 10.0.2, GPL-3.0) self-hosted at `public/engine/stockfish.js` (license: `public/engine/Copying.txt`) and loaded on demand as a Web Worker, with jsDelivr/unpkg fallbacks; if it cannot load, the UI reports that instead of inventing an evaluation. License: https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/Copying.txt · Source: https://github.com/nmrugg/stockfish.js
 
 Stack: React + Vite, JavaScript, Tailwind CSS 4, Three.js (lazy-loaded 3D board), pixel fonts Jacquard 12 / Press Start 2P / Silkscreen / Pixelify Sans / VT323 (Google Fonts, SIL OFL), shadcn/ui-style primitives (cva + clsx + tailwind-merge, in `src/components/ui.jsx`), Lucide React, Motion, chess.js, React Router, Zod, Recharts (installed for later phases), Vercel.

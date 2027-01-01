@@ -239,3 +239,113 @@ a.px-bar:hover,button.px-bar:hover{transform:none;box-shadow:none;border-color:v
 .checker-strip{height:16px;border:1px solid var(--line);background:repeating-conic-gradient(var(--ink) 0% 25%,transparent 0% 50%);background-size:32px 32px;opacity:.9}
 header{border-bottom:1px solid rgba(255,255,255,.08)}
 footer{border-top:1px solid var(--line)}
+
+/* ===== v4 VIOLET ARENA — dramatic visible redesign =====
+   Floating island bars, checker-floor loading, outlined wordmark hero,
+   offset-shadow cards, lime-on-violet identity. Local-only, pixel pieces. */
+:root{--bg:#efeaff;--surface:#fffdf7;--surface2:#e2d7ff;--ink:#1d1433;--muted:#5f5680;--line:#c9b8f2;
+  --accent:#65a30d;--accent-2:#bef264;--accent-deep:#3f6212;--accent-ink:#fff;
+  --sq-light:#f6ecd7;--sq-dark:#7c5cbf;--rail:#17102b;--rail-ink:#f6f1ff;--rail-muted:#b3a6d9;--gold:#fbbf24}
+.dark{--bg:#120c22;--surface:#1e1738;--surface2:#2b2150;--ink:#f6f1ff;--muted:#b8abdd;--line:#3d2f6e;
+  --accent:#a3e635;--accent-2:#d9f99d;--accent-deep:#65a30d;--accent-ink:#1a2e05;--rail:#0d0820;--rail-ink:#f6f1ff;--rail-muted:#a99ad6}
+body{background-color:var(--bg);background-image:
+  radial-gradient(900px 520px at 85% -8%,rgba(124,92,191,.55),transparent 62%),
+  radial-gradient(700px 460px at -12% 18%,rgba(163,230,53,.16),transparent 60%),
+  radial-gradient(600px 500px at 110% 70%,rgba(251,191,36,.10),transparent 60%),
+  repeating-conic-gradient(color-mix(in srgb,var(--ink) 1.6%,transparent) 0% 25%,transparent 0% 50%);
+  background-size:auto,auto,auto,56px 56px;background-attachment:fixed}
+::selection{background:#a3e635;color:#1a2e05}
+
+/* --- floating island top bar --- */
+.top-island{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:40;
+  max-width:1240px;margin-inline:auto;border-radius:22px;border:2px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,rgba(43,33,80,.94),rgba(23,16,43,.96));color:var(--rail-ink);
+  box-shadow:0 6px 0 rgba(0,0,0,.45),0 24px 50px rgba(10,4,30,.5);backdrop-filter:blur(12px)}
+.top-island .nav-pill{border-radius:999px}
+.top-island .nav-pill.is-active{background:#a3e635;color:#1a2e05;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.brand-chip{background:#a3e635!important;color:#1a2e05;border:2px solid #0d0820;box-shadow:0 3px 0 rgba(0,0,0,.5);border-radius:14px!important}
+
+/* --- floating pill bottom dock --- */
+.bottom-dock{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+.bottom-dock>div{border:2px solid rgba(255,255,255,.16)!important;border-radius:26px!important;
+  background:linear-gradient(180deg,rgba(43,33,80,.96),rgba(18,12,36,.98))!important;
+  box-shadow:0 6px 0 rgba(0,0,0,.5),0 26px 54px rgba(10,4,30,.55)!important;backdrop-filter:blur(14px);padding:8px!important}
+.dock-item{border-radius:18px!important;position:relative}
+.dock-item.is-active{background:rgba(163,230,53,.18);color:#d9f99d!important}
+.dock-item.is-active::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:99px;background:#a3e635}
+.dock-play{border-radius:999px!important;background:linear-gradient(180deg,#bef264,#84cc16)!important;
+  border:3px solid #0d0820!important;box-shadow:0 5px 0 rgba(0,0,0,.55),0 0 0 5px rgba(163,230,53,.25),0 16px 34px rgba(132,204,22,.35)!important}
+
+/* --- cards & buttons: offset-shadow, tactile --- */
+.px-panel,.px-bar{background:var(--surface);border:2px solid color-mix(in srgb,var(--ink) 78%,transparent);border-radius:20px;
+  box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 82%,transparent)}
+a.px-bar,button.px-bar{transition:transform .15s ease,box-shadow .15s ease}
+a.px-bar:hover,button.px-bar:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 color-mix(in srgb,var(--ink) 82%,transparent);border-color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.px-bar.px-green{background:linear-gradient(155deg,color-mix(in srgb,#a3e635 34%,var(--surface)),var(--surface) 66%)}
+.px-bar.px-blue{background:linear-gradient(155deg,color-mix(in srgb,#38bdf8 30%,var(--surface)),var(--surface) 66%)}
+.px-bar.px-orange{background:linear-gradient(155deg,color-mix(in srgb,#fbbf24 36%,var(--surface)),var(--surface) 66%)}
+.px-bar.px-red{background:linear-gradient(155deg,color-mix(in srgb,#fb7185 30%,var(--surface)),var(--surface) 66%)}
+.px-btn{border:2px solid #14102a;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #14102a}
+.px-btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 0 #14102a}
+.px-green{background:linear-gradient(180deg,#bef264,#84cc16);color:#1a2e05}
+.px-blue{background:linear-gradient(180deg,#7dd3fc,#0284c7);color:#fff}
+.px-orange{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#451a03}
+.px-red{background:linear-gradient(180deg,#fda4af,#e11d48);color:#fff}
+.px-soft{background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 78%,transparent);box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 82%,transparent)}
+.px-chip{border:2px solid #14102a;border-radius:999px;box-shadow:0 3px 0 #14102a}
+.px-input{border:2px solid var(--line);border-radius:16px;background:var(--surface)}
+.checker-strip{height:20px;border:2px solid color-mix(in srgb,var(--ink) 78%,transparent);border-radius:8px;
+  background:repeating-conic-gradient(var(--ink) 0% 25%,var(--surface) 0% 50%);background-size:40px 40px;opacity:1}
+
+/* --- board: violet frame, lime trim --- */
+.board-frame{background:linear-gradient(165deg,#2b2150,#17102b 60%,#0d0820);border:2px solid #0d0820;border-radius:20px;padding:10px;
+  box-shadow:inset 0 0 0 2px rgba(163,230,53,.35),8px 8px 0 rgba(13,8,32,.85),0 30px 70px rgba(10,4,30,.5)}
+.vs-plate{background:linear-gradient(180deg,#2b2150,#17102b);border:2px solid #0d0820;border-radius:20px;box-shadow:5px 5px 0 rgba(13,8,32,.85);color:#f6f1ff}
+.turn-banner{color:#bef264;text-shadow:3px 3px 0 #0d0820}
+.move-row{border:2px solid #14102a;border-radius:12px}
+
+/* --- hero --- */
+.hero-wrap{position:relative;isolation:isolate}
+.hero-ghost{position:absolute;inset:-10px auto auto -6px;z-index:-1;font-family:var(--font-castle);font-weight:700;
+  font-size:clamp(90px,22vw,260px);line-height:.8;letter-spacing:-.03em;color:transparent;
+  -webkit-text-stroke:2px color-mix(in srgb,var(--ink) 11%,transparent);user-select:none;pointer-events:none;white-space:nowrap}
+.hero-sticker{display:inline-flex;transform:rotate(-2deg);background:#fbbf24;color:#451a03;border:2px solid #14102a;
+  border-radius:999px;box-shadow:3px 3px 0 #14102a;padding:7px 14px;font-family:var(--font-pixel);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.hero-mark{background:#a3e635;color:#1a2e05;padding:0 .14em;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  box-shadow:5px 5px 0 #14102a;display:inline-block;transform:rotate(-1deg)}
+.board-stage{position:relative}
+.board-stage-inner{position:relative;transform:rotate(-1.2deg)}
+.board-stage-inner::before{content:"";position:absolute;inset:16px -12px -16px 20px;z-index:-1;border-radius:24px;
+  background:repeating-conic-gradient(#7c5cbf 0% 25%,#2b2150 0% 50%);background-size:44px 44px;border:2px solid #0d0820}
+.stage-badge{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;border:2px solid #14102a;border-radius:999px;
+  box-shadow:3px 3px 0 #14102a;padding:6px 12px;font-family:var(--font-pixel);font-size:11px;text-transform:uppercase}
+.door-tile{border:2px solid #14102a;border-radius:22px;box-shadow:6px 6px 0 #14102a;color:#17102b;transition:transform .15s,box-shadow .15s}
+.door-tile:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 #14102a}
+.door-lime{background:linear-gradient(160deg,#d9f99d,#a3e635)}
+.door-violet{background:linear-gradient(160deg,#c4b5fd,#8b5cf6);color:#fff}
+.door-amber{background:linear-gradient(160deg,#fde68a,#f59e0b)}
+footer{border-top:none}
+.footer-band{border:2px solid #0d0820;border-radius:24px;background:linear-gradient(180deg,#2b2150,#17102b);color:#f6f1ff;
+  box-shadow:6px 6px 0 rgba(13,8,32,.85)}
+
+/* --- loading: checker floor arena --- */
+#boot{background:radial-gradient(800px 480px at 50% -10%,#3d2f6e,transparent 65%),#0d0820!important;color:#f6f1ff;overflow:hidden}
+#boot .boot-floor{position:absolute;left:-25%;right:-25%;bottom:0;height:38%;
+  background:repeating-conic-gradient(#2b2150 0% 25%,#17102b 0% 50%);background-size:64px 64px;
+  transform:perspective(420px) rotateX(56deg);transform-origin:bottom;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+#boot .boot-knight{font-size:92px;line-height:1;color:#a3e635;text-shadow:5px 5px 0 #0d0820;animation:boot-hop .7s steps(3) infinite;position:relative;z-index:1}
+@keyframes boot-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px) rotate(-4deg)}}
+#boot .boot-letters{display:flex;gap:4px;max-width:94vw;position:relative;z-index:1}
+#boot .boot-letters span{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(22px,7vw,34px);line-height:1;
+  background:#f6f1ff;color:#17102b;border:2px solid #0d0820;border-radius:9px;box-shadow:3px 3px 0 #0d0820;padding:7px clamp(5px,2vw,9px);
+  animation:boot-letter .8s steps(2) infinite}
+#boot .boot-letters span:nth-child(odd){background:#a3e635;animation-delay:.12s}
+#boot .boot-letters span:nth-child(3n){background:#fbbf24;animation-delay:.24s}
+@keyframes boot-letter{50%{transform:translateY(-6px)}}
+#boot .boot-track{width:240px;height:20px;border:2px solid #f6f1ff;background:#0d0820;border-radius:999px;padding:3px;position:relative;z-index:1}
+#boot .boot-fill{border-radius:999px;background:repeating-linear-gradient(90deg,#a3e635 0 16px,#65a30d 16px 22px)}
+#boot .boot-tag{color:#b8abdd;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#boot .boot-knight,#boot .boot-letters span{animation:none}.board-stage-inner{transform:none}}
+@media(max-width:639px){.board-frame{padding:7px;border-radius:16px}.px-panel,.px-bar{box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 82%,transparent)}}
+.px-bar.px-green,.px-bar.px-blue,.px-bar.px-orange,.px-bar.px-red{color:var(--ink)}

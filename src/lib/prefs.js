@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react'
 export const PrefsCtx = createContext({ scheme: 'volt', setScheme: () => {}, view: '2d', setView: () => {}, theme: 'dark', toggleTheme: () => {}, settings:{}, setSettings:()=>{} })
 export const usePrefs = () => useContext(PrefsCtx)
 export const SCHEMES = [
-  { id: 'volt', label: 'Arena Green', note: 'Charcoal + chess green', sw: ['#eeeed2', '#769656', '#81b64c'] },
+  { id: 'volt', label: 'Violet Arena', note: 'Violet night + lime', sw: ['#f6ecd7', '#7c5cbf', '#a3e635'] },
   { id: 'ocean', label: 'Ocean', note: 'Navy + tide blue', sw: ['#dee3e6', '#7d94a8', '#38bdf8'] },
   { id: 'clay', label: 'Clay', note: 'Warm clay + amber', sw: ['#f2dfc2', '#c08a52', '#fb923c'] },
   { id: 'emerald', label: 'Emerald Hall', note: 'Deep green + mint', sw: ['#eef3e4', '#5d7d5a', '#34d399'] },

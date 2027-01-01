@@ -31,10 +31,11 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 lg:pb-14">
       {/* Hero = the board itself. No marquee, no floating art, no card wall. */}
-      <header className="grid items-center gap-8 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1fr_minmax(360px,460px)] lg:gap-14 lg:pb-16 lg:pt-16">
+      <header className="hero-wrap grid items-center gap-10 pb-12 pt-6 sm:pt-10 lg:grid-cols-[1fr_minmax(380px,480px)] lg:gap-16 lg:pb-20 lg:pt-14">
+        <div aria-hidden className="hero-ghost">GAMBITRA</div>
         <div>
-          <p className="font-pixel text-[12px] uppercase tracking-[0.22em] text-[var(--accent)]">Pixel chess · Local-first · No account</p>
-          <h1 className="font-castle mt-3 text-[64px] leading-[0.85] sm:text-[96px] lg:text-[118px]">Think<br/>beyond<br/>the <span className="text-[var(--accent)]">move.</span></h1>
+          <span className="hero-sticker">Pixel chess · No account</span>
+          <h1 className="font-castle mt-3 text-[64px] leading-[0.85] sm:text-[96px] lg:text-[118px]">Think<br/>beyond<br/>the <span className="hero-mark">move.</span></h1>
           <p className="mt-5 max-w-md text-[17px] font-medium leading-relaxed text-[var(--muted)]">Play, learn and analyze chess in one clean arena. Your games, streaks and library save on this device — nothing to sign up for.</p>
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link to="/play" className="px-btn px-green flex h-14 w-full items-center justify-center gap-2 px-8 text-[15px] sm:w-auto"><Swords size={18}/>Play chess</Link>
@@ -45,8 +46,8 @@ export default function Home() {
               {games.length} games · {solved} puzzles solved · {(st.lessonsDone||[]).length}/16 lessons
             </p>)}
         </div>
-        <div id="daily" className="scroll-mt-24">
-          <div className="mb-3 flex items-end justify-between gap-3">
+        <div id="daily" className="board-stage scroll-mt-28">
+                    <div className="mb-3 flex items-end justify-between gap-3">
             <div>
               <p className="font-pixel text-[11px] uppercase tracking-[0.22em] text-[var(--muted)]">Daily puzzle — mate in one</p>
               <h2 className="font-castle mt-1 text-4xl leading-none">{puzzle.theme}</h2>
@@ -55,7 +56,7 @@ export default function Home() {
               {pState==='solved'?'Solved ✓':pState==='wrong'?'Not mate':'Your move'}
             </span>
           </div>
-          <Board game={pGame} orientation={new Chess(puzzle.fen).turn()} onMove={puzzleMove} interactive={pState!=='solved'} sizeClass="w-full" />
+          <div className="board-stage-inner"><span className="stage-badge -top-4 left-3 bg-[#fbbf24] text-[#451a03]">Daily mate</span><span className="stage-badge -bottom-4 right-3 bg-[#a3e635] text-[#1a2e05]">1 move only</span><Board game={pGame} orientation={new Chess(puzzle.fen).turn()} onMove={puzzleMove} interactive={pState!=='solved'} sizeClass="w-full" /></div>
           <div className="mt-3 flex gap-2.5">
             <button onClick={() => setShowHint(h=>!h)} className="px-btn px-soft flex h-12 flex-1 items-center justify-center gap-1.5 text-[13px]"><Lightbulb size={15}/>{showHint?'Hide hint':'Hint'}</button>
             <button onClick={() => { setPFen(puzzle.fen); setPState('open'); setAttempts(0); setShowHint(false) }} className="px-btn px-soft flex h-12 flex-1 items-center justify-center gap-1.5 text-[13px]"><RotateCcw size={15}/>Reset</button>
@@ -69,16 +70,12 @@ export default function Home() {
 
       <div aria-hidden className="checker-strip" />
       {/* Three doors. That's the whole product. */}
-      <nav aria-label="Start" className="mt-2">
-        {paths.map(([num,to,c,t,title,sub]) => (
-          <Link key={num} to={to} className="group flex items-center gap-4 border-b border-[var(--line)] py-5 transition sm:gap-6 sm:py-6">
-            <span className="font-mono text-2xl text-[var(--muted)]">{num}</span>
-            <Piece color={c} type={t} className="h-12 w-12 shrink-0 transition group-hover:-translate-y-1 sm:h-16 sm:w-16" />
-            <span className="min-w-0 flex-1">
-              <span className="font-castle block text-4xl leading-none sm:text-5xl group-hover:text-[var(--accent)]">{title}</span>
-              <span className="mt-1 block text-[15px] font-medium text-[var(--muted)]">{sub}</span>
-            </span>
-            <ArrowUpRight className="shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--accent)]" size={26}/>
+      <nav aria-label="Start" className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
+        {paths.map(([num,to,c,t,title,sub],i) => (
+          <Link key={num} to={to} className={`door-tile group block p-5 sm:p-6 ${['door-lime','door-violet','door-amber'][i]}`}>
+            <span className="flex items-start justify-between"><Piece color={c} type={t} className="h-16 w-16 transition group-hover:-translate-y-1.5 sm:h-20 sm:w-20" /><span className="font-mono text-3xl opacity-60">{num}</span></span>
+            <span className="font-castle mt-3 flex items-center gap-2 text-5xl leading-none">{title}<ArrowUpRight size={28}/></span>
+            <span className="mt-2 block text-[15px] font-semibold leading-snug opacity-80">{sub}</span>
           </Link>
         ))}
       </nav>
