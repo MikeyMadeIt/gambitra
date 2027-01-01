@@ -9,7 +9,6 @@ import { usePrefs } from '../lib/prefs.js'
 import { Box, Square } from 'lucide-react'
 import { Button, Segmented, Eyebrow } from '../components/ui.jsx'
 import { bestMove, evaluate, GLYPH, LEVELS } from '../lib/engine.js'
-import { recordGame } from '../lib/store.js'
 
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
 function captured(game, color) {
@@ -42,7 +41,6 @@ export default function Play() {
   const [promo, setPromo] = useState(null)
   const [thinking, setThinking] = useState(false)
   const gameRef = useRef(new Chess())
-  const recordedRef = useRef(false)
   const histRef = useRef(null)
   const game = useMemo(() => { const g = new Chess(); try { g.load(fen) } catch {} return g }, [fen])
   // keep a full-history game for SAN list
@@ -52,11 +50,8 @@ export default function Play() {
 
   const finish = useCallback((title, detail, result) => {
     setOver({ title, detail }); setStatus(detail)
-    if (!recordedRef.current && mode === 'ai' && result) {
-      recordedRef.current = true
-      recordGame(result, { mode: `vs ${LEVELS[level].label}`, moves: gameRef.current.history().length, color: playerColor === 'w' ? 'White' : 'Black' })
-    }
-  }, [mode, level, playerColor])
+    // Guest games are not counted: stats/saved games/analysis require an account (Phase 7).
+  }, [])
 
   const checkEnd = useCallback(() => {
     const g = gameRef.current
@@ -114,7 +109,6 @@ export default function Play() {
 
   function newGame(next = {}) {
     const m = next.mode ?? mode, c = next.playerColor ?? playerColor, mins = next.minutes ?? minutes
-    gameRef.current = new Chess(); recordedRef.current = false
     setOver(null); setPromo(null); setClocks({ w: mins * 60, b: mins * 60 })
     setStatus(m === 'ai' ? (c === 'w' ? 'Your move. Think beyond it.' : 'Engine opens. Watch the centre.') : 'White to move. Local duel — pass and play.')
     sync()
@@ -129,7 +123,6 @@ export default function Play() {
     if (thinking) return
     const g = gameRef.current
     g.undo(); if (mode === 'ai' && g.turn() !== playerColor) g.undo()
-    setOver(null); recordedRef.current = false; sync(); setStatus('Taken back. Choose better.')
   }
   function resign() {
     if (over) return

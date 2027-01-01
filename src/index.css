@@ -18,7 +18,8 @@
 [data-scheme="noir"]{--accent:#e7e5e4;--accent-2:#ffffff;--accent-deep:#78716c;--accent-ink:#1c1917;--sq-light:#f0ead8;--sq-dark:#4a4238;--rail:#111110;--rail-muted:#a8a29e}
 .dark[data-scheme="noir"]{--bg:#0f0f0e;--surface:#1b1b19;--surface2:#262624;--line:#3a3a36;--muted:#a8a29e}
 :root[data-scheme="noir"]{--accent:#44403c;--accent-ink:#fafaf9}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;color:var(--ink);font-family:var(--font-sans);font-weight:500;font-size:15.5px;line-height:1.5;background:var(--bg);transition:background-color .3s ease,color .3s ease}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05}
 ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -36,7 +37,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-14px) rotate(var(--rot,0deg))}}
 .floaty{animation:floaty 5s ease-in-out infinite}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker{animation:ticker 28s linear infinite}
+.ticker{animation:ticker 36s linear infinite}
+.ticker:hover{animation-play-state:paused}
 @keyframes ring-spin{to{transform:rotate(360deg)}}
 .ring-spin{animation:ring-spin 40s linear infinite}
 @keyframes boot-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}

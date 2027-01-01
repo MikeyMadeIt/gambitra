@@ -2,7 +2,7 @@
 
 Interactive chess platform for playing, learning, practicing, and analyzing chess.
 
-**Phase 1 (this build):** Home dashboard (daily mate-in-one puzzle, local stats, recent games) + Play (vs built-in Gambitra Engine at Casual/Club/Master, local 2-player, choose color, clock, captured pieces, move history, undo/restart/resign/draw offer, promotion picker, legal-move highlights, drag or click-click custom board with 2D and true-3D (Three.js, original lathe-turned pieces, orbit + tap-to-move) views, 6 hall themes, light/dark, loading screen).
+**Phase 1 (this build):** Home (open hero, daily mate-in-one puzzle; guest play uncounted — stats/saved games/analysis require an account, Phase 7) + Play (vs built-in Gambitra Engine at Casual/Club/Master, local 2-player, choose color, clock, captured pieces, move history, undo/restart/resign/draw offer, promotion picker, legal-move highlights, drag or click-click custom board with 2D and true-3D (Three.js, original lathe-turned pieces, orbit + tap-to-move) views, 6 hall themes, light/dark, loading screen).
 
 Honest note: the Phase 1 opponent is a built-in minimax engine, **not Stockfish yet**. Stockfish.js arrives with Analysis Studio in Phase 2.
 

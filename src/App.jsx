@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
-import { Home as HomeIcon, Swords, LineChart, BookOpen, Puzzle, GraduationCap, History, Library, BarChart3, Settings, Sun, Moon, Menu, X, Star, Box, Square, Check, LogIn, UserPlus, Globe, Bot, Users, ChevronRight } from 'lucide-react'
+import { Home as HomeIcon, Swords, LineChart, BookOpen, Puzzle, GraduationCap, History, Library, BarChart3, Settings, Sun, Moon, Menu, X, Star, Lock, Box, Square, Check, LogIn, UserPlus, Globe, Bot, Users, ChevronRight } from 'lucide-react'
 import Home from './pages/Home.jsx'
 import Play from './pages/Play.jsx'
 import { loadStore, saveStore } from './lib/store.js'
@@ -16,13 +16,25 @@ const NAV = [
   ['/review', History, 'Game Review', 'P6'], ['/library', Library, 'Library', 'P6'],
   ['/statistics', BarChart3, 'Statistics', 'P6'], ['/settings', Settings, 'Settings', null],
 ]
-function Stub({ title, phase, blurb }) {
+function Stub({ title, phase, blurb, gated }) {
+  const { profile, openAuth } = React.useContext(PrefsCtx)
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-14 text-center lg:pb-16">
       <Piece color="b" type="n" className="mx-auto h-24 w-24 opacity-90" />
       <h1 className="mt-3 text-4xl font-black">{title}</h1>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">{blurb}</p>
       <p className="mt-4 inline-block rounded-full bg-[var(--surface2)] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">Arrives in {phase}</p>
+      {gated && (
+        <div className="mx-auto mt-6 max-w-md rounded-3xl bg-[var(--surface)] p-5 text-left">
+          <p className="flex items-center gap-2 text-[15px] font-extrabold"><Lock size={17} className="text-[var(--accent)]" />Account required</p>
+          <p className="mt-1.5 text-sm font-medium leading-relaxed text-[var(--muted)]">
+            {profile
+              ? 'Your guest profile is saved, but this only counts and shows data for logged-in accounts. Real accounts arrive in Phase 7 (Supabase) — guest games stay uncounted until then.'
+              : 'Guests play free, but stats, saved games, and analysis are only counted and shown for logged-in players. Real accounts arrive in Phase 7 (Supabase).'}
+          </p>
+          {!profile && <Button className="mt-4 w-full sm:w-auto" onClick={() => openAuth('signup')}><UserPlus size={16} />Sign up free</Button>}
+        </div>
+      )}
       <div className="mt-6"><Link to="/play"><Button size="lg">Play while you wait</Button></Link></div>
     </div>
   )
@@ -86,8 +98,8 @@ function SettingsPage() {
           <section className={card}>
             <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[var(--muted)]">Account</p>
             {profile
-              ? <><p className="text-lg font-extrabold">{profile.name}</p><p className="text-sm text-[var(--muted)]">Guest profile on this device. Online play + cloud sync arrive in Phase 7 (Supabase).</p></>
-              : <><p className="text-sm leading-relaxed text-[var(--muted)]">No account yet. Create a guest profile now; real accounts + online play arrive in Phase 7.</p>
+              ? <><p className="text-lg font-extrabold">{profile.name}</p><p className="text-sm text-[var(--muted)]">Guest profile on this device — games are not counted yet. Stats, analysis, online play + cloud sync need a real account (Phase 7, Supabase).</p></>
+              : <><p className="text-sm leading-relaxed text-[var(--muted)]">No account yet — guest games are uncounted. Create a guest profile now; real accounts (stats, analysis, online play) arrive in Phase 7.</p>
                 <Button className="mt-3 w-full" onClick={() => openAuth('signup')}><UserPlus size={16} />Sign up</Button></>}
           </section>
         </div>
@@ -136,7 +148,7 @@ function AuthModal({ mode, setMode, close, profile, setProfile }) {
           <Button type="submit" size="lg" className="w-full">{mode === 'signup' ? <><UserPlus size={18} />Create guest profile</> : <><LogIn size={18} />Continue as guest</>}</Button>
         </form>
         <p className="mt-4 rounded-2xl bg-[var(--surface2)] px-4 py-3 text-[13px] font-semibold leading-relaxed text-[var(--muted)]">
-          Honest bit: real accounts, online matchmaking and cloud sync land in <strong className="text-[var(--ink)]">Phase 7 (Supabase)</strong>. Today this saves a guest profile on your device only — no password, nothing uploaded.
+          Honest bit: real accounts, online matchmaking and cloud sync land in <strong className="text-[var(--ink)]">Phase 7 (Supabase)</strong>. Today this saves a guest profile on your device only — no password, nothing uploaded, and guest games are not counted until real accounts open.
         </p>
       </div>
     </div>
@@ -148,22 +160,18 @@ function Footer() {
       <ul className="space-y-1.5 text-sm">{links.map(([to, label]) => <li key={label}><Link to={to} className="font-semibold text-[var(--rail-ink)]/85 transition hover:text-[var(--accent)]">{label}</Link></li>)}</ul></div>
   )
   return (
-    <footer className="relative overflow-hidden pb-28 pt-14 lg:pb-12" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
-      <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <footer className="relative overflow-hidden pb-24 pt-9 lg:pb-8" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
+      <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2.5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="text-2xl font-black tracking-wide">GAMBITRA</span></p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-extrabold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] transition hover:brightness-105"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-extrabold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] transition hover:brightness-105"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
         {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=online', 'Play Online'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle']])}
         {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy']])}
-        <div>
-          <p className="mb-2.5 text-[10px] font-extrabold uppercase tracking-[0.24em] text-[var(--rail-muted)]">Roadmap</p>
-          <p className="text-sm font-semibold leading-relaxed text-[var(--rail-ink)]/85">Phase 1 · Home + Play<br />Phase 2 · Stockfish Analysis<br />Phase 3–6 · Openings → Statistics<br />Phase 7 · Accounts + online</p>
-        </div>
       </div>
-      <div className="relative mx-auto mt-10 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
-        <span>© 2027 Gambitra · Progress stays on your device</span>
+      <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
+        <span>© 2027 Gambitra · Guest play is uncounted — stats need an account</span>
         <span>Pieces: Cburnett set (BSD) · Stockfish in Phase 2</span>
       </div>
     </footer>
@@ -237,7 +245,7 @@ function Shell() {
         <div className="mt-5 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
         <div className="mt-auto space-y-3 pt-5">
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-white/[0.07] px-3 py-2.5 text-sm font-extrabold transition hover:text-[var(--accent)]"><GithubIcon size={16} />GitHub<Star size={14} /></a>
-          <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Phase 1 · Home + Play.<br />Progress stays on this device.</p>
+          <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Phase 1 · Home + Play.<br />Guest games uncounted — stats need an account.</p>
         </div>
       </aside>
       <header className="fixed inset-x-0 top-0 z-30 lg:left-60" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
@@ -269,7 +277,7 @@ function Shell() {
           <Route path="/" element={<Home />} />
           <Route path="/play" element={<Play />} />
           <Route path="/settings" element={<SettingsPage />} />
-          {Object.entries(STUBS).map(([path, [title, phase, blurb]]) => <Route key={path} path={path} element={<Stub title={title} phase={phase} blurb={blurb} />} />)}
+          {Object.entries(STUBS).map(([path, [title, phase, blurb]]) => <Route key={path} path={path} element={<Stub title={title} phase={phase} blurb={blurb} gated={['/analysis','/review','/library','/statistics'].includes(path)} />} />)}
           <Route path="*" element={<Stub title="Off the board" phase="—" blurb="That square does not exist. Head back home." />} />
         </Routes>
         <Footer />

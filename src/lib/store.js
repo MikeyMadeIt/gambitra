@@ -1,15 +1,9 @@
 const KEY = 'gambitra_v1'
 export function loadStore() {
-  try { return { stats: { w: 0, l: 0, d: 0 }, games: [], puzzle: {}, theme: 'dark', ...JSON.parse(localStorage.getItem(KEY) || '{}') } }
-  catch { return { stats: { w: 0, l: 0, d: 0 }, games: [], puzzle: {}, theme: 'dark' } }
+  try { return { theme: 'dark', ...JSON.parse(localStorage.getItem(KEY) || '{}') } }
+  catch { return { theme: 'dark' } }
 }
 export function saveStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch {} }
-export function recordGame(result, meta) {
-  const s = loadStore()
-  if (result === 'win') s.stats.w++; else if (result === 'loss') s.stats.l++; else s.stats.d++
-  s.games = [{ result, date: new Date().toISOString(), ...meta }, ...s.games].slice(0, 20)
-  saveStore(s); return s
-}
 // Daily puzzles: verified mate-in-1 positions (solution SAN checked in QA script)
 export const PUZZLES = [
   { fen: '6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1', theme: 'Back-rank mate', hint: 'The king has no escape square. Use the open file.' },
