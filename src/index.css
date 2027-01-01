@@ -224,3 +224,18 @@ footer{border-top:1px solid rgba(255,255,255,.07)}
 ::scrollbar{width:10px}::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 45%,var(--surface2));border-radius:99px;border:2px solid var(--bg)}
 @media(max-width:639px){.board-frame{padding:6px;border-radius:14px}.px-panel,.px-bar{border-radius:17px}}
+
+/* ===== v3 ONE BOARD — radical simplification =====
+   Removed: sidebar, scheme picker in shell, marquee, proof strip, card walls,
+   gradients/glows. One signature accent, flat surfaces, board is the hero. */
+:root{--bg:#f2efe4;--surface:#fbf9f2;--surface2:#e8e3d2;--ink:#15171c;--muted:#5d6470;--line:#ddd6c2;--rail:#111318;--rail-ink:#f4f1e6;--rail-muted:#9aa1ad}
+.dark{--bg:#0e100e;--surface:#161a16;--surface2:#1f251f;--ink:#f4f1e6;--muted:#a8b0a2;--line:#262d26;--rail:#0a0c0a}
+body{background-image:none;background-color:var(--bg)}
+.px-panel,.px-bar{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+a.px-bar:hover,button.px-bar:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+.px-bar.px-green,.px-bar.px-blue,.px-bar.px-orange,.px-bar.px-red{background:var(--surface)}
+.px-btn{border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.px-green{background:#5f9e46}.px-blue{background:#4176a8}.px-orange{background:#c97a1e}.px-red{background:#b84545}
+.checker-strip{height:16px;border:1px solid var(--line);background:repeating-conic-gradient(var(--ink) 0% 25%,transparent 0% 50%);background-size:32px 32px;opacity:.9}
+header{border-bottom:1px solid rgba(255,255,255,.08)}
+footer{border-top:1px solid var(--line)}

@@ -18,7 +18,6 @@ import { PrefsCtx, SCHEMES, GITHUB_URL } from './lib/prefs.js'
 import Piece from './components/Piece.jsx'
 import GithubIcon from './components/GithubIcon.jsx'
 import { Button } from './components/ui.jsx'
-import SchemePicker from './components/SchemePicker.jsx'
 
 const NAV = [
   ['/', 'wp', 'Home'], ['/play', 'bn', 'Play'],
@@ -36,27 +35,12 @@ function Legal({ title, body }) {
   </div>)
 }
 function Footer() {
-  const col = (title, links) => (
-    <div><p className="mb-2.5 text-[10px] font-extrabold uppercase tracking-[0.24em] text-[var(--rail-muted)]">{title}</p>
-      <ul className="text-sm">{links.map(([to, label]) => <li key={label}><Link to={to} className="flex min-h-11 items-center font-semibold text-[var(--rail-ink)]/85 transition hover:text-[var(--accent)]">{label}</Link></li>)}</ul></div>
-  )
-  return (
-    <footer className="relative overflow-hidden pb-24 pt-9 lg:pb-8" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-5 gap-y-7 px-4 sm:px-5 lg:grid-cols-[1.5fr_1fr_1fr]">
-        <div className="col-span-2 lg:col-span-1">
-          <p className="flex items-center gap-2.5"><span className="px-chip px-gold flex h-12 w-12 items-center justify-center"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="font-castle text-4xl leading-[0.85]">Gambitra</span></p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex min-h-12 items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
-        </div>
-        {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle'], ['/statistics', 'Statistics']])}
-        {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy'], ['/review', 'Game Review'], ['/library', 'Library'], ['/statistics', 'Statistics'], ['/about','About'], ['/privacy', 'Privacy'], ['/terms', 'Terms']])}
-      </div>
-      <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
-        <span>© 2027 Gambitra · Local-first — your games and stats stay on this device</span>
-        <span>Pixel Staunton after Cburnett (BSD) · Stockfish GPL-3.0 in Analysis</span>
-      </div>
-    </footer>
-  )
+  return (<footer className="pb-28 pt-6 lg:pb-8" style={{color:'var(--muted)'}}>
+    <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 text-[13px] font-semibold sm:px-6">
+      <span className="flex items-center gap-2"><Piece color="b" type="n" className="h-6 w-6"/>Gambitra · Think beyond the move · Local-first</span>
+      <span className="flex gap-4">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[var(--accent)]">{l}</Link>)}
+      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[var(--accent)]">GitHub</a></span>
+    </div></footer>)
 }
 function Shell() {
   const init = loadStore()
@@ -107,25 +91,12 @@ function Shell() {
   return (
     <PrefsCtx.Provider value={prefs}>
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col overflow-y-auto px-3.5 py-4 lg:flex" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
-        <div className="px-1.5"><Brand /></div>
-        <Link to="/play" className="px-btn px-green mt-5 flex h-[54px] items-center justify-center gap-2 text-[17px]">
-          <Swords size={18} />Play Chess
-        </Link>
-        <div className="mt-4"><NavList /></div>
-        <div className="mt-5 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
-        <div className="mt-auto space-y-3 pt-5">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-dark flex items-center justify-center gap-2 px-3 py-2.5 text-[14px]"><GithubIcon size={16} />GitHub<Star size={14} /></a>
-          <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Play · Analyze · Learn.<br />Local-first — no account, your data stays here.</p>
-        </div>
-      </aside>
-      <header className="fixed inset-x-0 top-0 z-30 lg:left-60" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
+      <header className="fixed inset-x-0 top-0 z-30" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-1.5 px-2.5 min-[420px]:gap-2 sm:px-5">
-          <div className="lg:hidden"><Brand small /></div>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick">
-            {[['/play?mode=ai', Bot, 'Vs Computer'], ['/play?mode=local', Users, 'Vs Friend'], ['/puzzles', Puzzle, 'Puzzles'], ['/academy', Users, 'Academy']].map(([to, Icon, label]) => (
-              <Link key={label} to={to} className="flex items-center gap-1.5 px-3 py-2 font-pixel text-[13px] uppercase text-[var(--rail-muted)] transition hover:bg-white/[0.08] hover:text-[var(--rail-ink)]" style={{borderRadius:8}}><Icon size={16} />{label}</Link>
-            ))}
+          <div><Brand small /></div>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {[['/play','Play'],['/puzzles','Puzzles'],['/openings','Openings'],['/academy','Academy'],['/analysis','Analyze'],['/library','Library']].map(([to,label])=>(
+              <NavLink key={to} to={to} className={({isActive})=>`px-3.5 py-2.5 font-pixel text-[13px] uppercase transition ${isActive?'text-[var(--accent)]':'text-[var(--rail-muted)] hover:text-[var(--rail-ink)]'}`}>{label}</NavLink>))}
           </nav>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="px-chip px-dark hidden h-11 w-11 items-center justify-center sm:flex"><GithubIcon size={18} /></a>
@@ -139,12 +110,11 @@ function Shell() {
             <Link to="/play" className="px-btn px-green mb-3 flex h-[54px] items-center justify-center gap-2 text-[16px]"><Swords size={18} />Play Chess<ChevronRight size={16} /></Link>
             <NavList />
             <button onClick={toggleTheme} className="px-btn px-blue mt-3 flex w-full items-center justify-center gap-2 px-3 py-3 text-[14px]">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
-            <div className="mt-4 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
           </div>
         )}
       </header>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[#69b93e] focus:px-4 focus:py-3 focus:font-pixel focus:text-white">Skip to content</a>
-      <main id="main" className="pt-16 lg:pl-60"><div key={loc.pathname} className="page-in">
+      <main id="main" className="pt-16"><div key={loc.pathname} className="page-in">
         <Suspense fallback={<div className="flex min-h-[50vh] flex-col items-center justify-center gap-3" role="status" aria-label="Loading page"><Piece color="b" type="n" className="bob h-16 w-16" /><p className="font-pixel text-sm uppercase tracking-widest text-[var(--muted)]">Entering the hall…</p></div>}>
         <Routes>
           <Route path="/" element={<Home />} />
