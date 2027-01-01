@@ -164,7 +164,7 @@ export function SettingsPage() {
   const set = (k, v) => setSettings({ ...settings, [k]: v })
   const Toggle = ({ k, label, icon }) => (
     <button onClick={() => set(k, settings[k] === false ? true : false)} aria-pressed={settings[k] !== false}
-      className={`px-chip flex h-12 items-center justify-center gap-2 px-3 text-[13px] ${settings[k] !== false ? 'px-gold' : 'px-soft'}`}>{icon}{label}: {settings[k] !== false ? 'On' : 'Off'}</button>
+      className={`px-chip flex h-12 items-center justify-center gap-2 px-3 text-[13px] ${settings[k] !== false ? 'px-green' : 'px-soft'}`}>{icon}{label}: {settings[k] !== false ? 'On' : 'Off'}</button>
   )
   return (
     <div className="mx-auto w-full max-w-3xl px-3.5 pb-28 pt-6 sm:px-4 sm:pt-10 lg:pb-16">

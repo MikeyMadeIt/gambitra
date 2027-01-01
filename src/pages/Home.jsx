@@ -42,7 +42,7 @@ export default function Home() {
         className="relative pb-2 pt-4 [overflow-x:clip] sm:pb-4 sm:pt-10 lg:pb-8 lg:pt-14">
         {/* background art: checker field fading out + contour rings */}
         <div aria-hidden className="pointer-events-none absolute -inset-x-4 -top-16 bottom-0 sm:-inset-x-10"
-          style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
+          style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
         <div aria-hidden className="pointer-events-none absolute -right-16 top-0 h-[420px] w-[420px] opacity-70"
           style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%)' }} />
         {/* castle hall dressing: banners + torches (original pixel shapes) */}
@@ -61,12 +61,12 @@ export default function Home() {
           <Piece color="w" type="q" className="floaty h-52 w-52 drop-shadow-[6px_8px_0_rgba(0,0,0,.35)]" />
           <Piece color="b" type="n" className="floaty -ml-8 h-36 w-36 drop-shadow-[5px_6px_0_rgba(0,0,0,.35)]" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
         </div>
-        <Piece color="w" type="q" className="floaty pointer-events-none absolute -right-3 top-16 h-20 w-20 opacity-30 md:hidden" />
+        <Piece color="w" type="q" className="floaty pointer-events-none absolute right-1 top-20 h-16 w-16 opacity-25 md:hidden" />
         <div className="relative max-w-xl">
           <p className="px-chip px-orange inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px]">
             <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
           </p>
-          <h1 className="font-castle mt-3 text-[58px] sm:mt-4 leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Purpose.</span></h1>
+          <h1 className="font-castle mt-3 text-[58px] sm:mt-4 leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:3px_3px_0_rgba(0,0,0,.45)]">Purpose.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
             Play, learn, practice, and analyze chess in one arena — built to teach you <strong className="text-[var(--ink)]">why</strong> a move is good, not just which move to play.
           </p>
@@ -137,9 +137,9 @@ export default function Home() {
           <div className="mt-4">
             {[
               ['/analysis', 'wb', 'Analysis Studio', 'Stockfish eval + best moves', 'SF', 'px-blue'],
-              ['/openings', 'br', 'Opening Explorer', 'Italian to King’s Indian, move by move', '8', 'px-green'],
-              ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', '14', 'px-orange'],
-              ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', '12', 'px-red'],
+              ['/openings', 'br', 'Opening Explorer', 'Italian to King’s Indian, move by move', '12', 'px-green'],
+              ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', '20', 'px-orange'],
+              ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', '16', 'px-red'],
             ].map(([to, pc, title, sub, phase, cls]) => (
               <Link key={title} to={to} className={`px-bar ${cls} group mb-2.5 flex min-h-16 items-center gap-3 px-3.5 py-3 sm:gap-3.5 sm:px-4 transition hover:-translate-y-0.5`}>
                 <Piece color={pc[0]} type={pc[1]} className="h-11 w-11 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,.35)]" />
@@ -177,7 +177,7 @@ export default function Home() {
             <Eyebrow>Learning progress</Eyebrow>
             <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Keep the streak alive.</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              {[['Lessons completed', (st.lessonsDone||[]).length + ' / 12','book'],['Puzzles solved', solved,'potion'],
+              {[['Lessons completed', (st.lessonsDone||[]).length + ' / 16','book'],['Puzzles solved', solved,'potion'],
                 ['Puzzle accuracy', pl.length ? Math.round(solved/pl.length*100)+'%' : '—','gem'],['Games played', games.length,'sword']].map(([label,value,icon])=>(
                 <div key={label} className="px-panel p-4 text-center"><PixelIcon name={icon} className="mx-auto h-9 w-9" />
                   <p className="font-mono text-3xl leading-none">{value}</p>
@@ -203,7 +203,7 @@ export default function Home() {
 function ModeCard({ Icon, piece, title, sub, tag }) {
   return (<>
     <span className="flex items-start justify-between gap-2">
-      <Piece color={piece[0]} type={piece[1]} className="h-11 w-11 drop-shadow sm:h-14 sm:w-14-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
+      <Piece color={piece[0]} type={piece[1]} className="h-11 w-11 drop-shadow-[2px_2px_0_rgba(0,0,0,.35)] sm:h-14 sm:w-14 transition group-hover:-translate-y-1" />
       <span className="px-badge px-2.5 py-1 text-[20px] leading-none text-[#ffe08a]">{tag}</span>
     </span>
     <span className="font-pixel mt-2.5 block text-[15px] uppercase leading-tight sm:mt-3 sm:text-[17px] [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>

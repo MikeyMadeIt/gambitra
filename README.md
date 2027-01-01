@@ -14,6 +14,10 @@ Run: `npm install && npm run dev` · Build: `npm run build` · Test: `npm test` 
 
 **Level-up round (2027-01-01, v1.1.0):** route-level code splitting (initial JS 571 kB → 331 kB, pages load on demand), installable PWA (manifest, pixel knight icons incl. maskable, service worker with offline shell + cached Stockfish), pre-rendered 1200×630 OG/Twitter card, self-hosted Stockfish (verified end-to-end: finds mate `e1e8` in the back-rank test position), content depth (12 openings incl. English/King's Gambit/Slav/Dutch, 20 puzzles, 16 lessons — all lines test-verified), accessibility (skip link, keyboard-playable board with full square/piece labels, aria-pressed selection, board group label), game juice (capture burst, king shake on check, win confetti, castle/promote/illegal/low-time SFX through a compressor), cleaner readable pixel text (bigger body/label scale, no real content under ~13px), improved pixel cards (gradient face, cleaner bevel), and higher-contrast recognizable pieces on both square colours.
 
+## v1.2 clean arena (2027-01-01)
+
+Charcoal + chess-green palette, readable clean pixel type (Pixelify Sans headings/body, Silkscreen buttons, VT323 numbers), tinted cards instead of rainbow slabs, high-contrast ivory vs near-black pixel pieces, slim board frame with coordinates inside squares so the board stays big on phones.
+
 ## Credits
 Chess piece artwork: Cburnett Staunton set by Colin M.L. Burnett (Wikimedia Commons, Chess_{k,q,r,b,n,p}{l,d}t45.svg), used under the BSD 3-clause license. Copyright (c) Colin M.L. Burnett. Redistribution and use in source and binary forms, with or without modification, are permitted provided the copyright notice, conditions, and disclaimer are retained; neither the author's name nor contributors' names may be used to endorse derived products without permission. This software is provided "as is" without warranty.
 

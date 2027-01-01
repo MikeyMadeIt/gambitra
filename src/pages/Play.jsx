@@ -171,7 +171,7 @@ export default function Play() {
     const active = game.turn()===color && !over
     const low = minutes && clocks[color] < 30
     return (
-      <div className={`vs-plate flex min-w-0 flex-1 items-center gap-1.5 p-1.5 min-[420px]:gap-2 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-[3px] outline-[#e8b93e]':''}`}>
+      <div className={`vs-plate flex min-w-0 flex-1 items-center gap-1.5 p-1.5 min-[420px]:gap-2 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-2 outline-[var(--gold)]':''}`}>
         <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':profile?'hero':'guest'} className="block h-10 w-10 min-[420px]:h-12 min-[420px]:w-12 sm:h-14 sm:w-14" /></span>
         <span className="min-w-0 flex-1">
           <span className={`flex items-center gap-1.5 truncate text-[13px] font-bold uppercase min-[420px]:text-[15px] leading-tight ${flip?'flex-row-reverse':''}`}>
@@ -205,7 +205,7 @@ export default function Play() {
           {MODES.map(({ id, Icon, piece, title, sub, cls, tag }, i) => (
             <motion.button key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}
               onClick={() => setLobbyMode(id)} aria-pressed={lobbyMode === id}
-              className={`px-bar ${cls} group relative overflow-hidden p-4 text-left sm:p-5 transition hover:-translate-y-1 ${lobbyMode === id ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
+              className={`px-bar ${cls} group relative overflow-hidden p-4 text-left sm:p-5 transition hover:-translate-y-1 ${lobbyMode === id ? 'outline outline-2 outline-[var(--accent)]' : 'opacity-85 saturate-[.8]'}`}>
               <span className="relative flex items-start justify-between">
                 <Piece color={piece[0]} type={piece[1]} className="h-12 w-12 drop-shadow sm:h-16 sm:w-16-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
                 <span className="px-badge px-2.5 py-1 text-[20px] leading-none text-[#ffe08a]">{tag}</span>
@@ -243,7 +243,7 @@ export default function Play() {
                   <div className="grid grid-cols-3 gap-2 sm:gap-2.5" role="group" aria-label="Difficulty">
                     {Object.entries(LEVELS).map(([k, v], i) => (
                       <button key={k} onClick={() => setLevel(k)} aria-pressed={level === k}
-                        className={`px-bar ${['px-blue','px-orange','px-red'][i]} p-2.5 text-left transition hover:-translate-y-0.5 min-[420px]:p-3.5 ${level === k ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
+                        className={`px-bar ${['px-blue','px-orange','px-red'][i]} p-2.5 text-left transition hover:-translate-y-0.5 min-[420px]:p-3.5 ${level === k ? 'outline outline-2 outline-[var(--accent)]' : 'opacity-85 saturate-[.8]'}`}>
                         <Piece color="b" type={['p','n','q'][i]} className="h-10 w-10 drop-shadow min-[420px]:h-14 min-[420px]:w-14-[3px_3px_0_rgba(0,0,0,.35)]" />
                         <span className="font-pixel mt-1.5 block text-[13px] uppercase leading-tight min-[420px]:text-[15px]">{v.label}</span>
                         <span className="hidden text-[13px] font-semibold leading-snug text-white/85 min-[420px]:block">{v.note}</span>
@@ -392,7 +392,7 @@ export default function Play() {
             {history.length===0 ? <p className="text-[15px] font-semibold text-[var(--muted)]">No moves yet. e4 is a classic for a reason.</p> : (
               <div ref={histRef} className="max-h-64 space-y-2 overflow-y-auto pr-1 sm:max-h-72">
                 {history.map((m,i)=>(
-                  <button key={i} onClick={() => setViewPly(viewPly === i + 1 ? null : i + 1)} aria-pressed={viewPly === i + 1} className={`move-row flex min-h-11 w-full items-center gap-2 px-3 py-1.5 font-mono text-[20px] sm:text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${(viewPly ?? history.length)===i+1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
+                  <button key={i} onClick={() => setViewPly(viewPly === i + 1 ? null : i + 1)} aria-pressed={viewPly === i + 1} className={`move-row flex min-h-11 w-full items-center gap-2 px-3 py-1.5 font-mono text-[20px] sm:text-[22px] leading-none text-white ${i%2===0?'bg-[#35618f]':'bg-[#a03d3d]'} ${(viewPly ?? history.length)===i+1?'outline outline-2 outline-[var(--accent)]':''}`}>
                     <span className="text-[#ffe08a]">{Math.floor(i/2)+1}</span>
                     <Piece color={m.color} type={m.piece} className="h-7 w-7 shrink-0"/>
                     <span>{m.from}→{m.to}{m.captured?' ×':''}{m.san.includes('+')?' +':''}{m.san.includes('#')?' #':''}</span>

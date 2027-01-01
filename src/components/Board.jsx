@@ -56,17 +56,9 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     if (to && to !== drag.from) tryMove(drag.from, to)
     setDrag(null)
   }
-  const coordRanks = orientation==='w' ? [8,7,6,5,4,3,2,1] : [1,2,3,4,5,6,7,8]
-  const coordFiles = orientation==='w' ? 'abcdefgh' : 'hgfedcba'
   return (
     <div className={`${sizeClass} mx-auto select-none`}>
      <div className="board-frame">
-      {settings?.coords !== false && <div aria-hidden className="coord-ranks absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
-        {coordRanks.map(n=><span key={n} className="flex flex-1 items-center justify-center font-mono text-lg leading-none text-[#f6ecd2]">{n}</span>)}
-      </div>}
-      {settings?.coords !== false && <div aria-hidden className="coord-files absolute left-[26px] right-[8px] top-0 flex h-[26px]">
-        {[...coordFiles].map(c=><span key={c} className="flex flex-1 items-center justify-center font-mono text-lg uppercase leading-none text-[#f6ecd2]">{c}</span>)}
-      </div>}
       <div ref={boardRef} role="group" aria-label={`Chessboard, ${game.turn() === 'w' ? 'White' : 'Black'} to move${game.inCheck() ? ', in check' : ''}`} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
         className="relative aspect-square w-full overflow-hidden border-[3px] border-[#2b140b]"
         style={{ touchAction: 'none' }}>
@@ -87,10 +79,12 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
                 onClick={() => { if (Date.now() - lastPointer.current > 350) onPointerDown({ clientX: 0, clientY: 0 }, sq, piece) }}
                 className="relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 style={{ background: bg }}>
+                {settings?.coords !== false && fi === 0 && <span aria-hidden className="absolute left-[4%] top-[2%] font-pixel text-[11px] font-bold leading-none sm:text-[13px]" style={{color:coord}}>{8-r}</span>}
+                {settings?.coords !== false && ri === 7 && <span aria-hidden className="absolute bottom-[2%] right-[5%] font-pixel text-[11px] font-bold lowercase leading-none sm:text-[13px]" style={{color:coord}}>{FILES[f]}</span>}
                 {settings?.legal !== false && target && !piece && <span className="absolute h-[26%] w-[26%] border-[3px] border-[#171008] bg-[#ffe08a]/90" />}
                 {settings?.legal !== false && target && piece && <span className="absolute inset-[3%] border-4 border-[#d93a2b]" />}
                 {last?.captured && last.to === sq && <span key={history.length} aria-hidden className="capture-burst"><i /><i /><i /><i /><i /><i /></span>}
-                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[99%] w-[99%] drop-shadow-[2px_2px_0_rgba(0,0,0,.28)] ${last && last.to === sq ? 'piece-pop' : ''} ${kingSq === sq ? 'king-shake' : ''}`} />}
+                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[99%] w-[99%] drop-shadow-[1px_2px_1px_rgba(0,0,0,.35)] ${last && last.to === sq ? 'piece-pop' : ''} ${kingSq === sq ? 'king-shake' : ''}`} />}
               </button>
             )
           }))}
