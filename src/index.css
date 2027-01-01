@@ -3,35 +3,28 @@
 @theme {
   --font-sans: "Outfit", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-brass: #c9a227;
-  --color-brass-2: #e3c565;
-  --color-cream: #f3ead8;
 }
-/* Gambitra tokens — tournament hall: warm neutrals, brass accent, board carries colour */
-:root{--bg:#f5f2ea;--surface:#fffdf7;--surface2:#ede7d8;--ink:#211a10;--muted:#71634e;--line:#e0d6bf;--accent:#8f6d10;--accent-2:#c9a227;--sq-light:#f0d9b5;--sq-dark:#b58863;--rail:#171208;--rail-ink:#f5efe0;--rail-muted:#b7a888}
-.dark{--bg:#131009;--surface:#1d180f;--surface2:#292014;--ink:#f3ead8;--muted:#b3a284;--line:#372b18;--accent:#d4af37;--accent-2:#e8cc72;--rail:#0f0b05}
-[data-scheme="emerald"]{--accent:#357a4e;--accent-2:#4c9a66;--sq-light:#eaeed2;--sq-dark:#739552;--rail:#101a12;--rail-muted:#a4bda9}
-.dark[data-scheme="emerald"]{--bg:#0d130e;--surface:#16211a;--surface2:#1f2f24;--line:#2a3d2f;--muted:#a4bda9;--accent:#63b67f;--accent-2:#8ad0a2}
-[data-scheme="slate"]{--accent:#46698c;--accent-2:#6288ad;--sq-light:#dee3e6;--sq-dark:#7d94a8;--rail:#10161d;--rail-muted:#a7b8c6}
-.dark[data-scheme="slate"]{--bg:#0c1117;--surface:#151e28;--surface2:#1e2b3a;--line:#2b3d50;--muted:#a7b8c6;--accent:#82a9cc;--accent-2:#a8c6e2}
-[data-scheme="crimson"]{--accent:#a63d31;--accent-2:#c05a4c;--sq-light:#f0d8c0;--sq-dark:#b06a52;--rail:#1c100d;--rail-muted:#cda79b}
-.dark[data-scheme="crimson"]{--bg:#140d0b;--surface:#211512;--surface2:#2f1d18;--line:#453026;--muted:#cda79b;--accent:#d97c6a;--accent-2:#eda08f}
-[data-scheme="noir"]{--accent:#44403a;--accent-2:#6e675c;--sq-light:#ece5d3;--sq-dark:#6b6252;--rail:#121110;--rail-muted:#b3aa9a}
-.dark[data-scheme="noir"]{--bg:#100f0e;--surface:#1b1a17;--surface2:#26241f;--line:#38352d;--muted:#b3aa9a;--accent:#d9cfb2;--accent-2:#f0e7cf}
-[data-scheme="sandstone"]{--accent:#a86428;--accent-2:#c4823f;--sq-light:#f2dfc2;--sq-dark:#c08a52;--rail:#1e130a;--rail-muted:#d3b28c}
-.dark[data-scheme="sandstone"]{--bg:#150f08;--surface:#221810;--surface2:#302112;--line:#47331b;--muted:#d3b28c;--accent:#dda15c;--accent-2:#efc184}
+/* Gambitra — midnight arena, volt accent. Modern game platform, own identity. */
+:root{--bg:#eef1f0;--surface:#ffffff;--surface2:#e2e8e4;--ink:#15211a;--muted:#5b6f63;--line:#d3ddd5;--accent:#84cc16;--accent-2:#bef264;--accent-deep:#4d7c0f;--accent-ink:#1a2e05;--sq-light:#eaeed2;--sq-dark:#739552;--rail:#101812;--rail-ink:#eef5ee;--rail-muted:#93a89a}
+.dark{--bg:#0e130f;--surface:#171f19;--surface2:#212c23;--ink:#eef5ee;--muted:#9db3a4;--line:#2a382e;--accent:#a3d635;--accent-2:#d9f99d;--accent-deep:#3f6212;--accent-ink:#1a2e05;--rail:#0a0f0b}
+[data-scheme="ocean"]{--accent:#0ea5e9;--accent-2:#7dd3fc;--accent-deep:#0369a1;--accent-ink:#082f49;--sq-light:#dee3e6;--sq-dark:#7d94a8;--rail:#0a1420;--rail-muted:#8fa9bd}
+.dark[data-scheme="ocean"]{--bg:#0a1119;--surface:#121e2b;--surface2:#1a2a3d;--line:#273d55;--muted:#93aec4;--accent:#38bdf8}
+[data-scheme="clay"]{--accent:#f97316;--accent-2:#fdba74;--accent-deep:#9a3412;--accent-ink:#431407;--sq-light:#f2dfc2;--sq-dark:#c08a52;--rail:#1a110a;--rail-muted:#c2a184}
+.dark[data-scheme="clay"]{--bg:#140f0a;--surface:#211810;--surface2:#2e2115;--line:#453222;--muted:#c2a184;--accent:#fb923c}
+[data-scheme="emerald"]{--accent:#10b981;--accent-2:#6ee7b7;--accent-deep:#065f46;--accent-ink:#022c22;--sq-light:#eef3e4;--sq-dark:#5d7d5a;--rail:#0a1712;--rail-muted:#8fb3a2}
+.dark[data-scheme="emerald"]{--bg:#0a120e;--surface:#12201a;--surface2:#1a2f24;--line:#274233;--muted:#93b8a6;--accent:#34d399}
+[data-scheme="crimson"]{--accent:#f43f5e;--accent-2:#fda4af;--accent-deep:#9f1239;--accent-ink:#4c0519;--sq-light:#f3e2d8;--sq-dark:#9c4a3c;--rail:#180b10;--rail-muted:#c09aa4}
+.dark[data-scheme="crimson"]{--bg:#130a0e;--surface:#201218;--surface2:#2d1a22;--line:#452733;--muted:#c09aa4;--accent:#fb7185}
+[data-scheme="noir"]{--accent:#e7e5e4;--accent-2:#ffffff;--accent-deep:#78716c;--accent-ink:#1c1917;--sq-light:#f0ead8;--sq-dark:#4a4238;--rail:#111110;--rail-muted:#a8a29e}
+.dark[data-scheme="noir"]{--bg:#0f0f0e;--surface:#1b1b19;--surface2:#262624;--line:#3a3a36;--muted:#a8a29e}
+:root[data-scheme="noir"]{--accent:#44403c;--accent-ink:#fafaf9}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:var(--font-sans);font-weight:500;font-size:15.5px;line-height:1.5;
-  background:
-    radial-gradient(900px 460px at 88% -8%, color-mix(in srgb,var(--accent) 9%,transparent), transparent 60%),
-    var(--bg);
-  transition:background-color .3s ease,color .3s ease}
+body{margin:0;color:var(--ink);font-family:var(--font-sans);font-weight:500;font-size:15.5px;line-height:1.5;background:var(--bg);transition:background-color .3s ease,color .3s ease}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05}
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--accent);color:var(--accent-ink)}
 .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
-button{transition:transform .12s ease,background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease}
-button:active{transform:translateY(1px)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{transition:transform .12s ease,background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease,filter .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes piece-pop{0%{transform:scale(.86)}100%{transform:scale(1)}}
 .piece-pop{animation:piece-pop .22s ease-out}
 @keyframes clock-pulse{0%,100%{opacity:1}50%{opacity:.72}}
@@ -40,19 +33,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .think-dot{animation:think-dot 1.1s ease-in-out infinite}
 @keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .page-in{animation:page-in .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-14px) rotate(var(--rot,0deg))}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{animation:ticker 28s linear infinite}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+.ring-spin{animation:ring-spin 40s linear infinite}
 @keyframes boot-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes boot-knight{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
-#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:var(--rail);color:var(--rail-ink);transition:opacity .4s ease,visibility .4s}
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--rail);color:var(--rail-ink);transition:opacity .4s ease,visibility .4s}
 #boot.done{opacity:0;visibility:hidden;pointer-events:none}
 #boot .boot-knight{animation:boot-knight .55s ease-out both}
-#boot .boot-track{width:180px;height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-#boot .boot-fill{height:100%;border-radius:99px;background:var(--accent-2);transform-origin:left;animation:boot-bar .8s cubic-bezier(.22,1,.36,1) both}
+#boot .boot-track{width:180px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#boot .boot-fill{height:100%;border-radius:99px;background:var(--accent);transform-origin:left;animation:boot-bar .8s cubic-bezier(.22,1,.36,1) both}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,8%));animation:vt-expand .6s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes vt-expand{to{clip-path:circle(150% at var(--vt-x,90%) var(--vt-y,8%))}}
 @media (prefers-reduced-motion:reduce){
-  .piece-pop,.clock-low,.think-dot,.page-in,#boot .boot-knight,#boot .boot-fill{animation:none}
+  .piece-pop,.clock-low,.think-dot,.page-in,.floaty,.ticker,.ring-spin,#boot .boot-knight,#boot .boot-fill{animation:none}
   ::view-transition-new(root){animation:none;clip-path:none}
   button{transition:none} html{scroll-behavior:auto}
 }

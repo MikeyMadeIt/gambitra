@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
-import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy } from 'lucide-react'
+import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy, Globe, Swords, ChevronLeft, Timer, Lock } from 'lucide-react'
+import { useSearchParams, Link } from 'react-router-dom'
+import { motion } from 'motion/react'
 import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import { usePrefs } from '../lib/prefs.js'
@@ -25,7 +27,10 @@ const fmt = (s) => {
 }
 
 export default function Play() {
-  const { view, setView } = usePrefs()
+  const { view, setView, profile, openAuth } = usePrefs()
+  const [params] = useSearchParams()
+  const [stage, setStage] = useState('lobby') // lobby | game
+  const [lobbyMode, setLobbyMode] = useState(() => ['ai','local','online'].includes(params.get('mode')) ? params.get('mode') : 'ai')
   const [fen, setFen] = useState(() => new Chess().fen())
   const [mode, setMode] = useState('ai')           // ai | local
   const [playerColor, setPlayerColor] = useState('w')
@@ -149,7 +154,7 @@ export default function Play() {
   const PlayerBar = ({ color, caps, adv }) => {
     const active = game.turn() === color && !over
     const low = minutes && clocks[color] < 30
-    const name = mode === 'ai' ? (color === playerColor ? 'You' : 'Gambitra Engine') : (color === 'w' ? 'White' : 'Black')
+    const name = mode === 'ai' ? (color === playerColor ? (profile?.name || 'You') : 'Gambitra Engine') : (color === 'w' ? 'White' : 'Black')
     const sub = mode === 'ai' ? (color === playerColor ? (color === 'w' ? 'White pieces' : 'Black pieces') : `${LEVELS[level].label} · built-in engine`) : 'Local player'
     return (
       <div className="flex items-center justify-between gap-3 px-1 py-1">
@@ -174,6 +179,112 @@ export default function Play() {
         <span className={`shrink-0 rounded-xl px-3.5 py-2 font-mono text-[22px] font-semibold tabular-nums leading-none ${low && active ? 'clock-low bg-[#d93a2b] text-white' : active ? 'text-white [background:var(--accent)]' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
           {minutes ? fmt(clocks[color]) : '∞'}
         </span>
+      </div>
+    )
+  }
+
+  if (stage === 'lobby') {
+    const MODES = [
+      { id: 'ai', Icon: Bot, piece: ['b','k'], title: 'Vs Computer', sub: 'Three engine personalities. No waiting, instant rematch.' },
+      { id: 'online', Icon: Globe, piece: ['w','q'], title: 'Play Online', sub: 'Real opponents, ratings, matchmaking — needs an account.' },
+      { id: 'local', Icon: Users, piece: ['b','n'], title: 'Vs Friend', sub: 'Pass-and-play duel on this device.' },
+    ]
+    return (
+      <div className="mx-auto w-full max-w-[1100px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+        <Eyebrow>Play chess</Eyebrow>
+        <h1 className="mt-1 text-4xl font-black sm:text-5xl">Choose your battle.</h1>
+        <p className="mt-2 max-w-lg text-[15px] font-medium text-[var(--muted)]">Pick a mode, set the terms, then the board appears — like a real game lobby.</p>
+        <div className="mt-7 grid gap-3 md:grid-cols-3" role="group" aria-label="Game mode">
+          {MODES.map(({ id, Icon, piece, title, sub }, i) => (
+            <motion.button key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}
+              onClick={() => setLobbyMode(id)} aria-pressed={lobbyMode === id}
+              className={`group relative overflow-hidden rounded-3xl p-5 text-left transition hover:-translate-y-1 ${lobbyMode === id ? 'bg-[var(--surface)] ring-[3px] ring-[var(--accent)]' : 'bg-[var(--surface)] ring-1 ring-[var(--line)]'}`}>
+              <Piece color={piece[0]} type={piece[1]} className="pointer-events-none absolute -bottom-6 -right-3 h-32 w-32 opacity-[0.13] transition group-hover:scale-110" />
+              <span className="relative flex items-center justify-between">
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${lobbyMode === id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)] text-[var(--accent)]'}`}><Icon size={22} /></span>
+                {id === 'online' && <span className="flex items-center gap-1 rounded-full bg-[var(--surface2)] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[var(--muted)]"><Lock size={11} />Account</span>}
+              </span>
+              <span className="relative mt-4 block text-xl font-black">{title}</span>
+              <span className="relative mt-1 block text-[13.5px] font-semibold leading-snug text-[var(--muted)]">{sub}</span>
+            </motion.button>
+          ))}
+        </div>
+        <motion.section key={lobbyMode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
+          className="mt-4 rounded-3xl bg-[var(--surface)] p-5 sm:p-6">
+          {lobbyMode === 'online' ? (
+            <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+              <div>
+                <h2 className="text-2xl font-black">{profile ? `Almost there, ${profile.name}.` : 'Online needs an account.'}</h2>
+                <p className="mt-1.5 max-w-md text-sm font-medium leading-relaxed text-[var(--muted)]">
+                  Matchmaking, ratings and cloud games arrive in <strong className="text-[var(--ink)]">Phase 7</strong> with Supabase accounts.
+                  {profile ? ' Your guest profile is saved on this device — it becomes your arena name when accounts open.' : ' Create a guest profile now so your name is ready on day one.'}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-extrabold">
+                  {['Bullet 1+0', 'Blitz 3+2', 'Rapid 10+0', 'Rated ladder'].map(t => <span key={t} className="rounded-full bg-[var(--surface2)] px-3 py-1.5 text-[var(--muted)]">{t} · soon</span>)}
+                </div>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                {!profile && <Button size="lg" onClick={() => openAuth('signup')}>Sign Up Free</Button>}
+                <Button size="lg" variant="soft" onClick={() => setLobbyMode('ai')}><Bot size={18} />Play Vs Computer instead</Button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+              <div>
+                {lobbyMode === 'ai' && <>
+                  <p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Choose your opponent</p>
+                  <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Difficulty">
+                    {Object.entries(LEVELS).map(([k, v], i) => (
+                      <button key={k} onClick={() => setLevel(k)} aria-pressed={level === k}
+                        className={`rounded-2xl p-3.5 text-left transition hover:-translate-y-0.5 ${level === k ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)]'}`}>
+                        <Piece color="b" type={['p','n','q'][i]} className="h-11 w-11" />
+                        <span className="mt-1.5 block text-[15px] font-black leading-tight">{v.label}</span>
+                        <span className={`block text-[11.5px] font-bold leading-snug ${level === k ? 'opacity-75' : 'text-[var(--muted)]'}`}>{v.note}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mb-2.5 mt-6 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Play as</p>
+                  <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Play as">
+                    {[['w','White'],['random','Random'],['b','Black']].map(([c, label]) => (
+                      <button key={c} onClick={() => setPlayerColor(c === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : c)} aria-pressed={c !== 'random' && playerColor === c}
+                        className={`flex items-center justify-center gap-2 rounded-2xl py-3 text-sm font-extrabold transition ${c !== 'random' && playerColor === c ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)]'}`}>
+                        {c === 'random' ? <><Piece color="w" type="k" className="h-7 w-7" /><Piece color="b" type="k" className="-ml-4 h-7 w-7" /></> : <Piece color={c} type="k" className="h-7 w-7" />}{label}
+                      </button>
+                    ))}
+                  </div>
+                </>}
+                {lobbyMode === 'local' && <>
+                  <h2 className="text-2xl font-black">Two players, one board.</h2>
+                  <p className="mt-1.5 max-w-md text-sm font-medium leading-relaxed text-[var(--muted)]">White sits at the bottom. Pass the device after every move — trash talk encouraged, takebacks negotiable.</p>
+                  <div className="mt-4 flex items-end gap-2"><Piece color="w" type="k" className="h-16 w-16" /><Piece color="b" type="q" className="h-20 w-20" /><Piece color="w" type="n" className="h-14 w-14" /></div>
+                </>}
+                <p className="mb-2.5 mt-6 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]"><Timer size={13} />Time control</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Clock">
+                  {[[0,'Unlimited'],[1,'Bullet · 1m'],[3,'Blitz · 3m'],[5,'Blitz · 5m'],[10,'Rapid · 10m']].map(([m, label]) => (
+                    <button key={m} onClick={() => setMinutes(m)} aria-pressed={minutes === m}
+                      className={`rounded-full px-4 py-2.5 text-[13px] font-extrabold transition ${minutes === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--ink)]'}`}>{label}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex flex-col justify-end gap-3 rounded-3xl bg-[var(--surface2)] p-5">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Match summary</p>
+                <p className="text-lg font-black leading-snug">
+                  {lobbyMode === 'ai' ? `${profile?.name || 'You'} (${playerColor === 'w' ? 'White' : 'Black'}) vs ${LEVELS[level].label} Engine` : 'White vs Black · local duel'}
+                </p>
+                <p className="text-sm font-semibold text-[var(--muted)]">{minutes ? `${minutes} minutes each` : 'No clock'} · {view === '3d' ? '3D arena board' : '2D board'}</p>
+                <Segmented label="Board view" value={view} onChange={setView} options={[
+                  { value: '2d', label: '2D board', icon: <Square size={15} /> },
+                  { value: '3d', label: '3D arena', icon: <Box size={15} /> }]} />
+                <Button size="lg" className="w-full" onClick={() => { setMode(lobbyMode); newGame({ mode: lobbyMode }); setStage('game') }}>
+                  <Swords size={19} />Start Game
+                </Button>
+              </div>
+            </div>
+          )}
+        </motion.section>
+        <p className="mt-4 text-center text-[13px] font-semibold text-[var(--muted)]">
+          Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins Analysis Studio in Phase 2. <Link to="/#daily" className="font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
+        </p>
       </div>
     )
   }
@@ -214,7 +325,8 @@ export default function Play() {
 
       <aside className="flex flex-col gap-4">
         <div>
-          <Eyebrow>Play</Eyebrow>
+          <button onClick={() => setStage('lobby')} className="mb-2 inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />Back to lobby</button>
+          <Eyebrow>{mode === 'ai' ? `Vs Computer · ${LEVELS[level].label}` : 'Vs Friend · Local'}</Eyebrow>
           <h1 className="mt-1 text-4xl font-black">The board is set.</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins in Analysis Studio (Phase 2).</p>
         </div>
