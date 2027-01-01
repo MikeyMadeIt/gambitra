@@ -45,21 +45,9 @@ export default function Home() {
           style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
         <div aria-hidden className="pointer-events-none absolute -right-16 top-0 h-[420px] w-[420px] opacity-70"
           style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%)' }} />
-        {/* castle hall dressing: banners + torches (original pixel shapes) */}
-        <div aria-hidden className="castle-wall pointer-events-none absolute inset-x-0 top-0 h-full opacity-40" />
-        <div aria-hidden className="pointer-events-none absolute right-[6%] top-0 hidden gap-16 md:flex">
-          {['#7a2430','#2f5d3a','#31456e'].map(c=>(
-            <span key={c} className="block w-12 border-[3px] border-[#171008] pt-3 text-center" style={{background:c,height:110,clipPath:'polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)'}}>
-              <Piece color="w" type="n" className="mx-auto h-9 w-9 opacity-90" />
-            </span>))}
-        </div>
-        <div aria-hidden className="pointer-events-none absolute right-[42%] top-16 hidden lg:block">
-          <span className="torch block h-8 w-4 bg-[#ffb02e] [clip-path:polygon(50%_0,100%_70%,70%_100%,30%_100%,0_70%)]" />
-          <span className="mx-auto block h-10 w-2 bg-[#4a3220]" />
-        </div>
-        <div aria-hidden className="pointer-events-none absolute right-[10%] top-[46%] hidden items-end md:flex">
-          <Piece color="w" type="q" className="floaty h-52 w-52 drop-shadow-[6px_8px_0_rgba(0,0,0,.35)]" />
-          <Piece color="b" type="n" className="floaty -ml-8 h-36 w-36 drop-shadow-[5px_6px_0_rgba(0,0,0,.35)]" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
+        <div aria-hidden className="pointer-events-none absolute right-[4%] top-[16%] hidden items-end md:flex">
+          <Piece color="w" type="q" className="floaty h-60 w-60 drop-shadow-[8px_10px_0_rgba(0,0,0,.35)]" />
+          <Piece color="b" type="n" className="floaty -ml-10 h-40 w-40 drop-shadow-[6px_8px_0_rgba(0,0,0,.35)]" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
         </div>
         <Piece color="w" type="q" className="floaty pointer-events-none absolute right-1 top-20 h-16 w-16 opacity-25 md:hidden" />
         <div className="relative max-w-xl">
@@ -91,6 +79,11 @@ export default function Home() {
         </div>
       </motion.header>
 
+
+      <section className="proof-strip mt-2" aria-label="Why Gambitra">
+        {[['Real Stockfish','Engine analysis in your browser — no fake evals'],['20 puzzles','Forks, pins, mates, deflections'],['12 openings','Lines, ideas, traps, practice'],['16 lessons','Interactive Academy with quizzes']].map(([t,d])=>(
+          <div key={t} className="px-panel p-4"><p className="font-pixel text-[13px] uppercase tracking-wide text-[var(--accent)]">{t}</p><p className="mt-1 text-sm font-medium leading-snug text-[var(--muted)]">{d}</p></div>))}
+      </section>
       {/* Game modes */}
       <section className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3 lg:grid-cols-4" aria-label="Game modes">
         {modes.map(({ to, Icon, piece, title, sub, tag, cls }, i) => (

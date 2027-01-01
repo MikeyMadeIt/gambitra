@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
-  --font-sans: "Pixelify Sans", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
   --font-display: "Press Start 2P", monospace;
   --font-castle: "Pixelify Sans", system-ui, sans-serif;
   --font-pixel: "Silkscreen", monospace;
@@ -160,3 +160,25 @@ h2.font-castle{font-size:clamp(30px,7vw,44px);line-height:1}
   .turn-banner{font-size:16px}
 }
 @media (max-width:374px){.brand-word{display:none}}
+
+/* ===== v1.3 product-grade: clean body type, pixel display, calm depth ===== */
+:root{--bg:#eef0e9;--surface:#ffffff;--surface2:#e7eadf;--ink:#171b22;--muted:#5b6472;--line:#d8dcd0;--rail:#0e1116}
+.dark{--bg:#0e1116;--surface:#171c24;--surface2:#202733;--ink:#f4f2ea;--muted:#a3abb8;--line:#2a323f;--rail:#0a0d11}
+body{font-size:16.5px;line-height:1.6;letter-spacing:-.01em;background-image:radial-gradient(1000px 540px at 88% -12%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),radial-gradient(700px 420px at -10% 30%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 60%)}
+h1.font-castle{letter-spacing:-.02em}
+.px-panel,.px-bar{border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 16px 40px rgba(0,0,0,.14)}
+a.px-bar,button.px-bar{transition:transform .18s ease,border-color .18s,box-shadow .18s}
+a.px-bar:hover,button.px-bar:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 2px 4px rgba(0,0,0,.16),0 22px 48px rgba(0,0,0,.2)}
+.px-btn{border:1px solid rgba(0,0,0,.35);border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.18);font-size:14px}
+.px-green{background:linear-gradient(180deg,#7cbf52,#5f9e46)}
+.px-blue{background:linear-gradient(180deg,#5b93c9,#4176a8)}
+.px-orange{background:linear-gradient(180deg,#e39a3d,#c97a1e)}
+.px-red{background:linear-gradient(180deg,#d65f5f,#b84545)}
+.px-chip{border:1px solid rgba(0,0,0,.35);border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.px-input{border:1px solid var(--line);border-radius:12px}
+.px-input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.board-frame{border:1px solid rgba(0,0,0,.55);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,220,170,.22),0 24px 60px rgba(0,0,0,.4)}
+.vs-plate{border:1px solid rgba(255,255,255,.09);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.move-row{border:1px solid rgba(0,0,0,.35);border-radius:10px}
+.proof-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.proof-strip{grid-template-columns:repeat(4,1fr)}}

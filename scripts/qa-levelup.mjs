@@ -5,7 +5,7 @@ await new Promise(r=>setTimeout(r,2500))
 const exe = process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell'
 const browser = await chromium.launch({executablePath:exe,args:['--no-sandbox']})
 const out='/home/hatch/workspace/coding-projects/gambitra-screenshots/'
-for (const [name,path,w,h] of [['gambitra11-mobile-home','/',390,844],['gambitra11-mobile-play','/play?mode=ai',390,844],['gambitra11-mobile-puzzles','/puzzles',390,844],['gambitra11-desktop-home','/',1280,800]]) {
+for (const [name,path,w,h] of [['gambitra13-mobile-home','/',390,844],['gambitra13-mobile-play','/play?mode=ai',390,844],['gambitra13-mobile-puzzles','/puzzles',390,844],['gambitra13-desktop-home','/',1280,800]]) {
   const page = await browser.newPage({viewport:{width:w,height:h}})
   const errs=[]; page.on('pageerror',e=>errs.push(e.message))
   await page.goto('http://localhost:4173'+path,{waitUntil:'networkidle'}).catch(()=>{})

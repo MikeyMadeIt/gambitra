@@ -95,7 +95,7 @@ function Footer() {
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex min-h-12 items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
         {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=online', 'Play Online'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle']])}
-        {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy'], ['/review', 'Game Review'], ['/library', 'Library'], ['/statistics', 'Statistics'], ['/privacy', 'Privacy'], ['/terms', 'Terms']])}
+        {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy'], ['/review', 'Game Review'], ['/library', 'Library'], ['/statistics', 'Statistics'], ['/about','About'], ['/privacy', 'Privacy'], ['/terms', 'Terms']])}
       </div>
       <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
         <span>© 2027 Gambitra · Guest play is uncounted — stats need an account</span>
@@ -216,6 +216,7 @@ function Shell() {
           <Route path="/library" element={<Library />} />
           <Route path="/statistics" element={<Statistics />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/about" element={<Legal title="About Gambitra" body="Gambitra is a pixel chess arena built to teach why a move is good — not just which move to play. Play the built-in engine or a friend, solve daily puzzles, explore 12 openings, learn in the Academy, and analyze any position with real Stockfish running locally in your browser. Guest play is free and uncounted; stats, saved games and cloud sync arrive with real accounts in Phase 7. Built in the open on GitHub." />} />
           <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra stores your guest profile, preferences, and — only when a profile exists — games, puzzle attempts, lessons and library items in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies today. Stockfish analysis runs locally in your browser (engine file is self-hosted with Gambitra). Clear everything anytime in Settings → Data. Real accounts (Phase 7, Supabase) will update this page before launch." />} />
           <Route path="/terms" element={<Legal title="Terms" body="Gambitra is a free chess learning arena provided as-is. Guest play is uncounted; stats and saved data require a profile and live on your device until cloud accounts arrive. Engine evaluations come from Stockfish (GPL-3.0) running in your browser and are guidance, not guarantees. Do not use engine assistance in rated games elsewhere. Pixel artwork is original or credited in the README." />} />
           <Route path="*" element={<Legal title="Off the board" body="That square does not exist. Head back home and choose a battle." />} />
