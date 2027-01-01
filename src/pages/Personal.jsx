@@ -56,9 +56,9 @@ export function Library() {
             {item.fen && <p className="break-all font-mono text-[14px] text-[var(--muted)]">{item.fen}</p>}
             {item.body && <p className="mt-1 flex-1 font-medium">{item.body}</p>}
             <div className="mt-3 flex gap-2">
-              {item.kind === 'position' && <Button className="flex-1" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', item.fen); nav('/analysis') }}>Open in Analysis</Button>}
+              {item.kind === 'position' && <Button className="flex-1" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', item.fen); nav('/analysis') }}>Analyze</Button>}
               {item.kind === 'game' && item.pgn && <Button className="flex-1" onClick={() => { sessionStorage.setItem('gambitra_review_pgn', item.pgn); nav('/review') }}>Review game</Button>}
-              {item.kind === 'opening' && <Link to="/openings" className="flex-1"><Button className="w-full">Continue studying</Button></Link>}
+              {item.kind === 'opening' && <Link to="/openings" className="flex-1"><Button className="w-full">Continue</Button></Link>}
               {item.id && <button aria-label="Delete item" onClick={() => remove(item)} className="px-chip px-red flex h-12 w-12 items-center justify-center"><Trash2 size={17} /></button>}
             </div>
           </article>

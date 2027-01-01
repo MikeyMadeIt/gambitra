@@ -21,10 +21,10 @@ export function Openings() {
   const [sel, setSel] = useState(null), [ply, setPly] = useState(0), [alt, setAlt] = useState(false)
   const [quiz, setQuiz] = useState(null)
   const [autoplay, setAutoplay] = useState(false)
+  const line = sel ? (alt ? sel.alt : sel.line) : []
   useEffect(() => { if (!autoplay || !sel) return; if (ply >= line.length) { setAutoplay(false); return }
     const t = setTimeout(() => { setPly(p => Math.min(line.length, p + 1)); sfx.move() }, 900); return () => clearTimeout(t) }, [autoplay, ply, sel, line.length])
   const list = OPENINGS.filter(o => (cat === 'All' || o.cat === cat) && (o.name + o.eco).toLowerCase().includes(q.toLowerCase()))
-  const line = sel ? (alt ? sel.alt : sel.line) : []
   const game = useMemo(() => sel ? fenAfter(line, ply) : new Chess(), [sel, alt, ply])
   function open(o) { setSel(o); setPly(0); setAlt(false); setQuiz(null); scrollTo({ top: 0, behavior: 'smooth' }) }
   function practice() {
@@ -60,7 +60,7 @@ export function Openings() {
               <p className="text-[13px] font-extrabold uppercase tracking-wider text-white/75">{o.cat} · {o.diff}</p>
               <p className="mt-1 flex-1 text-[14.5px] font-semibold leading-snug text-white/90">{o.desc}</p>
               <div className="pointer-events-none mx-auto my-3 w-44 max-w-full"><Board game={fenAfter(o.line, o.line.length)} interactive={false} force2d sizeClass="w-44" /></div>
-              <button onClick={() => open(o)} className="px-btn px-dark flex h-12 items-center justify-center gap-2 text-[14px]">Explore opening</button>
+              <button onClick={() => open(o)} className="px-btn px-dark flex h-12 items-center justify-center gap-2 text-[14px]">Explore</button>
             </article>
           ))}
         </div>
@@ -74,7 +74,7 @@ export function Openings() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <button aria-label="Previous" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronLeft size={18} /></button>
                 <button aria-label="Next" onClick={() => setPly(p => Math.min(line.length, p + 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronRight size={18} /></button>
-                <Button variant="blue" onClick={() => { setAlt(a => !a); setPly(0); setQuiz(null) }}>{alt ? 'Main line' : 'Alternative variation'}</Button>
+                <Button variant="blue" onClick={() => { setAlt(a => !a); setPly(0); setQuiz(null) }}>{alt ? 'Main line' : 'Variation'}</Button>
                 <Button variant="orange" onClick={practice}>Practice: next move?</Button>
                 <Button variant="soft" onClick={() => { if (ply >= line.length) setPly(0); setAutoplay(a => !a) }}>{autoplay ? 'Pause line' : '▶ Play line'}</Button>
               </div>

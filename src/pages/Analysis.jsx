@@ -135,15 +135,15 @@ export default function Analysis() {
           <div className="min-w-0 flex-1 lg:w-[600px]">
             <Board game={game} orientation={orientation} onMove={onMove} interactive={!editMode && !arrowMode}
               arrows={[...arrows, ...bestArrow]} onSquare={(editMode || arrowMode) ? onSquare : undefined} />
-            <div className="mt-3 flex flex-wrap items-center gap-2 [&>button]:min-h-12">
+            <div className="mt-3 grid grid-cols-4 items-center gap-2 [&>button]:min-h-12 sm:flex sm:flex-wrap">
               <button aria-label="Start" onClick={() => setPly(0)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsLeft size={18} /></button>
               <button aria-label="Previous move" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronLeft size={18} /></button>
               <button aria-label="Next move" onClick={() => setPly(p => Math.min(hist.length, p + 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronRight size={18} /></button>
               <button aria-label="End" onClick={() => setPly(hist.length)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsRight size={18} /></button>
-              <button onClick={() => setOrientation(o => o === 'w' ? 'b' : 'w')} className="px-chip px-blue flex h-12 flex-1 items-center justify-center gap-1.5 px-3 text-[13px] sm:flex-none"><FlipVertical2 size={15} />Flip</button>
-              <button onClick={() => { setArrowMode(a => !a); setEditMode(false) }} aria-pressed={arrowMode} className={`px-chip flex h-12 flex-1 items-center justify-center gap-1.5 px-3 text-[13px] sm:flex-none ${arrowMode ? 'px-gold' : 'px-soft'}`}><ArrowRight size={15} />Arrows</button>
-              {arrows.length > 0 && <button onClick={() => setArrows([])} className="px-chip px-red flex h-12 flex-1 items-center justify-center gap-1 px-3 text-[13px] sm:flex-none"><Trash2 size={14} />Clear</button>}
-              <button onClick={() => { setEditMode(e => !e); setArrowMode(false) }} aria-pressed={editMode} className={`px-chip flex h-12 flex-1 items-center justify-center px-3 text-[13px] sm:flex-none ${editMode ? 'px-gold' : 'px-soft'}`}>Edit position</button>
+              <button onClick={() => setOrientation(o => o === 'w' ? 'b' : 'w')} className="px-chip px-blue flex h-12 flex-1 items-center justify-center gap-1 px-2 text-[12px] sm:flex-none sm:px-3 sm:text-[13px]"><FlipVertical2 size={15} />Flip</button>
+              <button onClick={() => { setArrowMode(a => !a); setEditMode(false) }} aria-pressed={arrowMode} className={`px-chip flex h-12 flex-1 items-center justify-center gap-1 px-2 text-[12px] sm:flex-none sm:px-3 sm:text-[13px] ${arrowMode ? 'px-gold' : 'px-soft'}`}><ArrowRight size={15} />Arrows</button>
+              {arrows.length > 0 && <button onClick={() => setArrows([])} className="px-chip px-red flex h-12 flex-1 items-center justify-center gap-1 px-2 text-[12px] sm:flex-none sm:px-3 sm:text-[13px]"><Trash2 size={14} />Clear</button>}
+              <button onClick={() => { setEditMode(e => !e); setArrowMode(false) }} aria-pressed={editMode} className={`px-chip flex h-12 flex-1 items-center justify-center px-2 text-[12px] sm:flex-none sm:px-3 sm:text-[13px] ${editMode ? 'px-gold' : 'px-soft'}`}>Edit</button>
             </div>
             {arrowMode && <p className="mt-2 text-sm font-semibold text-[var(--muted)]">{arrowFrom ? `Arrow from ${arrowFrom} — tap the target square.` : 'Tap a start square, then a target square.'}</p>}
             {editMode && (
@@ -180,8 +180,8 @@ export default function Analysis() {
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Button onClick={run} disabled={running}><Play size={16} />{running ? 'Analyzing…' : 'Analyze'}</Button>
               <Button variant="danger" onClick={stop} disabled={!running}><Square size={15} />Stop</Button>
-              <Button variant="blue" onClick={() => loadFen(new Chess().fen())}><RotateCcw size={15} />New analysis</Button>
-              <Button variant="orange" onClick={savePosition}><Save size={15} />Save position</Button>
+              <Button variant="blue" onClick={() => loadFen(new Chess().fen())}><RotateCcw size={15} />New</Button>
+              <Button variant="orange" onClick={savePosition}><Save size={15} />Save</Button>
             </div>
           </section>
           <section className="px-panel p-4 sm:p-5">
@@ -196,8 +196,8 @@ export default function Analysis() {
               </div>
             )}
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button variant="soft" onClick={() => { setHist(hist.slice(0, Math.max(0, ply - 1))); setPly(p => Math.max(0, p - 1)) }} disabled={!ply}>Undo move</Button>
-              <Link to="/review"><Button variant="blue" className="w-full">Full game review</Button></Link>
+              <Button variant="soft" onClick={() => { setHist(hist.slice(0, Math.max(0, ply - 1))); setPly(p => Math.max(0, p - 1)) }} disabled={!ply}>Undo</Button>
+              <Link to="/review"><Button variant="blue" className="w-full">Game review</Button></Link>
             </div>
           </section>
           <section className="px-panel p-4 sm:p-5">
@@ -343,13 +343,13 @@ export function Review() {
               {progress && <div className="mt-3"><p className="text-sm font-bold">Analyzing position {progress[0] + 1} / {progress[1]}…</p>
                 <div className="mt-1 h-4 border-[3px] border-[#171008] bg-black/25 p-[2px]"><div className="h-full bg-[#69b93e] transition-all" style={{ width: (progress[0] / progress[1] * 100) + '%' }} /></div></div>}
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <Button onClick={reviewAll} disabled={!!progress}><Play size={15} />{evals.length ? 'Re-run review' : 'Run Stockfish review'}</Button>
+                <Button onClick={reviewAll} disabled={!!progress}><Play size={15} />{evals.length ? 'Re-run review' : 'Run review'}</Button>
                 <Button variant="danger" onClick={() => { abortRef.current?.abort(); stopEngine(); setProgress(null) }} disabled={!progress}>Stop</Button>
                 <Button variant="orange" onClick={() => {
                                 patchStore(s => ({ library: [{ id: Date.now(), kind: 'game', title: 'Reviewed game', pgn, result: parsed.headers.Result || '*', date: Date.now() }, ...(s.library || [])] }))
                   toast('Review saved to Library')
                 }}><Save size={15} />Save review</Button>
-                <Button variant="blue" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', curFen); location.href = '/analysis' }}>Open in Analysis</Button>
+                <Button variant="blue" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', curFen); location.href = '/analysis' }}>Analyze</Button>
               </div>
             </section>
             <section className="px-panel max-h-[380px] overflow-y-auto p-2.5 sm:max-h-[420px] sm:p-3">
