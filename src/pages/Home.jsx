@@ -29,10 +29,10 @@ export default function Home() {
     else { setPState('wrong'); setTimeout(() => { setPFen(puzzle.fen); setPState('open') }, 1100) }
   }
   const modes = [
-    { to: '/play?mode=ai', Icon: Bot, piece: ['b', 'k'], title: 'Vs Computer', sub: 'Casual, Club, or Master engine', tag: 'Play now' },
-    { to: '/play?mode=online', Icon: Globe, piece: ['w', 'q'], title: 'Play Online', sub: profile ? 'Accounts + matchmaking in Phase 7' : 'Needs an account — Phase 7', tag: 'Soon' },
-    { to: '/play?mode=local', Icon: Users, piece: ['b', 'n'], title: 'Vs Friend', sub: 'Pass-and-play on one board', tag: 'Play now' },
-    { to: '#daily', Icon: Puzzle, piece: ['w', 'r'], title: 'Daily Puzzle', sub: `${puzzle.theme} · mate in one`, tag: pState === 'solved' ? 'Solved' : 'Today' },
+    { to: '/play?mode=ai', Icon: Bot, piece: ['b', 'k'], title: 'Vs Computer', sub: 'Casual, Club, or Master engine', tag: 'GO', cls: 'px-green' },
+    { to: '/play?mode=online', Icon: Globe, piece: ['w', 'q'], title: 'Play Online', sub: profile ? 'Accounts + matchmaking in Phase 7' : 'Needs an account — Phase 7', tag: 'P7', cls: 'px-blue' },
+    { to: '/play?mode=local', Icon: Users, piece: ['b', 'n'], title: 'Vs Friend', sub: 'Pass-and-play on one board', tag: '2P', cls: 'px-orange' },
+    { to: '#daily', Icon: Puzzle, piece: ['w', 'r'], title: 'Daily Puzzle', sub: `${puzzle.theme} · mate in one`, tag: pState === 'solved' ? '✓' : '1', cls: 'px-red' },
   ]
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-5 sm:px-5 lg:pb-16 lg:pt-8">
@@ -42,7 +42,7 @@ export default function Home() {
         {/* background art: checker field fading out + contour rings */}
         <div aria-hidden className="pointer-events-none absolute -inset-x-4 -top-16 bottom-0 sm:-inset-x-10"
           style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
-        <div aria-hidden className="pointer-events-none absolute -right-16 top-0 h-[420px] w-[420px] rounded-full opacity-70"
+        <div aria-hidden className="pointer-events-none absolute -right-16 top-0 h-[420px] w-[420px] opacity-70"
           style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%)' }} />
         {/* castle hall dressing: banners + torches (original pixel shapes) */}
         <div aria-hidden className="castle-wall pointer-events-none absolute inset-x-0 top-0 h-full opacity-40" />
@@ -57,15 +57,15 @@ export default function Home() {
           <span className="mx-auto block h-10 w-2 bg-[#4a3220]" />
         </div>
         <div aria-hidden className="pointer-events-none absolute right-[10%] top-[46%] hidden items-end md:flex">
-          <Piece color="w" type="q" className="floaty h-44 w-44 drop-shadow-[0_22px_24px_rgba(0,0,0,.35)]" />
-          <Piece color="b" type="r" className="floaty -ml-6 h-28 w-28" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
+          <Piece color="w" type="q" className="floaty h-52 w-52 drop-shadow-[6px_8px_0_rgba(0,0,0,.35)]" />
+          <Piece color="b" type="n" className="floaty -ml-8 h-36 w-36 drop-shadow-[5px_6px_0_rgba(0,0,0,.35)]" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
         </div>
         <Piece color="w" type="q" className="floaty pointer-events-none absolute -right-2 top-14 h-24 w-24 opacity-40 md:hidden" />
         <div className="relative max-w-xl">
-          <p className="inline-flex items-center gap-2 border-[3px] border-[#171008] bg-[var(--surface)] px-3.5 py-1.5 font-display text-[9px] uppercase text-[var(--accent)]">
+          <p className="px-chip px-orange inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px]">
             <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
           </p>
-          <h1 className="font-display mt-6 text-[26px] sm:text-4xl lg:text-[42px]">THINK BEYOND<br/>THE <span className="text-[var(--accent)] [text-shadow:3px_3px_0_#171008]">MOVE.</span></h1>
+          <h1 className="font-castle mt-4 text-[64px] leading-[0.82] sm:text-[92px] lg:text-[110px]">Think Beyond<br/>the <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Move.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
             Play, learn, practice, and analyze chess in one arena — built to teach you <strong className="text-[var(--ink)]">why</strong> a move is good, not just which move to play.
           </p>
@@ -73,14 +73,14 @@ export default function Home() {
             <Link to="/play" className="w-full sm:w-auto"><Button size="lg" className="w-full sm:min-w-44"><Swords size={19} />Play Chess</Button></Link>
             {profile
               ? <a href="#daily" className="w-full sm:w-auto"><Button size="lg" variant="soft" className="w-full sm:w-auto"><Puzzle size={18} />Daily puzzle</Button></a>
-              : <Button size="lg" variant="soft" className="w-full sm:w-auto" onClick={() => openAuth('signup')}>Sign Up Free</Button>}
+              : <Button size="lg" variant="blue" className="w-full sm:w-auto" onClick={() => openAuth('signup')}>Sign Up Free</Button>}
           </div>
           <p className="mt-4 flex max-w-md items-start gap-2 text-[13px] font-semibold leading-relaxed text-[var(--muted)]">
             <Lock size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" />
             Guest play is free and uncounted. Stats, saved games, and analysis unlock with an account — real accounts arrive in Phase 7.
           </p>
         </div>
-        <div aria-hidden className="relative mt-12 overflow-hidden border-y border-[var(--line)] py-3"
+        <div aria-hidden className="relative mt-12 overflow-hidden border-y-[3px] border-[#171008] bg-black/20 py-3"
           style={{ maskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)' }}>
           <div className="ticker flex w-max items-center gap-10 pr-10">
             {[...MARQUEE, ...MARQUEE].map((pc, i) => (
@@ -92,12 +92,12 @@ export default function Home() {
 
       {/* Game modes */}
       <section className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Game modes">
-        {modes.map(({ to, Icon, piece, title, sub, tag }, i) => (
+        {modes.map(({ to, Icon, piece, title, sub, tag, cls }, i) => (
           <motion.div key={title} className="h-full" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i, duration: 0.4 }}>
             {to.startsWith('#')
-              ? <a href={to} className="pixel-panel group relative flex h-full flex-col p-5 transition hover:-translate-y-1">
+              ? <a href={to} className={`px-bar ${cls} group relative flex h-full flex-col p-4 transition hover:-translate-y-1 sm:p-5`}>
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></a>
-              : <Link to={to} className="pixel-panel group relative flex h-full flex-col p-5 transition hover:-translate-y-1">
+              : <Link to={to} className={`px-bar ${cls} group relative flex h-full flex-col p-4 transition hover:-translate-y-1 sm:p-5`}>
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></Link>}
           </motion.div>
         ))}
@@ -109,44 +109,44 @@ export default function Home() {
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
               <Eyebrow>Daily puzzle</Eyebrow>
-              <h2 className="mt-2 text-3xl font-bold">{puzzle.theme}</h2>
+              <h2 className="font-castle mt-1 text-5xl leading-[0.9]">{puzzle.theme}</h2>
               <p className="mt-0.5 text-sm font-semibold text-[var(--muted)]">{new Chess(puzzle.fen).turn() === 'w' ? 'White' : 'Black'} to move · mate in one</p>
             </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${pState === 'solved' ? 'bg-emerald-600 text-white' : pState === 'wrong' ? 'bg-[#d93a2b] text-white' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
+            <span className={`px-chip px-3 py-1 text-[12px] ${pState === 'solved' ? 'px-green' : pState === 'wrong' ? 'px-red' : 'px-soft'}`}>
               {pState === 'solved' ? 'Solved ✓' : pState === 'wrong' ? 'Not mate — reset' : 'Unsolved'}
             </span>
           </div>
           <Board game={pGame} orientation={new Chess(puzzle.fen).turn()} onMove={puzzleMove} interactive={pState !== 'solved'} sizeClass="w-full max-w-[480px]" />
           <div className="mt-4 flex w-full max-w-[480px] flex-col gap-2.5 sm:flex-row">
-            <button onClick={() => setShowHint(h => !h)} className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--surface)] text-sm font-extrabold ring-1 ring-[var(--line)] transition hover:text-[var(--accent)]">
+            <button onClick={() => setShowHint(h => !h)} className="px-btn px-orange flex h-12 flex-1 items-center justify-center gap-1.5 text-[14px]">
               <Lightbulb size={16} />{showHint ? 'Hide hint' : 'Show hint'}
             </button>
-            <button onClick={() => { setPFen(puzzle.fen); setPState('open'); setAttempts(0); setShowHint(false) }} className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--surface)] text-sm font-extrabold ring-1 ring-[var(--line)] transition hover:text-[var(--accent)]">
+            <button onClick={() => { setPFen(puzzle.fen); setPState('open'); setAttempts(0); setShowHint(false) }} className="px-btn px-orange flex h-12 flex-1 items-center justify-center gap-1.5 text-[14px]">
               Reset puzzle
             </button>
           </div>
           <p className="mt-2.5 text-[13px] font-semibold text-[var(--muted)]">
             {pState === 'solved' ? `Solved in ${attempts} ${attempts === 1 ? 'try' : 'tries'} — guest solves are not counted.` : attempts ? `${attempts} ${attempts === 1 ? 'try' : 'tries'} so far. One move mates.` : 'One move mates. Tap a piece to see its legal squares.'}
           </p>
-          {showHint && <p className="mt-1.5 max-w-[480px] rounded-xl bg-[var(--surface)] px-4 py-3 text-sm font-medium ring-1 ring-[var(--line)]">{puzzle.hint}</p>}
+          {showHint && <p className="px-panel mt-2 max-w-[480px] px-4 py-3 text-[15px] font-medium">{puzzle.hint}</p>}
         </div>
         <div>
           <Eyebrow>Study hall</Eyebrow>
-          <h2 className="mt-2 text-3xl font-bold">Get stronger, on purpose.</h2>
-          <div className="mt-2 divide-y divide-[var(--line)]">
+          <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Get stronger, on purpose.</h2>
+          <div className="mt-4">
             {[
-              ['/analysis', LineChart, 'Analysis Studio', 'Stockfish eval + blunder check · account required', 'P2'],
-              ['/openings', BookOpen, 'Opening Explorer', 'Italian to King’s Indian, move by move', 'P3'],
-              ['/puzzles', Puzzle, 'Tactical Puzzles', 'Forks, pins, mates, streaks', 'P4'],
-              ['/academy', GraduationCap, 'Chess Academy', 'Fundamentals to endgames', 'P5'],
-            ].map(([to, Icon, title, sub, phase]) => (
-              <Link key={title} to={to} className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-3.5 transition hover:bg-[var(--surface)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface2)] text-[var(--accent)]"><Icon size={20} /></span>
+              ['/analysis', 'wb', 'Analysis Studio', 'Stockfish eval + blunder check · account required', 'P2', 'px-blue'],
+              ['/openings', 'br', 'Opening Explorer', 'Italian to King’s Indian, move by move', 'P3', 'px-green'],
+              ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', 'P4', 'px-orange'],
+              ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', 'P5', 'px-red'],
+            ].map(([to, pc, title, sub, phase, cls]) => (
+              <Link key={title} to={to} className={`px-bar ${cls} group mb-2.5 flex items-center gap-3.5 px-4 py-3 transition hover:-translate-y-0.5`}>
+                <Piece color={pc[0]} type={pc[1]} className="h-11 w-11 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,.35)]" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-extrabold leading-tight">{title}</span>
-                  <span className="block truncate text-[13px] font-semibold text-[var(--muted)]">{sub}</span>
+                  <span className="font-pixel block text-[15px] uppercase leading-tight">{title}</span>
+                  <span className="block truncate text-[14px] font-semibold text-white/85">{sub}</span>
                 </span>
-                <span className="shrink-0 rounded-md bg-[var(--surface2)] px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[var(--muted)]">{phase}</span><ArrowRight size={17} className="shrink-0 text-[var(--muted)] transition group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
+                <span className="px-badge shrink-0 px-2 py-0.5 text-[18px] leading-none text-[#ffe08a]">{phase}</span>
               </Link>
             ))}
           </div>
@@ -162,14 +162,11 @@ export default function Home() {
 function ModeCard({ Icon, piece, title, sub, tag }) {
   return (<>
     <span className="flex items-start justify-between gap-2">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--surface2)] text-[var(--accent)]"><Icon size={20} /></span>
-      <Piece color={piece[0]} type={piece[1]} className="h-11 w-11 transition group-hover:-translate-y-0.5" />
+      <Piece color={piece[0]} type={piece[1]} className="h-14 w-14 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
+      <span className="px-badge px-2.5 py-1 text-[20px] leading-none text-[#ffe08a]">{tag}</span>
     </span>
-    <span className="mt-4 block text-lg font-black leading-tight">{title}</span>
-    <span className="mt-1 block flex-1 text-[13px] font-semibold leading-snug text-[var(--muted)]">{sub}</span>
-    <span className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3">
-      <span className="text-[10px] font-extrabold uppercase tracking-widest text-[var(--muted)]">{tag}</span>
-      <span className="flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]">Enter<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
-    </span>
+    <span className="font-pixel mt-3 block text-[17px] uppercase leading-tight [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>
+    <span className="mt-1 block flex-1 text-[14.5px] font-semibold leading-snug text-white/85">{sub}</span>
+    <span className="mt-3 flex items-center gap-1 font-pixel text-[13px] uppercase">Enter<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
   </>)
 }

@@ -10,22 +10,22 @@ import GithubIcon from './components/GithubIcon.jsx'
 import { Button } from './components/ui.jsx'
 
 const NAV = [
-  ['/', HomeIcon, 'Home', null], ['/play', Swords, 'Play', null],
-  ['/analysis', LineChart, 'Analysis', 'P2'], ['/openings', BookOpen, 'Openings', 'P3'],
-  ['/puzzles', Puzzle, 'Puzzles', 'P4'], ['/academy', GraduationCap, 'Academy', 'P5'],
-  ['/review', History, 'Game Review', 'P6'], ['/library', Library, 'Library', 'P6'],
-  ['/statistics', BarChart3, 'Statistics', 'P6'], ['/settings', Settings, 'Settings', null],
+  ['/', 'wp', 'Home', null], ['/play', 'bn', 'Play', null],
+  ['/analysis', 'wb', 'Analysis', 'P2'], ['/openings', 'br', 'Openings', 'P3'],
+  ['/puzzles', 'wq', 'Puzzles', 'P4'], ['/academy', 'bk', 'Academy', 'P5'],
+  ['/review', 'wn', 'Game Review', 'P6'], ['/library', 'wr', 'Library', 'P6'],
+  ['/statistics', 'bq', 'Statistics', 'P6'], ['/settings', 'bp', 'Settings', null],
 ]
 function Stub({ title, phase, blurb, gated }) {
   const { profile, openAuth } = React.useContext(PrefsCtx)
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-14 text-center lg:pb-16">
-      <Piece color="b" type="n" className="mx-auto h-24 w-24 opacity-90" />
-      <h1 className="mt-3 text-4xl font-black">{title}</h1>
+      <Piece color="b" type="n" className="bob mx-auto h-28 w-28" />
+      <h1 className="font-castle mt-2 text-6xl">{title}</h1>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">{blurb}</p>
-      <p className="mt-4 inline-block rounded-full bg-[var(--surface2)] px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">Arrives in {phase}</p>
+      <p className="px-chip px-orange mt-4 inline-block px-4 py-1.5 text-[13px]">Arrives in {phase}</p>
       {gated && (
-        <div className="mx-auto mt-6 max-w-md rounded-3xl bg-[var(--surface)] p-5 text-left">
+        <div className="px-panel mx-auto mt-6 max-w-md p-5 text-left">
           <p className="flex items-center gap-2 text-[15px] font-extrabold"><Lock size={17} className="text-[var(--accent)]" />Account required</p>
           <p className="mt-1.5 text-sm font-medium leading-relaxed text-[var(--muted)]">
             {profile
@@ -55,8 +55,8 @@ export function SchemePicker({ scheme, setScheme, dark, compact }) {
       <div className={`grid gap-1.5 ${compact ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3'}`} role="group" aria-label="Color scheme">
         {SCHEMES.map(s => (
           <button key={s.id} onClick={() => setScheme(s.id)} aria-pressed={scheme === s.id}
-            className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition ${scheme === s.id ? (dark ? 'bg-white/[0.09]' : 'bg-[var(--surface2)]') : 'opacity-75 hover:opacity-100'}`}>
-            <span className="grid shrink-0 grid-cols-2 overflow-hidden rounded-md ring-1 ring-black/20">
+            className={`flex items-center gap-2.5 border-[3px] px-2.5 py-2 text-left transition ${scheme === s.id ? 'border-[#171008] bg-[var(--accent)] text-[var(--accent-ink)] shadow-[3px_3px_0_#171008]' : 'border-transparent opacity-80 hover:opacity-100'}`} style={{borderRadius:8}}>
+            <span className="grid shrink-0 grid-cols-2 overflow-hidden ring-1 ring-black/20">
               <span className="h-3 w-3" style={{ background: s.sw[0] }} /><span className="h-3 w-3" style={{ background: s.sw[1] }} />
               <span className="h-3 w-3" style={{ background: s.sw[1] }} /><span className="h-3 w-3" style={{ background: s.sw[0] }} />
             </span>
@@ -64,7 +64,7 @@ export function SchemePicker({ scheme, setScheme, dark, compact }) {
               <span className="block truncate text-[13px] font-extrabold leading-tight">{s.label}</span>
               {!compact && <span className={`block truncate text-[11px] font-semibold ${dark ? 'text-[var(--rail-muted)]' : 'text-[var(--muted)]'}`}>{s.note}</span>}
             </span>
-            <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: s.sw[2] }} />
+            <span className="h-3 w-3 shrink-0 " style={{ background: s.sw[2] }} />
             {scheme === s.id && <Check size={15} className="shrink-0" style={{ color: s.sw[2] }} />}
           </button>
         ))}
@@ -74,11 +74,11 @@ export function SchemePicker({ scheme, setScheme, dark, compact }) {
 }
 function SettingsPage() {
   const { scheme, setScheme, view, setView, theme, toggleTheme, profile, openAuth } = React.useContext(PrefsCtx)
-  const card = 'rounded-3xl bg-[var(--surface)] p-6 text-left'
+  const card = 'px-panel p-6 text-left'
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-10 lg:pb-16">
       <p className="text-xs font-extrabold uppercase tracking-[0.28em] text-[var(--accent)]">Settings</p>
-      <h1 className="mt-1 text-4xl font-black">Make the arena yours.</h1>
+      <h1 className="font-castle mt-1 text-6xl">Make the arena yours.</h1>
       <div className="mt-6 grid gap-4">
         <section className={card}><SchemePicker scheme={scheme} setScheme={setScheme} /></section>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -87,11 +87,11 @@ function SettingsPage() {
             <div className="grid grid-cols-2 gap-2">
               {[['2d', Square, '2D board'], ['3d', Box, '3D arena']].map(([v, Icon, label]) => (
                 <button key={v} onClick={() => setView(v)} aria-pressed={view === v}
-                  className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-extrabold transition ${view === v ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)] hover:text-[var(--accent)]'}`}>
+                  className={`flex items-center justify-center gap-2 px-3 py-3 font-pixel text-[14px] uppercase transition ${view === v ? 'px-chip px-gold' : 'px-chip px-soft'}`}>
                   <Icon size={16} />{label}</button>
               ))}
             </div>
-            <button onClick={(e) => toggleTheme(e)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--surface2)] px-3 py-3 text-sm font-extrabold transition hover:text-[var(--accent)]">
+            <button onClick={(e) => toggleTheme(e)} className="px-btn px-blue mt-3 flex w-full items-center justify-center gap-2 px-3 py-3 text-[14px]">
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </button>
           </section>
@@ -122,32 +122,32 @@ function AuthModal({ mode, setMode, close, profile, setProfile }) {
   }
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={mode === 'signup' ? 'Sign up' : 'Log in'} onClick={close}>
-      <div className="page-in w-full max-w-md rounded-t-[28px] bg-[var(--surface)] p-6 sm:rounded-[28px]" onClick={e => e.stopPropagation()}>
+      <div className="page-in px-panel w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span>
-            <div><h2 className="text-2xl font-black">{mode === 'signup' ? 'Join Gambitra' : 'Welcome back'}</h2>
+            <span className="flex h-12 w-12 items-center justify-center bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span>
+            <div><h2 className="font-castle text-4xl leading-[0.9]">{mode === 'signup' ? 'Join Gambitra' : 'Welcome back'}</h2>
             <p className="text-[13px] font-semibold text-[var(--muted)]">Think beyond the move.</p></div>
           </div>
-          <button onClick={close} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface2)]"><X size={17} /></button>
+          <button onClick={close} aria-label="Close" className="px-chip px-red flex h-10 w-10 items-center justify-center"><X size={17} /></button>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-[var(--surface2)] p-1" role="group" aria-label="Auth mode">
+        <div className="mt-5 grid grid-cols-2 gap-1.5 border-[3px] border-[#171008] bg-black/25 p-1.5" style={{borderRadius:8}} role="group" aria-label="Auth mode">
           {[['signup', 'Sign up'], ['login', 'Log in']].map(([m, label]) => (
             <button key={m} onClick={() => { setMode(m); setErr('') }} aria-pressed={mode === m}
-              className={`h-10 rounded-lg text-sm font-extrabold ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--muted)]'}`}>{label}</button>
+              className={`h-11 font-pixel text-[14px] uppercase ${mode === m ? 'px-chip px-gold' : 'text-[var(--muted)]'}`}>{label}</button>
           ))}
         </div>
         <form onSubmit={guest} className="mt-4 space-y-3">
           <label className="block"><span className="mb-1 block text-[13px] font-extrabold">Username</span>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. KnightRiderPH" autoComplete="username"
-              className="h-12 w-full rounded-xl border-2 border-[var(--line)] bg-[var(--bg)] px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
+              className="px-input h-12 w-full px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
           <label className="block"><span className="mb-1 block text-[13px] font-extrabold">Email <span className="font-semibold text-[var(--muted)]">(for Phase 7 accounts)</span></span>
             <input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="you@example.com" autoComplete="email"
-              className="h-12 w-full rounded-xl border-2 border-[var(--line)] bg-[var(--bg)] px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
+              className="px-input h-12 w-full px-3.5 font-semibold placeholder:text-[var(--muted)]" /></label>
           {err && <p className="text-sm font-bold text-[#fb7185]" role="alert">{err}</p>}
           <Button type="submit" size="lg" className="w-full">{mode === 'signup' ? <><UserPlus size={18} />Create guest profile</> : <><LogIn size={18} />Continue as guest</>}</Button>
         </form>
-        <p className="mt-4 rounded-2xl bg-[var(--surface2)] px-4 py-3 text-[13px] font-semibold leading-relaxed text-[var(--muted)]">
+        <p className="mt-4 border-[3px] border-[#171008] bg-black/20 px-4 py-3 text-[14px] font-semibold leading-relaxed text-[var(--muted)]" style={{borderRadius:8}}>
           Honest bit: real accounts, online matchmaking and cloud sync land in <strong className="text-[var(--ink)]">Phase 7 (Supabase)</strong>. Today this saves a guest profile on your device only — no password, nothing uploaded, and guest games are not counted until real accounts open.
         </p>
       </div>
@@ -163,16 +163,16 @@ function Footer() {
     <footer className="relative overflow-hidden pb-24 pt-9 lg:pb-8" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
       <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-2.5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="font-display text-lg">GAMBITRA</span></p>
+          <p className="flex items-center gap-2.5"><span className="px-chip px-gold flex h-12 w-12 items-center justify-center"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="font-castle text-4xl leading-[0.85]">Gambitra</span></p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-extrabold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] transition hover:brightness-105"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
         {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=online', 'Play Online'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle']])}
         {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy']])}
       </div>
       <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
         <span>© 2027 Gambitra · Guest play is uncounted — stats need an account</span>
-        <span>Pixel pieces/avatars: original code-drawn · Stockfish in Phase 2</span>
+        <span>Pixel Staunton after Cburnett (BSD) · Stockfish in Phase 2</span>
       </div>
     </footer>
   )
@@ -204,33 +204,33 @@ function Shell() {
   const prefs = { scheme, setScheme, view, setView, theme, toggleTheme, profile, setProfile: setProfileState, openAuth: (m = 'signup') => setAuth(m) }
   const Brand = ({ small }) => (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className={`flex items-center justify-center border-[3px] border-[#171008] bg-[var(--accent)] ${small ? 'h-10 w-10' : 'h-11 w-11'}`}><Piece color="b" type="n" className={small ? 'h-8 w-8' : 'h-9 w-9'} /></span>
+      <span className={`px-chip px-gold flex items-center justify-center ${small ? 'h-11 w-11' : 'h-12 w-12'}`}><Piece color="b" type="n" className={small ? 'h-9 w-9' : 'h-10 w-10'} /></span>
       <span className="leading-none">
-        <span className={`font-display block ${small ? 'text-[13px]' : 'text-[15px]'}`}>GAMBITRA</span>
+        <span className={`font-castle block leading-[0.85] ${small ? 'text-[26px]' : 'text-[36px]'}`}>Gambitra</span>
         <span className={`block text-[9px] font-extrabold uppercase tracking-[0.22em] opacity-60 ${small ? 'hidden min-[420px]:block' : ''}`}>Think beyond the move</span>
       </span>
     </Link>
   )
   const NavList = () => (
     <nav className="flex flex-col gap-0.5" aria-label="Main">
-      {NAV.map(([to, Icon, label, phase]) => (
+      {NAV.map(([to, pc, label, phase]) => (
         <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
-          `group flex items-center gap-3 whitespace-nowrap px-3 py-2.5 text-[16px] font-bold transition ${isActive ? 'border-[3px] border-[#171008] bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--rail-muted)] hover:bg-white/[0.06] hover:text-[var(--rail-ink)]'}`}>
-          <Icon size={19} className="shrink-0" /><span className="flex-1">{label}</span>
-          {phase && <span className="rounded-md bg-white/10 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wide">{phase}</span>}
+          `group flex items-center gap-3 whitespace-nowrap px-3 py-2 font-pixel text-[15px] uppercase transition ${isActive ? 'px-bar px-green' : 'text-[var(--rail-muted)] hover:bg-white/[0.08] hover:text-[var(--rail-ink)]'}`} style={{borderRadius:8}}>
+          <Piece color={pc[0]} type={pc[1]} className="h-7 w-7 shrink-0" /><span className="flex-1">{label}</span>
+          {phase && <span className="px-badge px-1.5 py-px text-[15px] leading-none text-[#ffe08a]">{phase}</span>}
         </NavLink>
       ))}
     </nav>
   )
   const AuthButtons = ({ compact }) => profile ? (
-    <Link to="/settings" className="flex items-center gap-2.5 rounded-full bg-white/[0.07] py-1.5 pl-1.5 pr-4 transition hover:bg-white/[0.12]">
-      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-sm font-black text-[var(--accent-ink)]">{profile.name.slice(0, 1).toUpperCase()}</span>
+    <Link to="/settings" className="px-chip px-gold flex items-center gap-2.5 py-1.5 pl-1.5 pr-4">
+      <span className="flex h-8 w-8 items-center justify-center border-2 border-[#171008] bg-[#69b93e] font-pixel text-sm text-white">{profile.name.slice(0, 1).toUpperCase()}</span>
       <span className="max-w-[110px] truncate text-sm font-extrabold">{profile.name}</span>
     </Link>
   ) : (
     <div className="flex items-center gap-2">
-      <button onClick={() => setAuth('login')} className="h-10 whitespace-nowrap rounded-xl px-2.5 text-[13px] font-extrabold text-[var(--rail-ink)] transition hover:bg-white/[0.08] sm:px-4 sm:text-sm">Log In</button>
-      <button onClick={() => setAuth('signup')} className="h-10 whitespace-nowrap rounded-xl bg-[var(--accent)] px-3 text-[13px] font-extrabold text-[var(--accent-ink)] shadow-[0_3px_0_var(--accent-deep)] transition hover:brightness-105 active:translate-y-[2px] active:shadow-none sm:px-5 sm:text-sm">Sign Up</button>
+      <button onClick={() => setAuth('login')} className="px-btn px-blue h-11 whitespace-nowrap px-2.5 text-[12px] sm:px-5 sm:text-[13px]">Log In</button>
+      <button onClick={() => setAuth('signup')} className="px-btn px-green h-11 whitespace-nowrap px-2.5 text-[12px] sm:px-5 sm:text-[13px]">Sign Up</button>
     </div>
   )
   return (
@@ -238,36 +238,36 @@ function Shell() {
     <div className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col overflow-y-auto px-3.5 py-4 lg:flex" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
         <div className="px-1.5"><Brand /></div>
-        <Link to="/play" className="pixel-btn mt-5 flex h-12 items-center justify-center gap-2 bg-[var(--accent)] text-[16px] font-bold text-[var(--accent-ink)] hover:brightness-110">
+        <Link to="/play" className="px-btn px-green mt-5 flex h-[54px] items-center justify-center gap-2 text-[17px]">
           <Swords size={18} />Play Chess
         </Link>
         <div className="mt-4"><NavList /></div>
         <div className="mt-5 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
         <div className="mt-auto space-y-3 pt-5">
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-white/[0.07] px-3 py-2.5 text-sm font-extrabold transition hover:text-[var(--accent)]"><GithubIcon size={16} />GitHub<Star size={14} /></a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-dark flex items-center justify-center gap-2 px-3 py-2.5 text-[14px]"><GithubIcon size={16} />GitHub<Star size={14} /></a>
           <p className="px-1 text-[11px] font-semibold leading-relaxed text-[var(--rail-muted)]">Phase 1 · Home + Play.<br />Guest games uncounted — stats need an account.</p>
         </div>
       </aside>
       <header className="fixed inset-x-0 top-0 z-30 lg:left-60" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
-        <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-5">
+        <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-2 px-3 sm:px-5">
           <div className="lg:hidden"><Brand small /></div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick">
             {[['/play?mode=ai', Bot, 'Vs Computer'], ['/play?mode=online', Globe, 'Online'], ['/play?mode=local', Users, 'Vs Friend'], ['/puzzles', Puzzle, 'Puzzles']].map(([to, Icon, label]) => (
-              <Link key={label} to={to} className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[13.5px] font-extrabold text-[var(--rail-muted)] transition hover:bg-white/[0.07] hover:text-[var(--rail-ink)]"><Icon size={16} />{label}</Link>
+              <Link key={label} to={to} className="flex items-center gap-1.5 px-3 py-2 font-pixel text-[13px] uppercase text-[var(--rail-muted)] transition hover:bg-white/[0.08] hover:text-[var(--rail-ink)]" style={{borderRadius:8}}><Icon size={16} />{label}</Link>
             ))}
           </nav>
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/[0.07] transition hover:text-[var(--accent)] sm:flex"><GithubIcon size={18} /></a>
-            <button onClick={toggleTheme} aria-label="Toggle dark theme" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/[0.07] transition hover:rotate-12 sm:flex">{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label="GitHub" className="px-chip px-dark hidden h-11 w-11 items-center justify-center sm:flex"><GithubIcon size={18} /></a>
+            <button onClick={toggleTheme} aria-label="Toggle dark theme" className="px-chip px-orange hidden h-11 w-11 items-center justify-center sm:flex">{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
             <AuthButtons />
-            <button onClick={() => setMenu(m => !m)} aria-label="Menu" aria-expanded={menu} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.07] lg:hidden">{menu ? <X size={18} /> : <Menu size={18} />}</button>
+            <button onClick={() => setMenu(m => !m)} aria-label="Menu" aria-expanded={menu} className="px-chip px-orange flex h-11 w-10 shrink-0 items-center justify-center lg:hidden">{menu ? <X size={18} /> : <Menu size={18} />}</button>
           </div>
         </div>
         {menu && (
           <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 pb-5 pt-2 lg:hidden">
-            <Link to="/play" className="mb-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-[15px] font-black text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)]"><Swords size={18} />Play Chess<ChevronRight size={16} /></Link>
+            <Link to="/play" className="px-btn px-green mb-3 flex h-[54px] items-center justify-center gap-2 text-[16px]"><Swords size={18} />Play Chess<ChevronRight size={16} /></Link>
             <NavList />
-            <button onClick={toggleTheme} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.07] px-3 py-3 text-sm font-extrabold">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+            <button onClick={toggleTheme} className="px-btn px-blue mt-3 flex w-full items-center justify-center gap-2 px-3 py-3 text-[14px]">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
             <div className="mt-4 border-t border-white/10 pt-4"><SchemePicker scheme={scheme} setScheme={setScheme} dark compact /></div>
           </div>
         )}
@@ -283,14 +283,14 @@ function Shell() {
         <Footer />
       </div></main>
       <nav className="fixed inset-x-3 bottom-3 z-30 lg:hidden" aria-label="Primary">
-        <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
-          {[['/', HomeIcon, 'Home'], ['/puzzles', Puzzle, 'Puzzles'], ['/play', Swords, 'Play'], ['/academy', GraduationCap, 'Learn'], ['/settings', Settings, 'More']].map(([to, Icon, label], i) => i === 2 ? (
-            <NavLink key={to} to={to} aria-label="Play" className="pixel-btn relative -top-4 mx-auto flex h-14 w-14 items-center justify-center bg-[var(--accent)]">
-              <Piece color="b" type="n" className="h-10 w-10" />
+        <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{borderRadius:12,background:'var(--rail)',color:'var(--rail-ink)'}}>
+          {[['/', 'wp', 'Home'], ['/puzzles', 'wq', 'Puzzles'], ['/play', 'bn', 'Play'], ['/academy', 'bk', 'Learn'], ['/settings', 'bp', 'More']].map(([to, pc, label], i) => i === 2 ? (
+            <NavLink key={to} to={to} aria-label="Play" className="px-btn px-green relative -top-5 mx-auto flex h-16 w-16 items-center justify-center">
+              <Piece color="w" type="n" className="h-12 w-12" />
             </NavLink>
           ) : (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] font-extrabold transition ${isActive ? 'bg-white/[0.09] text-[var(--accent)]' : 'text-[var(--rail-muted)]'}`}>
-              <Icon size={20} />{label}
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-1.5 font-pixel text-[11px] uppercase transition ${isActive ? 'bg-white/[0.12] text-[#ffe08a]' : 'text-[var(--rail-muted)]'}`} style={{borderRadius:8}}>
+              <Piece color={pc[0]} type={pc[1]} className="h-7 w-7" />{label}
             </NavLink>
           ))}
         </div>

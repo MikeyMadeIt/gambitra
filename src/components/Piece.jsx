@@ -1,47 +1,63 @@
-// Original pixel chess pieces + avatars, code-drawn bitmaps for Gambitra (no copied art).
-// Silhouette maps: '#' = body. Outline/shade/accent are derived at render.
+// Gambitra pixel Staunton pieces — 24x24 bitmaps pixelated from the Cburnett
+// Staunton shapes (Colin M.L. Burnett, Wikimedia Commons, BSD-style license;
+// credit in README/footer), recolored ivory vs blue-ebony like a retro RPG board.
+// Chars: # outline, o body, s shade, d detail line.
 const MAPS = {
-  p: ['.....##.....','....####....','....####....','.....##.....','....####....','...######...','....####....','...######...','..########..','.##########.','############','############'],
-  r: ['.##..##..##.','.##..##..##.','.##########.','..########..','...######...','...######...','...######...','..########..','.##########.','.##########.','############','############'],
-  n: ['....##......','...####.....','..######....','.########...','.###.#####..','..########..','...#######..','....######..','....#####...','...######...','.##########.','############','############'],
-  b: ['.....##.....','....####....','...######...','...######...','....####....','...######...','..########..','...######...','..########..','.##########.','############','############'],
-  q: ['#...#..#...#','##..####..##','.##########.','..########..','...######...','....####....','...######...','..########..','.##########.','.##########.','############','############'],
-  k: ['.....##.....','...######...','.....##.....','....####....','...######...','...######...','..########..','..########..','.##########.','.##########.','############','############'],
+  wp: ["........................", "........................", "........................", "........................", "...........##...........", "..........#ss#..........", ".........#soos#.........", ".........#soos#.........", ".........#soos#.........", "........#soooos#........", "........#oooooo#........", "........#oooooo#........", "........#oooooo#........", ".........#oooo#.........", "........#soooos#........", ".......#oooooooo#.......", "......#soooooooos#......", "......#oooooooooo#......", "......soooooooooos......", ".....#soooooooooos#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
+  wn: ["........................", "........................", "........................", "...........#............", ".......##.##............", ".......#s#ss##..........", ".......#oooooos#........", "......#ssooooooo##......", ".....#s#soooooooo#......", ".....#osoooosooooo#.....", "....#ooooooo#ooooos.....", "....#oooooos#oooooo#....", "...#oooooos##oooooo#....", "...##sooo##.soooooo#....", "...#oooo##.#soooooos#...", "...#o#s#...#ooooooos#...", "....###...#ooooooooo#...", ".........#oooooooooo#...", "........#ooooooooooo#...", "........#ooooooooooo#...", ".......##sssssssssss#...", "........############....", "........................", "........................"],
+  wb: ["........................", "........................", "........................", "..........####..........", "..........#oo#..........", "..........####..........", "..........#ss#..........", "........##oooo##........", "........#oossoo#........", ".......#oos##soo#.......", ".......#ooossooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......##oooooo##.......", "........##ssss##........", "........#oooooo#........", ".......##########.......", "......#soooooooos#......", "......#oooooooooo#......", ".....#soooooooooos#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
+  wr: ["........................", "........................", "........................", "........................", "......##...##...##......", ".....#ss###ss###ss#.....", ".....#oosssoosssoo#.....", ".....##############.....", "......#soooooooos#......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#ssssssss#.......", "......##oooooooo##......", "......############......", "......#oooooooooo#......", "....################....", "....#ssssssssssssss#....", ".....##############.....", "........................", "........................"],
+  wq: ["........................", "........................", "........................", ".......#...##...#.......", "......#o#.#ss#.#o#......", "..###.#s#..##..#s#.###..", "..so#..##..##..##..#os..", "..###..##..##..##..###..", "...##..##..##..##..##...", "...###.#s#.ss.#s#.###...", "....s#.#o##ss##o#.#s....", "....#o##os#oo#so##o#....", "....#os#os#oo#so#so#....", "....################....", "....#soooooooooooos#....", ".....#s##########s#.....", "......#oooooooooo#......", "......############......", ".....#soooooooooos#.....", ".....#oooooooooooo#.....", ".....###ssssssss###.....", "........................", "........................", "........................"],
+  wk: ["........................", "........................", "........................", "...........##...........", "..........####..........", "...........##...........", "...........##...........", "..........#oo#..........", ".....######oo######.....", "...##oooo##oo##oooo##...", "...#oooooo#ss#oooooo#...", "...sooooooo##ooooooos...", "...#ooooooossooooooo#...", "...#ooooooossooooooo#...", "....#ooooss##ssoooo#....", ".....#s##ssooss##s#.....", "......#oos####sso#......", "......##ssooooss##......", "......#os######so#......", ".....#soooooooooos#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
+  bp: ["........................", "........................", "........................", "........................", "...........##...........", "..........#oo#..........", ".........#oooo#.........", ".........#oooo#.........", ".........#oooo#.........", "........#oooooo#........", "........#oooooo#........", "........#oooooo#........", "........#oooooo#........", ".........#oooo#.........", "........#oooooo#........", ".......#oooooooo#.......", "......#oooooooooo#......", "......#oooooooooo#......", "......#oooooooooo#......", ".....#oooooooooooo#.....", ".....#oooooooooooo#.....", "......############......", "........................", "........................"],
+  bn: ["........................", "........................", "........................", "...........#............", ".......##.##............", ".......#o#oo##..........", ".......#ooooodd#........", "......#ssoooooodd#......", ".....#odsoooooood#......", ".....#osoooooooood#.....", "....#oooooooooooosd.....", "....#oooooooooooood#....", "...#ooooooo#ooooood#....", "...#dsoooo#.#ooooos#....", "...#oooo##.#oooooosd#...", "...#ooo#...#oooooood#...", "....###...#ooooooood#...", ".........#oooooooood#...", "........#ooooooooood#...", "........#ooooooooood#...", ".......#oooooooooood#...", "........############....", "........................", "........................"],
+  bb: ["........................", "........................", "........................", "..........####..........", "..........#oo#..........", "..........#oo#..........", "..........#oo#..........", "........##oooo##........", "........#oossoo#........", ".......#oosddsoo#.......", ".......#ooossooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", "........#ssssss#........", "........#oooooo#........", ".......#oooooooo#.......", "......#oooooooooo#......", "......#oddddddddo#......", ".....#oooooooooooo#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
+  br: ["........................", "........................", "........................", "........................", "......##...##...##......", ".....#oo###oo###oo#.....", ".....#oooooooooooo#.....", ".....#ssssssssssss#.....", "......#osssssssso#......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#oooooooo#.......", ".......#ssssssss#.......", "......#ssssssssss#......", "......#oooooooooo#......", "......#oooooooooo#......", "....##ssssssssssss##....", "....#oooooooooooooo#....", ".....##############.....", "........................", "........................"],
+  bq: ["........................", "........................", "........................", ".......#...##...#.......", "......#o#.#oo#.#o#......", "..###.#o#..##..#o#.###..", "..#o#..##..##..##..#o#..", "..#o#..##..##..##..#o#..", "...##..##..##..##..##...", "...#o#.#o#.##.#o#.#o#...", "....##.#oo#oo#oo#.##....", "....#o#oooooooooo#o#....", "....#oooooooooooooo#....", "....#oooooooooooooo#....", "....#oossddddddssoo#....", ".....#dsoooooooosd#.....", "......#ssssssssss#......", "......#oooooooooo#......", ".....#dssoooooossd#.....", ".....#oossddddssoo#.....", ".....#ddssssssssdd#.....", ".......##########.......", "........................", "........................"],
+  bk: ["........................", "........................", "........................", "...........##...........", "..........#oo#..........", "...........##...........", "...........##...........", "..........#oo#..........", ".....#####oooo#####.....", "...#ddssdsoooosdssdd#...", "...dsoooosdoodsoooosd...", "...doooooossssooooood...", "...doooooooddoooooood...", "...#doooooossooooood#...", "....#dooossddssoood#....", ".....#dddssoossddd#.....", "......#oosddddsso#......", "......#dssoooossd#......", "......#osddddddso#......", ".....#oddddddddddo#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
 }
-const DETAIL = { // accent pixels [x,y]
-  p: [[5,7],[6,7]], r: [[5,5],[6,5]], n: [[4,3]], b: [[6,2],[5,3],[6,4]],
-  q: [[0,0],[3,0],[8,0],[11,0],[5,5],[6,5]], k: [[5,1],[6,1],[5,5],[6,5]],
+const PAL = {
+  w: { '#': '#171008', o: '#f7f1de', s: '#c9b48c', d: '#e8b93e' },
+  b: { '#': '#0a0d14', o: '#3d4658', s: '#77879c', d: '#e6ecf4' },
 }
-function runs(row) { const out=[]; let s=null; for(let i=0;i<=row.length;i++){ if(row[i]==='#'&&s===null)s=i; if(row[i]!=='#'&&s!==null){out.push([s,i-s]);s=null} } return out }
-export default function Piece({ color, type, className='', style }) {
-  const map = MAPS[type] || MAPS.p
-  const fill = color==='w' ? '#d7e1ec' : '#414c5c'
-  const shade = color==='w' ? '#93a7bc' : '#232b36'
-  const hi = color==='w' ? '#ffffff' : '#6b7a8d'
-  const outline = '#10151d'
-  const cells=[]
-  map.forEach((row,y)=>runs(row).forEach(([x,w],i)=>{
-    cells.push(<rect key={`o${y}-${i}`} x={x-0.55} y={y-0.55} width={w+1.1} height={2.1} fill={outline}/>)
-  }))
-  map.forEach((row,y)=>runs(row).forEach(([x,w],i)=>{
-    cells.push(<rect key={`f${y}-${i}`} x={x} y={y} width={w} height={1.02} fill={fill}/>)
-    if(w>3) cells.push(<rect key={`s${y}-${i}`} x={x+w-2} y={y} width={2} height={1.02} fill={shade}/>)
-    if(w>4&&y<map.length-2) cells.push(<rect key={`h${y}-${i}`} x={x+1} y={y} width={1} height={1.02} fill={hi}/>)
-  }))
-  ;(DETAIL[type]||[]).forEach(([x,y],i)=>cells.push(<rect key={`a${i}`} x={x} y={y} width={1.02} height={1.02} fill={type==='n'?'#10151d':'#e8b93e'}/>))
-  return <svg viewBox={`-1 -1 14 ${map.length+2}`} className={`pointer-events-none select-none ${className}`} style={style} shapeRendering="crispEdges" aria-hidden>{cells}</svg>
+function runs(row) {
+  const out = []
+  for (let i = 0; i < row.length;) {
+    if (row[i] === '.') { i++; continue }
+    let j = i
+    while (j < row.length && row[j] === row[i]) j++
+    out.push([i, j - i, row[i]]); i = j
+  }
+  return out
 }
-// Original pixel avatar portraits (12x12). variant: 'hero' | 'engine' | 'guest'
+export default function Piece({ color, type, className = '', style }) {
+  const map = MAPS[color + type] || MAPS.wp
+  const pal = PAL[color] || PAL.w
+  return (
+    <svg viewBox="0 0 24 24" className={`pointer-events-none select-none ${className}`} style={style} shapeRendering="crispEdges" aria-hidden>
+      {map.flatMap((row, y) => runs(row).map(([x, w, c], i) => (
+        <rect key={`${y}-${i}`} x={x} y={y} width={w + 0.02} height={1.02} fill={pal[c]} />
+      )))}
+    </svg>
+  )
+}
+// Original 16x16 pixel avatar portraits. variant: hero | engine | guest
 const FACE = [
- '...HHHHHH...','..HHHHHHHH..','.HHHHHHHHHH.','.HHSSSSSSHH.','.HSSSSSSSSH.','..SESSSSES..','..SSSSSSSS..','...SSMMSS...','....SSSS....','..CCCCCCCC..','.CCCCCCCCCC.','CCCCCCCCCCCC']
+  '....HHHHHHHH....','..HHHHHHHHHHHH..','.HHHHHHHHHHHHHH.','.HHHSSSSSSSSH H.'.replace(' ','H'),
+  '.HHSSSSSSSSSSHH.','.HSSSSSSSSSSSSH.','..SSSSSSSSSSSS..','..SSEESSSSEESS..',
+  '..SSEESSSSEESS..','..SSSSSSSSSSSS..','...SSSSMMSSSS...','....SSSSSSSS....',
+  '.....SSSSSS.....','...CCCCCCCCCC...','..CCCCCCCCCCCC..','.CCCCCCCCCCCCCC.']
 const PALETTES = {
-  hero:{H:'#3a2a4a',S:'#f2c49b',E:'#1b2430',M:'#b3543f',C:'#2f6db3'},
-  engine:{H:'#141a24',S:'#9fb4c7',E:'#e8b93e',M:'#39424e',C:'#7a2430'},
-  guest:{H:'#5a3a22',S:'#e8b088',E:'#1b2430',M:'#a34a38',C:'#3f7a4a'},
+  hero: { H: '#4a2c5a', S: '#f2c49b', E: '#1b2430', M: '#b3543f', C: '#2f6db3' },
+  engine: { H: '#141a24', S: '#a8bdd0', E: '#e8b93e', M: '#39424e', C: '#7a2430' },
+  guest: { H: '#5a3a22', S: '#e8b088', E: '#1b2430', M: '#a34a38', C: '#3f7a4a' },
 }
-export function PixelAvatar({ variant='hero', className='' }) {
-  const pal = PALETTES[variant]||PALETTES.hero
-  return <svg viewBox="0 0 12 12" className={className} shapeRendering="crispEdges" aria-hidden>
-    {FACE.flatMap((row,y)=>[...row].map((c,x)=>c==='.'?null:<rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={pal[c]}/>))}
-  </svg>
+export function PixelAvatar({ variant = 'hero', className = '' }) {
+  const pal = PALETTES[variant] || PALETTES.hero
+  return (
+    <svg viewBox="0 0 16 16" className={className} shapeRendering="crispEdges" aria-hidden>
+      {FACE.flatMap((row, y) => [...row].map((c, x) => c === '.' ? null :
+        <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={pal[c]} />))}
+    </svg>
+  )
 }
