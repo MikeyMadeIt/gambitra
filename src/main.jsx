@@ -8,3 +8,11 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// Loading screen: hold briefly so it registers, then reveal once.
+const bootStart = performance.now()
+requestAnimationFrame(() => {
+  const wait = Math.max(0, 850 - (performance.now() - bootStart))
+  setTimeout(() => document.getElementById('boot')?.classList.add('done'), wait)
+})
+setTimeout(() => document.getElementById('boot')?.classList.add('done'), 3000) // failsafe

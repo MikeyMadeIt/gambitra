@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useMemo, useRef, useState } from 'react'
+const Board3D = lazy(() => import('./Board3D.jsx'))
 import Piece from './Piece.jsx'
 import { usePrefs } from '../lib/prefs.js'
 const FILES = 'abcdefgh'
@@ -19,6 +20,11 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = board[r][f]; if (p?.type === 'k' && p.color === game.turn()) return p.square }
     return null
   }, [game, board])
+  if (is3d) return (
+    <Suspense fallback={<div className={`${sizeClass} mx-auto flex aspect-[4/3.4] items-center justify-center border-2 text-sm font-bold`} style={{ borderColor: 'var(--rail)', background: 'var(--rail)', color: 'var(--rail-ink)' }}>Carving the pieces…</div>}>
+      <Board3D game={game} orientation={orientation} onMove={onMove} interactive={interactive} sizeClass={sizeClass} />
+    </Suspense>
+  )
   const ranks = orientation === 'w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0]
   const files = orientation === 'w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0]
   function tryMove(from, to) {
@@ -48,11 +54,15 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     setDrag(null)
   }
   return (
-    <div className={`${sizeClass} mx-auto select-none ${is3d ? 'board3d-wrap py-6' : ''}`}>
-      <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
-        className={`relative aspect-square w-full rounded-xl border-4 shadow-[0_24px_60px_rgba(0,0,0,.5)] ${is3d ? 'board3d' : 'board-flat overflow-hidden'}`}
-        style={{ touchAction: 'none', borderColor: 'var(--rail)' }}>
-        <div className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-[8px]">
+    <div className={`${sizeClass} mx-auto select-none`}>
+      <div className="flex">
+        <div className="grid w-6 shrink-0 grid-rows-8 py-[3px]" aria-hidden>
+          {ranks.map(r => <span key={r} className="flex items-center justify-center text-[13px] font-extrabold text-[var(--muted)]">{8 - r}</span>)}
+        </div>
+        <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
+          className="board-flat relative aspect-square min-w-0 flex-1 overflow-hidden border-4 shadow-[0_24px_60px_rgba(0,0,0,.5)]"
+          style={{ touchAction: 'none', borderColor: 'var(--rail)' }}>
+        <div className="grid h-full w-full grid-cols-8 grid-rows-8">
           {ranks.map(r => files.map(f => {
             const sq = FILES[f] + (8 - r)
             const piece = board[r][f]
@@ -66,11 +76,9 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
                 onPointerDown={(e) => onPointerDown(e, sq, piece)}
                 className="relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 style={{ background: bg }}>
-                {f === files[0] && <span className="absolute left-0.5 top-0.5 text-[10px] font-bold" style={{ color: light ? 'var(--sq-dark)' : 'var(--sq-light)' }}>{8 - r}</span>}
-                {r === ranks[7] && <span className="absolute bottom-0.5 right-1 text-[10px] font-bold" style={{ color: light ? 'var(--sq-dark)' : 'var(--sq-light)' }}>{FILES[f]}</span>}
                 {target && !piece && <span className="absolute h-[26%] w-[26%] rounded-full bg-black/35" />}
                 {target && piece && <span className="absolute inset-[3%] rounded-full border-4 border-black/45" />}
-                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className="piece-img h-[88%] w-[88%] drop-shadow-[0_3px_3px_rgba(0,0,0,.35)]" />}
+                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[92%] w-[92%] drop-shadow-[0_4px_3px_rgba(0,0,0,.4)] ${last && last.to === sq ? 'piece-pop' : ''}`} />}
               </button>
             )
           }))}
@@ -79,6 +87,10 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
           const s = rect.width / 8
           return <Piece color={p.color} type={p.type} className="absolute z-10 drop-shadow-[0_10px_10px_rgba(0,0,0,.5)]"
             style={{ left: drag.x - rect.left - s / 2, top: drag.y - rect.top - s / 2, width: s, height: s }} /> })()}
+        </div>
+      </div>
+      <div className="ml-6 grid grid-cols-8 pt-1" aria-hidden>
+        {files.map(f => <span key={f} className="text-center text-[13px] font-extrabold uppercase text-[var(--muted)]">{FILES[f]}</span>)}
       </div>
     </div>
   )

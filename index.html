@@ -7,7 +7,23 @@
 <meta name="description" content="Gambitra is an interactive chess platform for playing, learning, practicing, and analyzing chess." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23171008'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23c9a227'%3E%E2%99%9E%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#140d05;color:#f3ead8;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#boot .boot-word{font-size:30px;font-weight:800;letter-spacing:.14em}
+#boot .boot-tag{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c4ab7d}
+#boot .boot-track{width:190px;height:5px;background:rgba(255,255,255,.14);overflow:hidden}
+#boot .boot-fill{height:100%;background:linear-gradient(90deg,#9a7b14,#e3c565);transform-origin:left;animation:boot-bar .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes boot-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<script>try{var s=JSON.parse(localStorage.getItem('gambitra_v1')||'{}');if(s.theme==='light')document.documentElement.classList.remove('dark');if(s.scheme)document.documentElement.dataset.scheme=s.scheme}catch(e){}</script>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body>
+<div id="boot" aria-hidden="true">
+  <svg class="boot-knight" width="86" height="86" viewBox="0 0 45 45"><g fill="none" stroke="#e3c565" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#f3ead8"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.04-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.99-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.99 2.5-3c1 0 1 3 1 3" fill="#f3ead8"/><circle cx="15.5" cy="15.5" r=".6" fill="#140d05" stroke="#140d05"/><path d="M24.55 10.4l-.45 1.45.5 1.5" stroke="#140d05"/></g></svg>
+  <div class="boot-word">GAMBITRA</div>
+  <div class="boot-track"><div class="boot-fill"></div></div>
+  <div class="boot-tag">Think beyond the move</div>
+</div>
+<div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>
