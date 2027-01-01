@@ -9,7 +9,7 @@ export const buttonVariants = cva(
       primary: 'px-green', blue: 'px-blue', orange: 'px-orange', gold: 'px-gold',
       soft: 'px-soft', dark: 'px-dark', danger: 'px-red',
       outline: 'px-soft', ghost: 'px-soft',
-    }, size: { sm: 'h-10 px-4 text-[13px]', md: 'h-12 px-6 text-[15px]', lg: 'h-[58px] px-8 text-[17px]' } },
+    }, size: { sm: 'h-11 px-4 text-[13px]', md: 'h-12 px-6 text-[15px]', lg: 'h-[58px] px-8 text-[17px]' } },
     defaultVariants: { variant: 'primary', size: 'md' } })
 export function Button({ variant, size, className, ...props }) {
   return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />
@@ -20,7 +20,7 @@ export function Segmented({ options, value, onChange, label, className }) {
       style={{ gridTemplateColumns: `repeat(${options.length},1fr)`, borderRadius: 8 }}>
       {options.map(o => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
-          className={cn('flex h-11 items-center justify-center gap-1.5 px-2 font-pixel text-[14px] uppercase',
+          className={cn('flex h-12 min-w-0 items-center justify-center gap-1 px-1.5 font-pixel text-[13px] uppercase sm:gap-1.5 sm:px-2 sm:text-[14px]',
             value === o.value ? 'px-chip px-gold' : 'text-[var(--muted)] hover:text-[var(--ink)]')}>
           {o.icon}{o.label}
         </button>

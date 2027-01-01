@@ -171,19 +171,19 @@ export default function Play() {
     const active = game.turn()===color && !over
     const low = minutes && clocks[color] < 30
     return (
-      <div className={`vs-plate flex min-w-0 flex-1 items-center gap-2 p-1.5 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-[3px] outline-[#e8b93e]':''}`}>
-        <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':profile?'hero':'guest'} className="block h-12 w-12 sm:h-14 sm:w-14" /></span>
+      <div className={`vs-plate flex min-w-0 flex-1 items-center gap-1.5 p-1.5 min-[420px]:gap-2 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-[3px] outline-[#e8b93e]':''}`}>
+        <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':profile?'hero':'guest'} className="block h-10 w-10 min-[420px]:h-12 min-[420px]:w-12 sm:h-14 sm:w-14" /></span>
         <span className="min-w-0 flex-1">
-          <span className={`flex items-center gap-1.5 truncate text-[15px] font-bold uppercase leading-tight ${flip?'flex-row-reverse':''}`}>
+          <span className={`flex items-center gap-1.5 truncate text-[13px] font-bold uppercase min-[420px]:text-[15px] leading-tight ${flip?'flex-row-reverse':''}`}>
             <Piece color={color} type="k" className="h-5 w-5 shrink-0" />{nameOf(color)}
             {thinking && color!==playerColor && mode==='ai' && <span className="flex gap-0.5">{[0,1,2].map(i=><span key={i} className="think-dot h-1.5 w-1.5 bg-[#e8b93e]" style={{animationDelay:`${i*.18}s`}}/>)}</span>}
           </span>
-          <span className="block font-mono text-lg leading-none"><span className="text-[#e8b93e]">ELO</span> {eloOf(color)}{adv>0&&<span className="text-[#a3d635]"> +{adv}</span>}</span>
+          <span className="block font-mono text-base leading-none min-[420px]:text-lg"><span className="text-[#e8b93e]">ELO</span> {eloOf(color)}{adv>0&&<span className="text-[#a3d635]"> +{adv}</span>}</span>
           <span className={`mt-0.5 flex h-5 items-center overflow-hidden ${flip?'flex-row-reverse':''}`}>
             <span className="flex -space-x-1.5">{caps.map((t,i)=><Piece key={i} color={color==='w'?'b':'w'} type={t} className="h-5 w-5 shrink-0"/>)}</span>
           </span>
         </span>
-        <span className={`shrink-0 border-[3px] border-[#171008] px-2 py-1 font-mono text-2xl leading-none tabular-nums ${low&&active?'clock-low bg-[#d93a2b] text-white':active?'bg-[#e8b93e] text-[#2b1d05]':'bg-[#241a10] text-[#c9b183]'}`}>{minutes?fmt(clocks[color]):'∞'}</span>
+        <span className={`shrink-0 border-[3px] border-[#171008] px-1.5 py-1 font-mono text-xl leading-none min-[420px]:px-2 min-[420px]:text-2xl tabular-nums ${low&&active?'clock-low bg-[#d93a2b] text-white':active?'bg-[#e8b93e] text-[#2b1d05]':'bg-[#241a10] text-[#c9b183]'}`}>{minutes?fmt(clocks[color]):'∞'}</span>
       </div>
     )
   }
@@ -197,17 +197,17 @@ export default function Play() {
       { id: 'local', Icon: Users, piece: ['b','n'], title: 'Vs Friend', sub: 'Pass-and-play duel on this device.', cls: 'px-orange', tag: '2P' },
     ]
     return (
-      <div className="mx-auto w-full max-w-[1100px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+      <div className="mx-auto w-full max-w-[1100px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
         <Eyebrow>Play chess</Eyebrow>
-        <h1 className="font-castle mt-1 text-[64px] leading-[0.82] sm:text-[84px]">Choose Your Battle</h1>
+        <h1 className="font-castle mt-1 text-[54px] leading-[0.82] sm:text-[84px]">Choose Your Battle</h1>
         <p className="mt-2 max-w-lg text-[15px] font-medium text-[var(--muted)]">Pick a mode, set the terms, then the board appears — like a real game lobby.</p>
-        <div className="mt-7 grid gap-3 md:grid-cols-3" role="group" aria-label="Game mode">
+        <div className="mt-5 grid gap-2.5 sm:mt-7 sm:gap-3 md:grid-cols-3" role="group" aria-label="Game mode">
           {MODES.map(({ id, Icon, piece, title, sub, cls, tag }, i) => (
             <motion.button key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}
               onClick={() => setLobbyMode(id)} aria-pressed={lobbyMode === id}
-              className={`px-bar ${cls} group relative overflow-hidden p-5 text-left transition hover:-translate-y-1 ${lobbyMode === id ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
+              className={`px-bar ${cls} group relative overflow-hidden p-4 text-left sm:p-5 transition hover:-translate-y-1 ${lobbyMode === id ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
               <span className="relative flex items-start justify-between">
-                <Piece color={piece[0]} type={piece[1]} className="h-16 w-16 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
+                <Piece color={piece[0]} type={piece[1]} className="h-12 w-12 drop-shadow sm:h-16 sm:w-16-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
                 <span className="px-badge px-2.5 py-1 text-[20px] leading-none text-[#ffe08a]">{tag}</span>
               </span>
               <span className="font-pixel relative mt-3 block text-[18px] uppercase [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>
@@ -217,7 +217,7 @@ export default function Play() {
           ))}
         </div>
         <motion.section key={lobbyMode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-          className="px-panel mt-4 p-5 sm:p-6">
+          className="px-panel mt-4 p-4 sm:p-6">
           {lobbyMode === 'online' ? (
             <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
               <div>
@@ -236,25 +236,25 @@ export default function Play() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-              <div>
+            <div className="grid min-w-0 gap-5 lg:grid-cols-[1fr_320px] lg:gap-6">
+              <div className="min-w-0">
                 {lobbyMode === 'ai' && <>
                   <p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Choose your opponent</p>
-                  <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Difficulty">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5" role="group" aria-label="Difficulty">
                     {Object.entries(LEVELS).map(([k, v], i) => (
                       <button key={k} onClick={() => setLevel(k)} aria-pressed={level === k}
-                        className={`px-bar ${['px-blue','px-orange','px-red'][i]} p-3.5 text-left transition hover:-translate-y-0.5 ${level === k ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
-                        <Piece color="b" type={['p','n','q'][i]} className="h-14 w-14 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)]" />
-                        <span className="font-pixel mt-1.5 block text-[15px] uppercase leading-tight">{v.label}</span>
-                        <span className="block text-[13px] font-semibold leading-snug text-white/85">{v.note}</span>
+                        className={`px-bar ${['px-blue','px-orange','px-red'][i]} p-2.5 text-left transition hover:-translate-y-0.5 min-[420px]:p-3.5 ${level === k ? 'outline outline-4 outline-[#ffe08a]' : 'opacity-85 saturate-[.8]'}`}>
+                        <Piece color="b" type={['p','n','q'][i]} className="h-10 w-10 drop-shadow min-[420px]:h-14 min-[420px]:w-14-[3px_3px_0_rgba(0,0,0,.35)]" />
+                        <span className="font-pixel mt-1.5 block text-[13px] uppercase leading-tight min-[420px]:text-[15px]">{v.label}</span>
+                        <span className="hidden text-[13px] font-semibold leading-snug text-white/85 min-[420px]:block">{v.note}</span>
                       </button>
                     ))}
                   </div>
                   <p className="mb-2.5 mt-6 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Play as</p>
-                  <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Play as">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5" role="group" aria-label="Play as">
                     {[['w','White'],['random','Random'],['b','Black']].map(([c, label]) => (
                       <button key={c} onClick={() => setPlayerColor(c === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : c)} aria-pressed={c !== 'random' && playerColor === c}
-                        className={`flex items-center justify-center gap-2 py-3 font-pixel text-[14px] uppercase transition ${c !== 'random' && playerColor === c ? 'px-chip px-gold' : 'px-chip px-soft'}`}>
+                        className={`flex min-h-12 items-center justify-center gap-1.5 py-3 font-pixel text-[12px] uppercase min-[420px]:gap-2 min-[420px]:text-[14px] transition ${c !== 'random' && playerColor === c ? 'px-chip px-gold' : 'px-chip px-soft'}`}>
                         {c === 'random' ? <><Piece color="w" type="k" className="h-7 w-7" /><Piece color="b" type="k" className="-ml-4 h-7 w-7" /></> : <Piece color={c} type="k" className="h-7 w-7" />}{label}
                       </button>
                     ))}
@@ -266,14 +266,14 @@ export default function Play() {
                   <div className="mt-4 flex items-end gap-2"><Piece color="w" type="k" className="h-16 w-16" /><Piece color="b" type="q" className="h-20 w-20" /><Piece color="w" type="n" className="h-14 w-14" /></div>
                 </>}
                 <p className="mb-2.5 mt-6 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]"><Timer size={13} />Time control</p>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Clock">
+                <div className="chip-row" role="group" aria-label="Clock">
                   {[[0,'Unlimited'],[1,'Bullet · 1m'],[3,'Blitz · 3m'],[5,'Blitz · 5m'],[10,'Rapid · 10m']].map(([m, label]) => (
                     <button key={m} onClick={() => setMinutes(m)} aria-pressed={minutes === m}
                       className={`px-chip px-4 py-2.5 text-[13px] transition ${minutes === m ? 'px-gold' : 'px-soft'}`}>{label}</button>
                   ))}
                 </div>
               </div>
-              <div className="px-panel flex flex-col justify-end gap-3 p-5">
+              <div className="px-panel flex min-w-0 flex-col justify-end gap-3 p-4 sm:p-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Match summary</p>
                 <p className="text-lg font-black leading-snug">
                   {lobbyMode === 'ai' ? `${profile?.name || 'You'} (${playerColor === 'w' ? 'White' : 'Black'}) vs ${LEVELS[level].label} Engine` : 'White vs Black · local duel'}
@@ -290,20 +290,16 @@ export default function Play() {
           )}
         </motion.section>
         <p className="mt-4 text-center text-[13px] font-semibold text-[var(--muted)]">
-          Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio. <Link to="/#daily" className="font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
+          Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio. <Link to="/#daily" className="inline-flex min-h-11 items-center font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
         </p>
       </div>
     )
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1180px] gap-8 px-4 pb-28 pt-5 sm:px-5 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:pb-12">
+    <div className="mx-auto grid w-full max-w-[1180px] gap-6 px-3 pb-28 pt-4 sm:px-5 sm:pt-5 lg:gap-8 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:pb-12">
       <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex items-stretch gap-2">
-          <VsPlate color={orientation} caps={capByBottom} adv={diff} />
-          <span className="font-display flex items-center text-sm text-[#e8b93e] [text-shadow:2px_2px_0_#171008]">VS</span>
-          <VsPlate color={topColor} caps={capByTop} adv={-diff} flip />
-        </div>
+        <VsPlate color={topColor} caps={capByTop} adv={-diff} />
         <p className="turn-banner py-1 text-center text-lg sm:text-2xl" role="status">{turnText}</p>
         <div className="relative">
           <Board game={viewGame} orientation={orientation} onMove={onBoardMove} interactive={!over && viewPly == null} />
@@ -323,29 +319,30 @@ export default function Play() {
             </div>
           )}
           {over && (
-            <div className="px-panel absolute inset-x-4 bottom-4 z-20 p-5 text-center">
+            <div className="px-panel absolute inset-x-2 bottom-2 z-20 p-4 text-center sm:inset-x-4 sm:bottom-4 sm:p-5">
               <PixelIcon name={over.result === 'win' ? 'trophy' : over.result === 'loss' ? 'heart' : 'shield'} className="bob mx-auto mb-1 h-14 w-14" />
               <p className="font-castle text-5xl leading-[0.9]">{over.title}</p>
               <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{profile ? ' · counted in your stats' : ' · guest game, uncounted'}</p>
-              <div className="mt-3 flex flex-wrap justify-center gap-2">
-                <button onClick={() => newGame()} className="px-btn px-green px-6 py-3 text-[15px]">Play again</button>
-                <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/review' }} className="px-btn px-blue px-6 py-3 text-[15px]">Analyze game</button>
-                <Link to="/" className="px-btn px-orange px-6 py-3 text-[15px]">Home</Link>
+              <div className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+                <button onClick={() => newGame()} className="px-btn px-green flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Play again</button>
+                <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/review' }} className="px-btn px-blue flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Analyze game</button>
+                <Link to="/" className="px-btn px-orange flex min-h-12 items-center justify-center px-4 py-3 text-[14px]">Home</Link>
               </div>
             </div>
           )}
         </div>
+        <VsPlate color={orientation} caps={capByBottom} adv={diff} />
         <p className="px-panel px-3 py-2 text-center text-[15px] font-bold" role="status">{status}</p>
       </div>
 
-      <aside className="flex flex-col gap-4">
+      <aside className="flex flex-col gap-3 sm:gap-4">
         <div>
-          <button onClick={() => setStage('lobby')} className="mb-2 inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />Back to lobby</button>
+          <button onClick={() => setStage('lobby')} className="mb-1 inline-flex min-h-11 items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />Back to lobby</button>
           <Eyebrow>{mode === 'ai' ? `Vs Computer · ${LEVELS[level].label}` : 'Vs Friend · Local'}</Eyebrow>
           <h1 className="font-castle mt-1 text-5xl leading-[0.9]">The Board Is Set</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio.</p>
         </div>
-        <section className="px-panel p-5">
+        <section className="px-panel p-4 sm:p-5">
           <Segmented label="Board view" value={view} onChange={setView} options={[
             { value: '2d', label: '2D board', icon: <Square size={15} /> },
             { value: '3d', label: '3D hall', icon: <Box size={15} /> }]} />
@@ -371,7 +368,7 @@ export default function Play() {
             <Button variant="danger" onClick={resign} disabled={!!over}><Flag size={16} />Resign</Button>
           </div>
           <button onClick={() => { setPlayerColor(playerColor === 'w' ? 'b' : 'w'); newGame({ playerColor: playerColor === 'w' ? 'b' : 'w' }) }}
-            className="px-btn px-dark mt-3 flex w-full items-center justify-center gap-2 py-2.5 text-[13px]">
+            className="px-btn px-dark mt-3 flex min-h-12 w-full items-center justify-center gap-2 py-2.5 text-[13px]">
             <RotateCcw size={14} />Flip sides &amp; restart</button>
         </section>
         <section className="px-panel flex min-h-40 flex-1 gap-2 p-2.5">
@@ -387,12 +384,12 @@ export default function Play() {
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="font-display text-[10px]">MOVE LOG{history.length>0&&` · ${Math.ceil(history.length/2)}`}</p>
               <button onClick={()=>{navigator.clipboard?.writeText(gameRef.current.pgn()||'');setStatus('PGN copied to clipboard.')}}
-                disabled={!history.length} className="px-chip px-blue flex items-center gap-1 px-2.5 py-1 text-[12px] disabled:opacity-40"><Copy size={13}/>PGN</button>
+                disabled={!history.length} className="px-chip px-blue flex min-h-11 items-center gap-1 px-3 py-1 text-[12px] disabled:opacity-40"><Copy size={13}/>PGN</button>
             </div>
             {history.length===0 ? <p className="text-[15px] font-semibold text-[var(--muted)]">No moves yet. e4 is a classic for a reason.</p> : (
-              <div ref={histRef} className="max-h-72 space-y-2 overflow-y-auto pr-1">
+              <div ref={histRef} className="max-h-64 space-y-2 overflow-y-auto pr-1 sm:max-h-72">
                 {history.map((m,i)=>(
-                  <button key={i} onClick={() => setViewPly(viewPly === i + 1 ? null : i + 1)} aria-pressed={viewPly === i + 1} className={`move-row flex w-full items-center gap-2 px-3 py-1.5 font-mono text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${(viewPly ?? history.length)===i+1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
+                  <button key={i} onClick={() => setViewPly(viewPly === i + 1 ? null : i + 1)} aria-pressed={viewPly === i + 1} className={`move-row flex min-h-11 w-full items-center gap-2 px-3 py-1.5 font-mono text-[20px] sm:text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${(viewPly ?? history.length)===i+1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
                     <span className="text-[#ffe08a]">{Math.floor(i/2)+1}</span>
                     <Piece color={m.color} type={m.piece} className="h-7 w-7 shrink-0"/>
                     <span>{m.from}→{m.to}{m.captured?' ×':''}{m.san.includes('+')?' +':''}{m.san.includes('#')?' #':''}</span>

@@ -13,11 +13,11 @@ import SchemePicker from '../components/SchemePicker.jsx'
 function Gate({ what }) {
   const { openAuth } = usePrefs()
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-14 text-center lg:pb-16">
-      <PixelIcon name="key" className="mx-auto h-20 w-20" />
+    <div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-10 text-center lg:pb-16 lg:pt-14">
+      <PixelIcon name="key" className="mx-auto h-16 w-16 sm:h-20 sm:w-20" />
       <h1 className="font-castle mt-2 text-6xl">{what} needs a profile</h1>
       <p className="mx-auto mt-2 max-w-md font-medium text-[var(--muted)]">Guests play free, but {what.toLowerCase()} is only counted and shown for players with a profile. Real cloud accounts arrive in Phase 7 (Supabase); a guest profile keeps your data on this device.</p>
-      <Button size="lg" className="mt-5" onClick={() => openAuth('signup')}>Create guest profile</Button>
+      <Button size="lg" className="mt-5 w-full sm:w-auto" onClick={() => openAuth('signup')}>Create guest profile</Button>
     </div>
   )
 }
@@ -37,7 +37,7 @@ export function Library() {
     setTick(t => t + 1); toast('Removed')
   }
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Personal Library</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Your Chess Collection</h1>
       <div className="mt-5 flex flex-col gap-3 md:flex-row">
@@ -45,23 +45,23 @@ export function Library() {
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search your collection…" className="w-full bg-transparent font-semibold outline-none" aria-label="Search library" /></label>
         <div className="md:w-72"><Segmented label="Sort" value={sort} onChange={setSort} options={[{ value: 'new', label: 'Newest' }, { value: 'az', label: 'A–Z' }]} /></div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Library filter">
+      <div className="chip-row mt-3" role="group" aria-label="Library filter">
         {[['all','All'],['game','Saved games'],['position','Positions'],['opening','Openings'],['puzzle','Puzzles'],['note','Notes']].map(([v, l]) => (
           <button key={v} onClick={() => setFilter(v)} aria-pressed={filter === v} className={`px-chip px-3 py-2 text-[12px] ${filter === v ? 'px-gold' : 'px-soft'}`}>{l}</button>
         ))}
       </div>
       {items.length === 0 && (
-        <div className="px-panel mt-6 p-8 text-center">
+        <div className="px-panel mt-5 p-5 text-center sm:mt-6 sm:p-8">
           <PixelIcon name="book" className="mx-auto h-16 w-16" />
           <p className="mt-2 font-bold">Nothing saved here yet.</p>
           <p className="font-medium text-[var(--muted)]">Save positions from Analysis, openings from the Explorer, or finish a game while signed in.</p>
           <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
-            <Link to="/analysis"><Button>Analysis Studio</Button></Link>
-            <Link to="/openings"><Button variant="blue">Opening Explorer</Button></Link>
+            <Link to="/analysis" className="w-full sm:w-auto"><Button className="w-full">Analysis Studio</Button></Link>
+            <Link to="/openings" className="w-full sm:w-auto"><Button variant="blue" className="w-full">Opening Explorer</Button></Link>
           </div>
         </div>
       )}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {items.map(item => (
           <article key={item.kind + item.id} className="px-panel flex flex-col p-4">
             <p className="text-[12px] font-extrabold uppercase tracking-wider text-[var(--muted)]">{item.kind} · {item.date ? new Date(item.date).toLocaleDateString() : ''}{item.result ? ` · ${item.result}` : ''}</p>
@@ -78,11 +78,11 @@ export function Library() {
           </article>
         ))}
       </div>
-      <section className="px-panel mt-6 max-w-2xl p-5">
+      <section className="px-panel mt-5 max-w-2xl p-4 sm:mt-6 sm:p-5">
         <p className="flex items-center gap-2 font-display text-[11px]"><PixelIcon name="book" className="h-6 w-6" />PERSONAL NOTE</p>
         <textarea value={note} onChange={e => setNote(e.target.value)} rows={3} placeholder="Organize a chess idea… e.g. Always check back-rank before trading rooks."
           className="px-input mt-2 w-full px-3 py-2 font-semibold" aria-label="New note" />
-        <Button className="mt-2" disabled={!note.trim()} onClick={() => {
+        <Button className="mt-2 w-full sm:w-auto" disabled={!note.trim()} onClick={() => {
           patchStore(s => ({ library: [{ id: Date.now(), kind: 'note', title: note.trim().slice(0, 42), body: note.trim(), date: Date.now() }, ...(s.library || [])] }))
           setNote(''); setTick(t => t + 1); toast('Note saved')
         }}>Save note</Button>
@@ -115,21 +115,21 @@ export function Statistics() {
     ['Current streak', streak, 'flame'], ['Lessons done', lessons.length, 'book'],
   ]
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Statistics</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Your Numbers, Honestly</h1>
       <p className="mt-1 font-semibold text-[var(--muted)]">Counted only from games, puzzles and lessons finished with your profile on this device. No rating is shown — Gambitra has no rated ladder yet.</p>
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
         {cards.map(([label, value, icon]) => (
-          <div key={label} className="px-panel p-4 text-center">
-            <PixelIcon name={icon} className="mx-auto h-10 w-10" />
-            <p className="font-mono text-4xl leading-none">{value}</p>
+          <div key={label} className="px-panel p-3 text-center last:col-span-2 sm:p-4 sm:last:col-span-1">
+            <PixelIcon name={icon} className="mx-auto h-8 w-8 sm:h-10 sm:w-10" />
+            <p className="font-mono text-3xl leading-none sm:text-4xl">{value}</p>
             <p className="mt-1 text-[12px] font-extrabold uppercase tracking-wider text-[var(--muted)]">{label}</p>
           </div>
         ))}
       </div>
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section className="px-panel p-5">
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-2">
+        <section className="px-panel p-4 sm:p-5">
           <p className="font-display text-[11px]">RESULTS OVER TIME</p>
           {games.length === 0 ? <p className="mt-2 font-medium text-[var(--muted)]">Finish a game vs Computer or a friend and it will appear here.</p> : (
             <div className="mt-3 flex h-32 items-end gap-1" role="img" aria-label="Recent game results chart">
@@ -142,7 +142,7 @@ export function Statistics() {
           )}
           <p className="mt-3 font-semibold">As White: {wr(white)} win rate ({white.length} games) · As Black: {wr(black)} ({black.length} games)</p>
         </section>
-        <section className="px-panel p-5">
+        <section className="px-panel p-4 sm:p-5">
           <p className="font-display text-[11px]">IMPROVEMENT INSIGHTS</p>
           {cats.length === 0 ? <p className="mt-2 font-medium text-[var(--muted)]">Solve puzzles to reveal strongest and weakest tactical categories.</p> : <>
             <ul className="mt-2 space-y-2 font-semibold">
@@ -167,12 +167,12 @@ export function SettingsPage() {
       className={`px-chip flex h-12 items-center justify-center gap-2 px-3 text-[13px] ${settings[k] !== false ? 'px-gold' : 'px-soft'}`}>{icon}{label}: {settings[k] !== false ? 'On' : 'Off'}</button>
   )
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-10 lg:pb-16">
+    <div className="mx-auto w-full max-w-3xl px-3.5 pb-28 pt-6 sm:px-4 sm:pt-10 lg:pb-16">
       <Eyebrow>Settings</Eyebrow>
       <h1 className="font-castle mt-1 text-6xl">Make the Arena Yours</h1>
-      <div className="mt-6 grid gap-4">
-        <section className="px-panel p-6"><SchemePicker scheme={scheme} setScheme={setScheme} /></section>
-        <section className="px-panel p-6">
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4">
+        <section className="px-panel p-4 sm:p-6"><SchemePicker scheme={scheme} setScheme={setScheme} /></section>
+        <section className="px-panel p-4 sm:p-6">
           <p className="mb-3 font-display text-[11px]">APPEARANCE & BOARD</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <button onClick={e => toggleTheme(e)} className="px-btn px-blue flex h-12 items-center justify-center gap-2 text-[14px]">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
@@ -185,7 +185,7 @@ export function SettingsPage() {
           </div>
           <p className="mt-3 text-sm font-medium text-[var(--muted)]">Piece style: Gambitra pixel Staunton (24×24). Board colours follow the arena theme above. Reduced-motion system settings are always respected.</p>
         </section>
-        <section className="px-panel p-6">
+        <section className="px-panel p-4 sm:p-6">
           <p className="mb-3 font-display text-[11px]">GAMEPLAY DEFAULTS</p>
           <p className="mb-2 text-[12px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Default difficulty</p>
           <Segmented label="Default difficulty" value={settings.level || 'club'} onChange={v => set('level', v)}
@@ -197,18 +197,18 @@ export function SettingsPage() {
           <Segmented label="Default colour" value={settings.color || 'w'} onChange={v => set('color', v)}
             options={[{ value: 'w', label: 'White' }, { value: 'random', label: 'Random' }, { value: 'b', label: 'Black' }]} />
         </section>
-        <section className="px-panel p-6">
+        <section className="px-panel p-4 sm:p-6">
           <p className="mb-3 font-display text-[11px]">ACCOUNT</p>
           {profile ? <>
             <p className="flex items-center gap-3 text-lg font-extrabold"><span className="flex h-11 w-11 items-center justify-center border-[3px] border-[#171008] bg-[#69b93e] font-pixel text-white">{profile.name.slice(0, 1).toUpperCase()}</span>{profile.name}</p>
             <p className="mt-1 font-medium text-[var(--muted)]">Guest profile on this device. Username/email/password accounts, online play and cloud sync arrive in Phase 7 (Supabase) — nothing is uploaded today.</p>
-            <Button variant="danger" className="mt-3" onClick={() => { setProfile(null); toast('Profile removed from this device') }}>Remove profile</Button>
+            <Button variant="danger" className="mt-3 w-full sm:w-auto" onClick={() => { setProfile(null); toast('Profile removed from this device') }}>Remove profile</Button>
           </> : <>
             <p className="font-medium text-[var(--muted)]">No profile yet — guest games, puzzles and lessons are uncounted.</p>
-            <Button className="mt-3" onClick={() => openAuth('signup')}>Sign up free</Button>
+            <Button className="mt-3 w-full sm:w-auto" onClick={() => openAuth('signup')}>Sign up free</Button>
           </>}
         </section>
-        <section className="px-panel p-6">
+        <section className="px-panel p-4 sm:p-6">
           <p className="mb-3 font-display text-[11px]">DATA</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <Button variant="blue" onClick={() => {

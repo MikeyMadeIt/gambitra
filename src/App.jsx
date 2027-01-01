@@ -34,14 +34,14 @@ function AuthModal({ mode, setMode, close, profile, setProfile }) {
   }
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={mode === 'signup' ? 'Sign up' : 'Log in'} onClick={close}>
-      <div className="page-in px-panel w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
+      <div className="auth-sheet page-in px-panel w-full max-w-md p-5 sm:p-6" onClick={e => e.stopPropagation()}>
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span>
             <div><h2 className="font-castle text-4xl leading-[0.9]">{mode === 'signup' ? 'Join Gambitra' : 'Welcome back'}</h2>
             <p className="text-[13px] font-semibold text-[var(--muted)]">Think beyond the move.</p></div>
           </div>
-          <button onClick={close} aria-label="Close" className="px-chip px-red flex h-10 w-10 items-center justify-center"><X size={17} /></button>
+          <button onClick={close} aria-label="Close" className="px-chip px-red flex h-11 w-11 shrink-0 items-center justify-center"><X size={17} /></button>
         </div>
         <div className="mt-5 grid grid-cols-2 gap-1.5 border-[3px] border-[#171008] bg-black/25 p-1.5" style={{borderRadius:8}} role="group" aria-label="Auth mode">
           {[['signup', 'Sign up'], ['login', 'Log in']].map(([m, label]) => (
@@ -67,25 +67,25 @@ function AuthModal({ mode, setMode, close, profile, setProfile }) {
   )
 }
 function Legal({ title, body }) {
-  return (<div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-14 lg:pb-16">
-    <Piece color="b" type="n" className="bob h-24 w-24" />
+  return (<div className="mx-auto w-full max-w-2xl px-4 pb-28 pt-10 lg:pb-16 lg:pt-14">
+    <Piece color="b" type="n" className="bob h-16 w-16 sm:h-24 sm:w-24" />
     <h1 className="font-castle mt-2 text-6xl">{title}</h1>
     <p className="mt-3 font-medium leading-relaxed text-[var(--muted)]">{body}</p>
-    <Link to="/"><Button size="lg" className="mt-5">Back home</Button></Link>
+    <Link to="/" className="block sm:inline-block"><Button size="lg" className="mt-5 w-full sm:w-auto">Back home</Button></Link>
   </div>)
 }
 function Footer() {
   const col = (title, links) => (
     <div><p className="mb-2.5 text-[10px] font-extrabold uppercase tracking-[0.24em] text-[var(--rail-muted)]">{title}</p>
-      <ul className="space-y-1.5 text-sm">{links.map(([to, label]) => <li key={label}><Link to={to} className="font-semibold text-[var(--rail-ink)]/85 transition hover:text-[var(--accent)]">{label}</Link></li>)}</ul></div>
+      <ul className="text-sm">{links.map(([to, label]) => <li key={label}><Link to={to} className="flex min-h-11 items-center font-semibold text-[var(--rail-ink)]/85 transition hover:text-[var(--accent)]">{label}</Link></li>)}</ul></div>
   )
   return (
     <footer className="relative overflow-hidden pb-24 pt-9 lg:pb-8" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
-      <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
-        <div>
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-5 gap-y-7 px-4 sm:px-5 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
           <p className="flex items-center gap-2.5"><span className="px-chip px-gold flex h-12 w-12 items-center justify-center"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="font-castle text-4xl leading-[0.85]">Gambitra</span></p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="px-btn px-orange mt-4 inline-flex min-h-12 items-center gap-2 px-4 py-2.5 text-[14px]"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
         {col('Play', [['/play?mode=ai', 'Vs Computer'], ['/play?mode=online', 'Play Online'], ['/play?mode=local', 'Vs Friend'], ['/#daily', 'Daily puzzle']])}
         {col('Study', [['/analysis', 'Analysis Studio'], ['/openings', 'Openings'], ['/puzzles', 'Puzzles'], ['/academy', 'Academy'], ['/review', 'Game Review'], ['/library', 'Library'], ['/statistics', 'Statistics'], ['/privacy', 'Privacy'], ['/terms', 'Terms']])}
@@ -130,7 +130,7 @@ function Shell() {
     <Link to="/" className="flex items-center gap-2.5">
       <span className={`px-chip px-gold flex items-center justify-center ${small ? 'h-11 w-11' : 'h-12 w-12'}`}><Piece color="b" type="n" className={small ? 'h-9 w-9' : 'h-10 w-10'} /></span>
       <span className="leading-none">
-        <span className={`font-castle block leading-[0.85] ${small ? 'text-[26px]' : 'text-[36px]'}`}>Gambitra</span>
+        <span className={`font-castle block leading-[0.85] ${small ? 'brand-word text-[26px]' : 'text-[36px]'}`}>Gambitra</span>
         <span className={`block text-[9px] font-extrabold uppercase tracking-[0.22em] opacity-60 ${small ? 'hidden min-[420px]:block' : ''}`}>Think beyond the move</span>
       </span>
     </Link>
@@ -139,7 +139,7 @@ function Shell() {
     <nav className="flex flex-col gap-0.5" aria-label="Main">
       {NAV.map(([to, pc, label]) => (
         <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
-          `group flex items-center gap-3 whitespace-nowrap px-3 py-2 font-pixel text-[15px] uppercase transition ${isActive ? 'px-bar px-green' : 'text-[var(--rail-muted)] hover:bg-white/[0.08] hover:text-[var(--rail-ink)]'}`} style={{borderRadius:8}}>
+          `group flex min-h-12 items-center gap-3 whitespace-nowrap px-3 py-2 font-pixel text-[15px] uppercase transition ${isActive ? 'px-bar px-green' : 'text-[var(--rail-muted)] hover:bg-white/[0.08] hover:text-[var(--rail-ink)]'}`} style={{borderRadius:8}}>
           <Piece color={pc[0]} type={pc[1]} className="h-7 w-7 shrink-0" /><span className="flex-1">{label}</span>
         </NavLink>
       ))}
@@ -152,8 +152,8 @@ function Shell() {
     </Link>
   ) : (
     <div className="flex items-center gap-2">
-      <button onClick={() => setAuth('login')} className="px-btn px-blue h-11 whitespace-nowrap px-2.5 text-[12px] sm:px-5 sm:text-[13px]">Log In</button>
-      <button onClick={() => setAuth('signup')} className="px-btn px-green h-11 whitespace-nowrap px-2.5 text-[12px] sm:px-5 sm:text-[13px]">Sign Up</button>
+      <button onClick={() => setAuth('login')} className="px-btn px-blue h-11 whitespace-nowrap px-2 text-[11px] min-[420px]:px-3 min-[420px]:text-[12px] sm:px-5 sm:text-[13px]">Log In</button>
+      <button onClick={() => setAuth('signup')} className="px-btn px-green h-11 whitespace-nowrap px-2 text-[11px] min-[420px]:px-3 min-[420px]:text-[12px] sm:px-5 sm:text-[13px]">Sign Up</button>
     </div>
   )
   return (
@@ -172,7 +172,7 @@ function Shell() {
         </div>
       </aside>
       <header className="fixed inset-x-0 top-0 z-30 lg:left-60" style={{ background: 'color-mix(in srgb, var(--rail) 92%, transparent)', color: 'var(--rail-ink)', backdropFilter: 'blur(10px)' }}>
-        <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-2 px-3 sm:px-5">
+        <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-1.5 px-2.5 min-[420px]:gap-2 sm:px-5">
           <div className="lg:hidden"><Brand small /></div>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Quick">
             {[['/play?mode=ai', Bot, 'Vs Computer'], ['/play?mode=online', Globe, 'Online'], ['/play?mode=local', Users, 'Vs Friend'], ['/puzzles', Puzzle, 'Puzzles']].map(([to, Icon, label]) => (
@@ -213,20 +213,20 @@ function Shell() {
         </Routes>
         <Footer />
       </div></main>
-      <nav className="fixed inset-x-3 bottom-3 z-30 lg:hidden" aria-label="Primary">
+      <nav className="bottom-nav fixed inset-x-2.5 bottom-3 z-30 sm:inset-x-3 lg:hidden" aria-label="Primary">
         <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{borderRadius:12,background:'var(--rail)',color:'var(--rail-ink)'}}>
           {[['/', 'wp', 'Home'], ['/puzzles', 'wq', 'Puzzles'], ['/play', 'bn', 'Play'], ['/academy', 'bk', 'Learn'], ['/settings', 'bp', 'More']].map(([to, pc, label], i) => i === 2 ? (
-            <NavLink key={to} to={to} aria-label="Play" className="px-btn px-green relative -top-5 mx-auto flex h-16 w-16 items-center justify-center">
-              <Piece color="w" type="n" className="h-12 w-12" />
+            <NavLink key={to} to={to} aria-label="Play" className="px-btn px-green relative -top-4 mx-auto flex h-14 w-14 items-center justify-center sm:h-16 sm:w-16">
+              <Piece color="w" type="n" className="h-10 w-10 sm:h-12 sm:w-12" />
             </NavLink>
           ) : (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-1.5 font-pixel text-[11px] uppercase transition ${isActive ? 'bg-white/[0.12] text-[#ffe08a]' : 'text-[var(--rail-muted)]'}`} style={{borderRadius:8}}>
+            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-14 flex-col items-center justify-center gap-0.5 py-1.5 font-pixel text-[11px] uppercase transition ${isActive ? 'bg-white/[0.12] text-[#ffe08a]' : 'text-[var(--rail-muted)]'}`} style={{borderRadius:8}}>
               <Piece color={pc[0]} type={pc[1]} className="h-7 w-7" />{label}
             </NavLink>
           ))}
         </div>
       </nav>
-      {toastMsg && <div role="status" className="px-chip px-green fixed bottom-24 left-1/2 z-50 -translate-x-1/2 px-4 py-2.5 text-[14px] lg:bottom-8">{toastMsg}</div>}
+      {toastMsg && <div role="status" className="toast px-chip px-green fixed bottom-24 left-1/2 z-50 w-max max-w-[92vw] -translate-x-1/2 px-4 py-2.5 text-center text-[14px] lg:bottom-8">{toastMsg}</div>}
       {auth && <AuthModal mode={auth} setMode={setAuth} close={() => setAuth(null)} profile={profile} setProfile={setProfileState} />}
     </div>
     </PrefsCtx.Provider>

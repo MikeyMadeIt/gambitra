@@ -59,10 +59,10 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
   return (
     <div className={`${sizeClass} mx-auto select-none`}>
      <div className="board-frame">
-      {settings?.coords !== false && <div aria-hidden className="absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
+      {settings?.coords !== false && <div aria-hidden className="coord-ranks absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
         {coordRanks.map(n=><span key={n} className="flex flex-1 items-center justify-center font-mono text-lg leading-none text-[#f6ecd2]">{n}</span>)}
       </div>}
-      {settings?.coords !== false && <div aria-hidden className="absolute left-[26px] right-[8px] top-0 flex h-[26px]">
+      {settings?.coords !== false && <div aria-hidden className="coord-files absolute left-[26px] right-[8px] top-0 flex h-[26px]">
         {[...coordFiles].map(c=><span key={c} className="flex flex-1 items-center justify-center font-mono text-lg uppercase leading-none text-[#f6ecd2]">{c}</span>)}
       </div>}
       <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}

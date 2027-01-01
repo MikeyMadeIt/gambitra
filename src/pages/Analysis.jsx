@@ -25,10 +25,10 @@ export function parseGame(pgn) {
 export function EvalBar({ cp }) {
   const pct = cp == null ? 50 : Math.max(2, Math.min(98, 50 + 50 * (2 / (1 + Math.exp(-cp / 350)) - 1)))
   return (
-    <div className="relative h-full min-h-40 w-7 shrink-0 overflow-hidden border-[3px] border-[#171008] bg-[#2b1d12]" role="img" aria-label={cp == null ? 'No evaluation yet' : `White advantage ${(cp / 100).toFixed(2)}`}>
-      <div className="absolute bottom-0 left-0 right-0 bg-[#f7ecd0] transition-all duration-500" style={{ height: pct + '%' }} />
-      <span className="absolute inset-x-0 top-1 text-center font-mono text-[13px] leading-none text-[#f7ecd0]">B</span>
-      <span className="absolute inset-x-0 bottom-1 text-center font-mono text-[13px] leading-none text-[#2b1d12]">W</span>
+    <div className="eval-bar relative h-8 w-full shrink-0 overflow-hidden border-[3px] border-[#171008] bg-[#2b1d12] sm:h-full sm:min-h-40 sm:w-7" role="img" aria-label={cp == null ? 'No evaluation yet' : `White advantage ${(cp / 100).toFixed(2)}`}>
+      <div className="eval-fill absolute bottom-0 left-0 bg-[#f7ecd0] transition-all duration-500" style={{ '--pct': pct + '%' }} />
+      <span className="eval-b absolute font-mono text-[13px] leading-none text-[#f7ecd0]">B</span>
+      <span className="eval-w absolute font-mono text-[13px] leading-none text-[#2b1d12]">W</span>
     </div>
   )
 }
@@ -127,25 +127,25 @@ export default function Analysis() {
   const cp = info ? whiteCp(info, game.turn()) : null
   const bestArrow = best ? [[best.slice(0, 2), best.slice(2, 4)]] : []
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Analysis Studio · Stockfish</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Ask the Engine Why</h1>
       <p className="mt-1 max-w-xl text-[15px] font-medium text-[var(--muted)]">Real Stockfish (GPL-3.0) runs in your browser when you press Analyze. No fabricated scores — if it cannot load, we say so.</p>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
-        <div className="flex gap-3">
+      <div className="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-6">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
           <EvalBar cp={cp} />
           <div className="min-w-0 flex-1 lg:w-[600px]">
             <Board game={game} orientation={orientation} onMove={onMove} interactive={!editMode && !arrowMode}
               arrows={[...arrows, ...bestArrow]} onSquare={(editMode || arrowMode) ? onSquare : undefined} />
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <button aria-label="Start" onClick={() => setPly(0)} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronsLeft size={18} /></button>
-              <button aria-label="Previous move" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronLeft size={18} /></button>
-              <button aria-label="Next move" onClick={() => setPly(p => Math.min(hist.length, p + 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronRight size={18} /></button>
-              <button aria-label="End" onClick={() => setPly(hist.length)} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronsRight size={18} /></button>
-              <button onClick={() => setOrientation(o => o === 'w' ? 'b' : 'w')} className="px-chip px-blue flex h-11 items-center gap-1.5 px-3 text-[13px]"><FlipVertical2 size={15} />Flip</button>
-              <button onClick={() => { setArrowMode(a => !a); setEditMode(false) }} aria-pressed={arrowMode} className={`px-chip flex h-11 items-center gap-1.5 px-3 text-[13px] ${arrowMode ? 'px-gold' : 'px-soft'}`}><ArrowRight size={15} />Arrows</button>
-              {arrows.length > 0 && <button onClick={() => setArrows([])} className="px-chip px-red flex h-11 items-center gap-1 px-3 text-[13px]"><Trash2 size={14} />Clear</button>}
-              <button onClick={() => { setEditMode(e => !e); setArrowMode(false) }} aria-pressed={editMode} className={`px-chip flex h-11 items-center px-3 text-[13px] ${editMode ? 'px-gold' : 'px-soft'}`}>Edit position</button>
+            <div className="mt-3 flex flex-wrap items-center gap-2 [&>button]:min-h-12">
+              <button aria-label="Start" onClick={() => setPly(0)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsLeft size={18} /></button>
+              <button aria-label="Previous move" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronLeft size={18} /></button>
+              <button aria-label="Next move" onClick={() => setPly(p => Math.min(hist.length, p + 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronRight size={18} /></button>
+              <button aria-label="End" onClick={() => setPly(hist.length)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsRight size={18} /></button>
+              <button onClick={() => setOrientation(o => o === 'w' ? 'b' : 'w')} className="px-chip px-blue flex h-12 flex-1 items-center justify-center gap-1.5 px-3 text-[13px] sm:flex-none"><FlipVertical2 size={15} />Flip</button>
+              <button onClick={() => { setArrowMode(a => !a); setEditMode(false) }} aria-pressed={arrowMode} className={`px-chip flex h-12 flex-1 items-center justify-center gap-1.5 px-3 text-[13px] sm:flex-none ${arrowMode ? 'px-gold' : 'px-soft'}`}><ArrowRight size={15} />Arrows</button>
+              {arrows.length > 0 && <button onClick={() => setArrows([])} className="px-chip px-red flex h-12 flex-1 items-center justify-center gap-1 px-3 text-[13px] sm:flex-none"><Trash2 size={14} />Clear</button>}
+              <button onClick={() => { setEditMode(e => !e); setArrowMode(false) }} aria-pressed={editMode} className={`px-chip flex h-12 flex-1 items-center justify-center px-3 text-[13px] sm:flex-none ${editMode ? 'px-gold' : 'px-soft'}`}>Edit position</button>
             </div>
             {arrowMode && <p className="mt-2 text-sm font-semibold text-[var(--muted)]">{arrowFrom ? `Arrow from ${arrowFrom} — tap the target square.` : 'Tap a start square, then a target square.'}</p>}
             {editMode && (
@@ -165,8 +165,8 @@ export default function Analysis() {
             )}
           </div>
         </div>
-        <aside className="flex min-w-0 flex-col gap-4">
-          <section className="px-panel p-5">
+        <aside className="flex min-w-0 flex-col gap-3 sm:gap-4">
+          <section className="px-panel p-4 sm:p-5">
             <div className="flex items-center gap-3">
               <PixelIcon name="gem" className="h-10 w-10" />
               <div>
@@ -186,13 +186,13 @@ export default function Analysis() {
               <Button variant="orange" onClick={savePosition}><Save size={15} />Save position</Button>
             </div>
           </section>
-          <section className="px-panel p-5">
+          <section className="px-panel p-4 sm:p-5">
             <p className="font-display text-[11px]">MOVES</p>
             {hist.length === 0 ? <p className="mt-2 text-sm font-semibold text-[var(--muted)]">Play moves on the board, or import a PGN below.</p> : (
               <div className="mt-2 flex max-h-44 flex-wrap gap-1.5 overflow-y-auto">
                 {hist.map((san, i) => (
                   <button key={i} onClick={() => setPly(i + 1)} aria-pressed={ply === i + 1}
-                    className={`px-chip px-2.5 py-1 text-[13px] ${ply === i + 1 ? 'px-gold' : 'px-soft'}`}>
+                    className={`px-chip flex min-h-11 items-center px-3 py-1 text-[13px] ${ply === i + 1 ? 'px-gold' : 'px-soft'}`}>
                     {i % 2 === 0 ? `${i / 2 + 1}. ` : ''}{san}</button>
                 ))}
               </div>
@@ -202,7 +202,7 @@ export default function Analysis() {
               <Link to="/review"><Button variant="blue" className="w-full">Full game review</Button></Link>
             </div>
           </section>
-          <section className="px-panel p-5">
+          <section className="px-panel p-4 sm:p-5">
             <p className="font-display text-[11px]">IMPORT / EXPORT</p>
             <textarea value={io} onChange={e => setIo(e.target.value)} rows={4} placeholder="Paste FEN or PGN here…"
               className="px-input mt-2 w-full px-3 py-2 font-mono text-[17px]" aria-label="FEN or PGN input" />
@@ -278,13 +278,13 @@ export function Review() {
   const critical = [...done].sort((a, b) => b.loss - a.loss).slice(0, 3)
   const opening = parsed ? guessOpening(parsed.hist.map(m => m.san)) : null
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Game Review · Stockfish</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Learn From Every Move</h1>
       {!parsed && (
-        <section className="px-panel mt-6 max-w-2xl p-5">
+        <section className="px-panel mt-5 max-w-2xl p-4 sm:mt-6 sm:p-5">
           <p className="font-display text-[11px]">IMPORT A GAME</p>
-          <textarea value={pgn} onChange={e => setPgn(e.target.value)} rows={6} placeholder="Paste PGN… e.g. 1. e4 e5 2. Nf3 Nc6 …"
+          <textarea value={pgn} onChange={e => setPgn(e.target.value)} rows={5} placeholder="Paste PGN… e.g. 1. e4 e5 2. Nf3 Nc6 …"
             className="px-input mt-2 w-full px-3 py-2 font-mono text-[17px]" aria-label="PGN input" />
           {err && <p className="mt-2 text-sm font-bold text-[#e5484d]" role="alert">{err}</p>}
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -298,24 +298,24 @@ export function Review() {
           {profile && games.length > 0 && <>
             <p className="mb-2 mt-5 text-[12px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Your recent games</p>
             <div className="space-y-2">{games.slice(0, 5).map((g, i) => (
-              <button key={i} onClick={() => g.pgn && load(g.pgn)} className="px-bar px-blue flex w-full items-center gap-3 px-4 py-2.5 text-left">
+              <button key={i} onClick={() => g.pgn && load(g.pgn)} className="px-bar px-blue flex min-h-14 w-full items-center gap-3 px-3.5 py-2.5 text-left sm:px-4">
                 <PixelIcon name="sword" className="h-7 w-7" /><span className="flex-1 font-semibold">{g.title || 'Game'} · {g.result}</span><span className="text-sm opacity-80">{new Date(g.date).toLocaleDateString()}</span>
               </button>))}</div>
           </>}
-          {!profile && <p className="mt-4 text-sm font-semibold text-[var(--muted)]">Guest reviews work but are not saved or counted. <button className="font-extrabold text-[var(--accent)] underline" onClick={() => openAuth('signup')}>Create a profile</button> to keep recent games.</p>}
+          {!profile && <p className="mt-4 text-sm font-semibold text-[var(--muted)]">Guest reviews work but are not saved or counted. <button className="inline-flex min-h-11 items-center font-extrabold text-[var(--accent)] underline" onClick={() => openAuth('signup')}>Create a profile</button> to keep recent games.</p>}
         </section>
       )}
       {parsed && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
-          <div className="flex gap-3">
+        <div className="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-6">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:gap-3">
             <EvalBar cp={evals[ply] ?? null} />
             <div className="min-w-0 flex-1 lg:w-[580px]">
               <Board game={game} orientation="w" interactive={false} arrows={bests[ply] ? [[bests[ply].slice(0, 2), bests[ply].slice(2, 4)]] : []} />
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button aria-label="Start" onClick={() => setPly(0)} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronsLeft size={18} /></button>
-                <button aria-label="Previous" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronLeft size={18} /></button>
-                <button aria-label="Next" onClick={() => setPly(p => Math.min(parsed.hist.length, p + 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronRight size={18} /></button>
-                <button aria-label="End" onClick={() => setPly(parsed.hist.length)} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronsRight size={18} /></button>
+              <div className="mt-3 flex flex-wrap gap-2 [&>button]:min-h-12">
+                <button aria-label="Start" onClick={() => setPly(0)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsLeft size={18} /></button>
+                <button aria-label="Previous" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronLeft size={18} /></button>
+                <button aria-label="Next" onClick={() => setPly(p => Math.min(parsed.hist.length, p + 1))} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronRight size={18} /></button>
+                <button aria-label="End" onClick={() => setPly(parsed.hist.length)} className="px-chip px-soft flex h-12 min-w-12 flex-1 items-center justify-center sm:flex-none"><ChevronsRight size={18} /></button>
                 <Button variant="soft" onClick={() => { setParsed(null); setEvals([]) }}>New review</Button>
               </div>
               {evals.length > 1 && (
@@ -328,8 +328,8 @@ export function Review() {
               )}
             </div>
           </div>
-          <aside className="flex min-w-0 flex-col gap-4">
-            <section className="px-panel p-5">
+          <aside className="flex min-w-0 flex-col gap-3 sm:gap-4">
+            <section className="px-panel p-4 sm:p-5">
               <p className="font-display text-[11px]">PERFORMANCE REPORT</p>
               <p className="mt-1 text-sm font-semibold text-[var(--muted)]">
                 {parsed.headers.White || 'White'} vs {parsed.headers.Black || 'Black'} · {parsed.headers.Result || '*'} · {parsed.hist.length} moves{opening ? ` · ${opening}` : ''}
@@ -340,7 +340,7 @@ export function Review() {
               </div>
               {critical.length > 0 && <div className="mt-3 text-sm font-semibold">
                 <p className="text-[var(--muted)]">Critical moments:</p>
-                {critical.map(r => <button key={r.i} onClick={() => setPly(r.i)} className="mr-2 font-extrabold text-[var(--accent)] underline">{Math.floor(r.i / 2) + 1}{r.m.color === 'b' ? '…' : '.'} {r.m.san} (−{(r.loss / 100).toFixed(1)})</button>)}
+                {critical.map(r => <button key={r.i} onClick={() => setPly(r.i)} className="mr-2 inline-flex min-h-11 items-center font-extrabold text-[var(--accent)] underline">{Math.floor(r.i / 2) + 1}{r.m.color === 'b' ? '…' : '.'} {r.m.san} (−{(r.loss / 100).toFixed(1)})</button>)}
                 <p className="mt-2 text-[var(--muted)]">What went well: {counts.Best || 0} best moves found. Improve: check candidate moves before captures and checks — most big losses come from one-move tactics. Suggested: <Link className="font-extrabold text-[var(--accent)] underline" to="/puzzles">tactical puzzles</Link> + <Link className="font-extrabold text-[var(--accent)] underline" to="/academy">Academy tactics</Link>.</p>
               </div>}
               {err && <p className="mt-2 text-sm font-bold text-[#e5484d]" role="alert">{err}</p>}
@@ -357,10 +357,10 @@ export function Review() {
                 <Button variant="blue" onClick={() => { sessionStorage.setItem('gambitra_analysis_fen', curFen); location.href = '/analysis' }}>Open in Analysis</Button>
               </div>
             </section>
-            <section className="px-panel max-h-[420px] overflow-y-auto p-3">
+            <section className="px-panel max-h-[380px] overflow-y-auto p-2.5 sm:max-h-[420px] sm:p-3">
               {rows.map(({ m, i, label, best }) => (
                 <button key={i} onClick={() => setPly(i + 1)} aria-pressed={ply === i + 1}
-                  className={`mb-1.5 flex w-full items-center gap-2 px-3 py-1.5 text-left font-mono text-[20px] leading-none text-white move-row ${m.color === 'w' ? 'bg-[#3a7bd5]' : 'bg-[#d94f4f]'} ${ply === i + 1 ? 'outline outline-[3px] outline-[#ffe08a]' : ''}`}>
+                  className={`mb-1.5 flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left font-mono text-[19px] sm:text-[20px] leading-none text-white move-row ${m.color === 'w' ? 'bg-[#3a7bd5]' : 'bg-[#d94f4f]'} ${ply === i + 1 ? 'outline outline-[3px] outline-[#ffe08a]' : ''}`}>
                   <span className="text-[#ffe08a]">{Math.floor(i / 2) + 1}</span>
                   <Piece color={m.color} type={m.piece} className="h-6 w-6" />
                   <span>{m.san}</span>

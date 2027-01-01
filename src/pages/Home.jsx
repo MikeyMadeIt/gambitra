@@ -36,10 +36,10 @@ export default function Home() {
     { to: '/puzzles', Icon: Puzzle, piece: ['w', 'r'], title: 'Solve a Puzzle', sub: 'Forks, pins, mates and more', tag: 'GO', cls: 'px-red' },
   ]
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-5 sm:px-5 lg:pb-16 lg:pt-8">
+    <div className="mx-auto w-full max-w-[1240px] px-3.5 pb-28 pt-4 sm:px-5 sm:pt-5 lg:pb-16 lg:pt-8">
       {/* Hero — open arena, no card. Polished line-art pieces over a fading checker field. */}
       <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-        className="relative pb-4 pt-6 [overflow-x:clip] sm:pt-10 lg:pb-8 lg:pt-14">
+        className="relative pb-2 pt-4 [overflow-x:clip] sm:pb-4 sm:pt-10 lg:pb-8 lg:pt-14">
         {/* background art: checker field fading out + contour rings */}
         <div aria-hidden className="pointer-events-none absolute -inset-x-4 -top-16 bottom-0 sm:-inset-x-10"
           style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
@@ -61,16 +61,16 @@ export default function Home() {
           <Piece color="w" type="q" className="floaty h-52 w-52 drop-shadow-[6px_8px_0_rgba(0,0,0,.35)]" />
           <Piece color="b" type="n" className="floaty -ml-8 h-36 w-36 drop-shadow-[5px_6px_0_rgba(0,0,0,.35)]" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
         </div>
-        <Piece color="w" type="q" className="floaty pointer-events-none absolute -right-2 top-14 h-24 w-24 opacity-40 md:hidden" />
+        <Piece color="w" type="q" className="floaty pointer-events-none absolute -right-3 top-16 h-20 w-20 opacity-30 md:hidden" />
         <div className="relative max-w-xl">
           <p className="px-chip px-orange inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px]">
             <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
           </p>
-          <h1 className="font-castle mt-4 text-[64px] leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Purpose.</span></h1>
+          <h1 className="font-castle mt-3 text-[58px] sm:mt-4 leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Purpose.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
             Play, learn, practice, and analyze chess in one arena — built to teach you <strong className="text-[var(--ink)]">why</strong> a move is good, not just which move to play.
           </p>
-          <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+          <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link to="/play" className="w-full sm:w-auto"><Button size="lg" className="w-full sm:min-w-44"><Swords size={19} />Start Playing</Button></Link>
             {profile
               ? <a href="#daily" className="w-full sm:w-auto"><Button size="lg" variant="soft" className="w-full sm:w-auto"><Puzzle size={18} />Daily puzzle</Button></a>
@@ -81,7 +81,7 @@ export default function Home() {
             Guest play is free and uncounted. Stats, saved games, and analysis unlock with an account — real accounts arrive in Phase 7.
           </p>
         </div>
-        <div aria-hidden className="relative mt-12 overflow-hidden border-y-[3px] border-[#171008] bg-black/20 py-3"
+        <div aria-hidden className="relative mt-9 overflow-hidden sm:mt-12 border-y-[3px] border-[#171008] bg-black/20 py-3"
           style={{ maskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)' }}>
           <div className="ticker flex w-max items-center gap-10 pr-10">
             {[...MARQUEE, ...MARQUEE].map((pc, i) => (
@@ -92,20 +92,20 @@ export default function Home() {
       </motion.header>
 
       {/* Game modes */}
-      <section className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Game modes">
+      <section className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3 lg:grid-cols-4" aria-label="Game modes">
         {modes.map(({ to, Icon, piece, title, sub, tag, cls }, i) => (
           <motion.div key={title} className="h-full" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i, duration: 0.4 }}>
             {to.startsWith('#')
-              ? <a href={to} className={`px-bar ${cls} group relative flex h-full flex-col p-4 transition hover:-translate-y-1 sm:p-5`}>
+              ? <a href={to} className={`px-bar ${cls} group relative flex h-full flex-col p-3.5 transition hover:-translate-y-1 sm:p-5`}>
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></a>
-              : <Link to={to} className={`px-bar ${cls} group relative flex h-full flex-col p-4 transition hover:-translate-y-1 sm:p-5`}>
+              : <Link to={to} className={`px-bar ${cls} group relative flex h-full flex-col p-3.5 transition hover:-translate-y-1 sm:p-5`}>
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></Link>}
           </motion.div>
         ))}
       </section>
 
       {/* Daily puzzle + ways in */}
-      <section id="daily" className="mt-14 grid scroll-mt-24 gap-12 lg:grid-cols-2">
+      <section id="daily" className="mt-10 grid scroll-mt-24 gap-10 sm:mt-14 lg:grid-cols-2 lg:gap-12">
         <div>
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
@@ -141,11 +141,11 @@ export default function Home() {
               ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', '14', 'px-orange'],
               ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', '12', 'px-red'],
             ].map(([to, pc, title, sub, phase, cls]) => (
-              <Link key={title} to={to} className={`px-bar ${cls} group mb-2.5 flex items-center gap-3.5 px-4 py-3 transition hover:-translate-y-0.5`}>
+              <Link key={title} to={to} className={`px-bar ${cls} group mb-2.5 flex min-h-16 items-center gap-3 px-3.5 py-3 sm:gap-3.5 sm:px-4 transition hover:-translate-y-0.5`}>
                 <Piece color={pc[0]} type={pc[1]} className="h-11 w-11 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,.35)]" />
                 <span className="min-w-0 flex-1">
                   <span className="font-pixel block text-[15px] uppercase leading-tight">{title}</span>
-                  <span className="block truncate text-[14px] font-semibold text-white/85">{sub}</span>
+                  <span className="block text-[13.5px] font-semibold leading-snug text-white/85 sm:truncate sm:text-[14px]">{sub}</span>
                 </span>
                 <span className="px-badge shrink-0 px-2 py-0.5 text-[18px] leading-none text-[#ffe08a]">{phase}</span>
               </Link>
@@ -159,20 +159,20 @@ export default function Home() {
       </section>
 
       {/* Explore + (profile only) progress & recent */}
-      <section className="mt-14">
+      <section className="mt-10 sm:mt-14">
         <Eyebrow>Explore Gambitra</Eyebrow>
         <h2 className="font-castle mt-1 text-5xl leading-[0.9]">One arena, every tool.</h2>
-        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
           {[['/openings','br','Opening Explorer','px-green'],['/analysis','wb','Analysis Studio','px-blue'],['/academy','bk','Chess Academy','px-orange'],['/puzzles','wq','Tactical Puzzles','px-red'],['/review','wn','Game Review','px-blue']].map(([to,pc,title,cls])=>(
-            <Link key={to} to={to} className={`px-bar ${cls} group flex flex-col items-start gap-2 p-4 transition hover:-translate-y-1`}>
-              <Piece color={pc[0]} type={pc[1]} className="h-12 w-12 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
-              <span className="font-pixel text-[14px] uppercase leading-tight">{title}</span>
+            <Link key={to} to={to} className={`px-bar ${cls} group flex flex-col items-start gap-2 p-3.5 transition hover:-translate-y-1 last:col-span-2 sm:p-4 lg:last:col-span-1`}>
+              <Piece color={pc[0]} type={pc[1]} className="h-10 w-10 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1 sm:h-12 sm:w-12" />
+              <span className="font-pixel text-[13px] uppercase leading-tight sm:text-[14px]">{title}</span>
             </Link>))}
         </div>
       </section>
       {profile && (() => { const st = loadStore(); const games = st.games || []; const pl = st.puzzleLog || []
         const solved = pl.filter(x=>x.solved).length
-        return (<section className="mt-14 grid gap-6 lg:grid-cols-2">
+        return (<section className="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-2 lg:gap-6">
           <div>
             <Eyebrow>Learning progress</Eyebrow>
             <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Keep the streak alive.</h2>
@@ -203,11 +203,11 @@ export default function Home() {
 function ModeCard({ Icon, piece, title, sub, tag }) {
   return (<>
     <span className="flex items-start justify-between gap-2">
-      <Piece color={piece[0]} type={piece[1]} className="h-14 w-14 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
+      <Piece color={piece[0]} type={piece[1]} className="h-11 w-11 drop-shadow sm:h-14 sm:w-14-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
       <span className="px-badge px-2.5 py-1 text-[20px] leading-none text-[#ffe08a]">{tag}</span>
     </span>
-    <span className="font-pixel mt-3 block text-[17px] uppercase leading-tight [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>
-    <span className="mt-1 block flex-1 text-[14.5px] font-semibold leading-snug text-white/85">{sub}</span>
-    <span className="mt-3 flex items-center gap-1 font-pixel text-[13px] uppercase">Enter<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+    <span className="font-pixel mt-2.5 block text-[15px] uppercase leading-tight sm:mt-3 sm:text-[17px] [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{title}</span>
+    <span className="mt-1 block flex-1 text-[13.5px] font-semibold leading-snug text-white/85 sm:text-[14.5px]">{sub}</span>
+    <span className="mt-2.5 flex items-center gap-1 font-pixel text-[13px] uppercase sm:mt-3">Enter<ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
   </>)
 }

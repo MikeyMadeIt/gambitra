@@ -34,7 +34,7 @@ export function Openings() {
     setQuiz({ at, correct, options: [...others, correct].sort(() => 0.5 - Math.random()), picked: null })
   }
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Opening Explorer</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Explore the Art of Openings</h1>
       {!sel && <>
@@ -43,21 +43,21 @@ export function Openings() {
             <Search size={18} /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Search opening or ECO…" className="w-full bg-transparent font-semibold outline-none" aria-label="Search openings" />
           </label>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Opening category">
+        <div className="chip-row mt-3" role="group" aria-label="Opening category">
           {OPENING_CATS.map(c => <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`px-chip px-3 py-2 text-[12px] ${cat === c ? 'px-gold' : 'px-soft'}`}>{c}</button>)}
         </div>
         {list.length === 0 && <p className="px-panel mt-6 p-6 text-center font-semibold">No openings in this category yet — try Open Games or clear the search.</p>}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {list.map(o => (
-            <article key={o.id} className={`px-bar ${o.color} flex flex-col p-5`}>
+            <article key={o.id} className={`px-bar ${o.color} flex flex-col p-4 sm:p-5`}>
               <span className="flex items-start justify-between">
-                <Piece color={o.piece[0]} type={o.piece[1]} className="h-16 w-16 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)]" />
+                <Piece color={o.piece[0]} type={o.piece[1]} className="h-12 w-12 drop-shadow sm:h-16 sm:w-16-[3px_3px_0_rgba(0,0,0,.35)]" />
                 <span className="px-badge px-2.5 py-1 text-[18px] leading-none text-[#ffe08a]">{o.eco}</span>
               </span>
               <h2 className="font-pixel mt-2 text-[18px] uppercase [text-shadow:2px_2px_0_rgba(0,0,0,.3)]">{o.name}</h2>
               <p className="text-[13px] font-extrabold uppercase tracking-wider text-white/75">{o.cat} · {o.diff}</p>
               <p className="mt-1 flex-1 text-[14.5px] font-semibold leading-snug text-white/90">{o.desc}</p>
-              <div className="pointer-events-none mx-auto my-3 w-36"><Board game={fenAfter(o.line, o.line.length)} interactive={false} force2d sizeClass="w-36" /></div>
+              <div className="pointer-events-none mx-auto my-3 w-44 max-w-full"><Board game={fenAfter(o.line, o.line.length)} interactive={false} force2d sizeClass="w-44" /></div>
               <button onClick={() => open(o)} className="px-btn px-dark flex h-12 items-center justify-center gap-2 text-[14px]">Explore opening</button>
             </article>
           ))}
@@ -65,13 +65,13 @@ export function Openings() {
       </>}
       {sel && (
         <div className="mt-4">
-          <button onClick={() => setSel(null)} className="inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />All openings</button>
-          <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,600px)_1fr]">
+          <button onClick={() => setSel(null)} className="inline-flex min-h-11 items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />All openings</button>
+          <div className="mt-2 grid gap-5 lg:mt-3 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-6">
             <div>
               <Board game={game} orientation={sel.piece[0]} interactive={false} />
               <div className="mt-3 flex flex-wrap gap-2">
-                <button aria-label="Previous" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronLeft size={18} /></button>
-                <button aria-label="Next" onClick={() => setPly(p => Math.min(line.length, p + 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronRight size={18} /></button>
+                <button aria-label="Previous" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronLeft size={18} /></button>
+                <button aria-label="Next" onClick={() => setPly(p => Math.min(line.length, p + 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronRight size={18} /></button>
                 <Button variant="blue" onClick={() => { setAlt(a => !a); setPly(0); setQuiz(null) }}>{alt ? 'Main line' : 'Alternative variation'}</Button>
                 <Button variant="orange" onClick={practice}>Practice: next move?</Button>
               </div>
@@ -84,15 +84,15 @@ export function Openings() {
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {quiz.options.map(m => (
                       <button key={m} disabled={quiz.picked} onClick={() => { setQuiz({ ...quiz, picked: m }); if (m === quiz.correct) { sfx.win(); setPly(quiz.at + 1) } else sfx.lose() }}
-                        className={`px-chip px-3 py-2.5 text-[15px] ${quiz.picked && m === quiz.correct ? 'px-green' : quiz.picked === m ? 'px-red' : 'px-soft'}`}>{m}</button>
+                        className={`px-chip flex min-h-12 items-center justify-center px-3 py-2.5 text-[15px] ${quiz.picked && m === quiz.correct ? 'px-green' : quiz.picked === m ? 'px-red' : 'px-soft'}`}>{m}</button>
                     ))}
                   </div>
                   {quiz.picked && <p className="mt-2 font-semibold">{quiz.picked === quiz.correct ? 'Correct — that is the main line.' : `Not quite — the book move is ${quiz.correct}.`}</p>}
                 </div>
               )}
             </div>
-            <aside className="flex flex-col gap-4">
-              <section className="px-panel p-5">
+            <aside className="flex flex-col gap-3 sm:gap-4">
+              <section className="px-panel p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div><h2 className="font-castle text-5xl leading-[0.9]">{sel.name}</h2>
                     <p className="text-sm font-extrabold uppercase tracking-wider text-[var(--muted)]">{sel.eco} · {sel.cat} · {sel.diff}</p></div>
@@ -100,7 +100,7 @@ export function Openings() {
                 </div>
                 <p className="mt-2 font-medium text-[var(--muted)]">{sel.desc}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {line.map((m, i) => <button key={i} onClick={() => setPly(i + 1)} className={`px-chip px-2.5 py-1 text-[13px] ${ply === i + 1 ? 'px-gold' : 'px-soft'}`}>{i % 2 === 0 ? `${i / 2 + 1}. ` : ''}{m}</button>)}
+                  {line.map((m, i) => <button key={i} onClick={() => setPly(i + 1)} className={`px-chip flex min-h-11 items-center px-3 py-1 text-[13px] ${ply === i + 1 ? 'px-gold' : 'px-soft'}`}>{i % 2 === 0 ? `${i / 2 + 1}. ` : ''}{m}</button>)}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <Button onClick={() => {
@@ -173,7 +173,7 @@ export function Puzzles() {
     setFen(g.fen())
   }
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Tactical Puzzles</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Train Your Tactics</h1>
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -181,17 +181,17 @@ export function Puzzles() {
           <span className="px-chip px-gold flex items-center gap-1.5 px-3 py-2 text-[13px]"><Flame size={14} />Solved {solved}</span>
           <span className="px-chip px-soft px-3 py-2 text-[13px]">Accuracy {accuracy == null ? '—' : accuracy + '%'}</span>
           <span className="px-chip px-soft px-3 py-2 text-[13px]">Attempts {log.length}</span>
-        </> : <span className="px-chip px-soft flex items-center gap-1.5 px-3 py-2 text-[13px]"><Lock size={13} />Guest puzzles uncounted — <button className="underline" onClick={() => openAuth('signup')}>profile</button> to track streaks</span>}
+        </> : <span className="px-chip px-soft flex flex-wrap items-center gap-1.5 px-3 py-2 text-[13px]"><Lock size={13} />Guest puzzles uncounted —<button className="inline-flex min-h-8 items-center font-extrabold underline" onClick={() => openAuth('signup')}>create a profile</button>to track streaks</span>}
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Puzzle category">
+      <div className="chip-row mt-4" role="group" aria-label="Puzzle category">
         {PUZZLE_CATS.map(c => <button key={c} onClick={() => { setCat(c); setIdx(0) }} aria-pressed={cat === c} className={`px-chip px-3 py-2 text-[12px] ${cat === c ? 'px-gold' : 'px-soft'}`}>{c}</button>)}
       </div>
-      <div className="mt-2 max-w-md"><Segmented label="Difficulty" value={diff} onChange={d => { setDiff(d); setIdx(0) }} options={DIFFS.map(d => ({ value: d, label: d === 'All' ? 'All' : d.slice(0, 4) }))} /></div>
+      <div className="mt-2 max-w-md"><Segmented label="Difficulty" value={diff} onChange={d => { setDiff(d); setIdx(0) }} options={DIFFS.map(d => ({ value: d, label: { All: 'All', Beginner: 'Beg', Intermediate: 'Int', Advanced: 'Adv', Expert: 'Exp' }[d] || d }))} /></div>
       {pool.length === 0 ? <p className="px-panel mt-6 p-6 text-center font-semibold">No puzzles at this filter yet — widen category or difficulty.</p> : (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,600px)_1fr]">
+        <div className="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-6">
           <Board game={game} orientation={new Chess(puzzle.fen).turn()} onMove={onMove} interactive={state === 'open'} />
-          <aside className="flex flex-col gap-4">
-            <section className="px-panel p-5">
+          <aside className="flex flex-col gap-3 sm:gap-4">
+            <section className="px-panel p-4 sm:p-5">
               <div className="flex items-center gap-3"><PixelIcon name="potion" className="h-10 w-10" />
                 <div><h2 className="font-castle text-4xl leading-[0.9]">{puzzle.cat}</h2>
                   <p className="text-sm font-extrabold uppercase tracking-wider text-[var(--muted)]">{puzzle.diff} · {new Chess(puzzle.fen).turn() === 'w' ? 'White' : 'Black'} to move · {seconds}s · move {Math.floor(step / 2) + 1}</p></div>
@@ -211,7 +211,7 @@ export function Puzzles() {
               </div>
               <p className="mt-3 text-sm font-semibold text-[var(--muted)]">Puzzle {(idx % pool.length) + 1} of {pool.length} in this filter · score: {state === 'solved' ? (tries === 0 ? '+10' : '+5') : '—'}{profile ? '' : ' (guest, uncounted)'}</p>
             </section>
-            <section className="px-panel p-5">
+            <section className="px-panel p-4 sm:p-5">
               <p className="font-display text-[11px]">HOW TO SOLVE</p>
               <ul className="mt-2 space-y-1.5 font-medium">
                 <li>1. Checks first — forcing moves narrow the search.</li>
@@ -246,7 +246,7 @@ export function Academy() {
   }
   const next = sel ? LESSONS[LESSONS.indexOf(sel) + 1] : null
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
+    <div className="mx-auto w-full max-w-[1180px] px-3.5 pb-28 pt-5 sm:px-5 sm:pt-6 lg:pb-16 lg:pt-10">
       <Eyebrow>Chess Academy</Eyebrow>
       <h1 className="font-castle mt-1 text-[56px] leading-[0.85] sm:text-[72px]">Learn Chess. Master the Board.</h1>
       <p className="mt-1 font-semibold text-[var(--muted)]">
@@ -254,14 +254,14 @@ export function Academy() {
         {done.length > 0 && profile && <> <button className="font-extrabold text-[var(--accent)] underline" onClick={() => { const l = LESSONS.find(x => !done.includes(x.id)); if (l) open(l) }}>Continue learning</button></>}
       </p>
       {!sel && <>
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Learning path">
+        <div className="chip-row mt-4" role="group" aria-label="Learning path">
           {PATHS.map(p => <button key={p} onClick={() => setPath(p)} aria-pressed={path === p} className={`px-chip px-3 py-2 text-[12px] ${path === p ? 'px-gold' : 'px-soft'}`}>{p}</button>)}
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {list.map(l => (
-            <article key={l.id} className="px-panel flex flex-col p-5">
+            <article key={l.id} className="px-panel flex flex-col p-4 sm:p-5">
               <span className="flex items-start justify-between">
-                <Piece color={l.piece[0]} type={l.piece[1]} className="h-14 w-14" />
+                <Piece color={l.piece[0]} type={l.piece[1]} className="h-11 w-11 sm:h-14 sm:w-14" />
                 {done.includes(l.id) && profile
                   ? <span className="px-chip px-green flex items-center gap-1 px-2.5 py-1 text-[12px]"><Check size={13} />Done</span>
                   : <span className="px-chip px-soft px-2.5 py-1 text-[12px]">{l.mins} min</span>}
@@ -276,24 +276,24 @@ export function Academy() {
       </>}
       {sel && (
         <div className="mt-4">
-          <button onClick={() => setSel(null)} className="inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />All lessons</button>
-          <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,600px)_1fr]">
+          <button onClick={() => setSel(null)} className="inline-flex min-h-11 items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />All lessons</button>
+          <div className="mt-2 grid gap-5 lg:mt-3 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-6">
             <div>
               <Board game={game} orientation="w" interactive={false} />
               <div className="mt-3 flex items-center gap-2">
-                <button aria-label="Previous demo move" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronLeft size={18} /></button>
+                <button aria-label="Previous demo move" onClick={() => setPly(p => Math.max(0, p - 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronLeft size={18} /></button>
                 <span className="font-mono text-xl">Demo {ply} / {sel.demo.length}{ply > 0 ? ` · ${sel.demo[ply - 1]}` : ''}</span>
-                <button aria-label="Next demo move" onClick={() => setPly(p => Math.min(sel.demo.length, p + 1))} className="px-chip px-soft flex h-11 w-11 items-center justify-center"><ChevronRight size={18} /></button>
+                <button aria-label="Next demo move" onClick={() => setPly(p => Math.min(sel.demo.length, p + 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronRight size={18} /></button>
               </div>
               <div className="mt-2 h-4 border-[3px] border-[#171008] bg-black/25 p-[2px]"><div className="h-full bg-[#69b93e] transition-all" style={{ width: (sel.demo.length ? ply / sel.demo.length * 100 : 0) + '%' }} /></div>
             </div>
-            <aside className="flex flex-col gap-4">
-              <section className="px-panel p-5">
+            <aside className="flex flex-col gap-3 sm:gap-4">
+              <section className="px-panel p-4 sm:p-5">
                 <p className="text-[13px] font-extrabold uppercase tracking-wider text-[var(--muted)]">{sel.path} · {sel.cat} · {sel.mins} min</p>
                 <h2 className="font-castle mt-1 text-5xl leading-[0.9]">{sel.title}</h2>
                 <p className="mt-2 font-medium leading-relaxed">{sel.body}</p>
               </section>
-              <section className="px-panel p-5">
+              <section className="px-panel p-4 sm:p-5">
                 <p className="flex items-center gap-2 font-display text-[11px]"><PixelIcon name="book" className="h-6 w-6" />PRACTICE</p>
                 <p className="mt-2 font-bold">{sel.quiz.q}</p>
                 <div className="mt-2 grid gap-2">
