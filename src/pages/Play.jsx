@@ -86,7 +86,7 @@ export default function Play() {
     const g = gameRef.current
     let mv; try { mv = g.move(m) } catch { return false }
     sync()
-    if (g.isCheckmate()) play('win'); else if (g.inCheck()) play('check'); else if (mv.captured) play('capture'); else play('move')
+    if (g.isCheckmate()) play('win'); else if (g.inCheck()) play('check'); else if (mv.promotion) play('promote'); else if (mv.flags?.includes('k') || mv.flags?.includes('q')) play('castle'); else if (mv.captured) play('capture'); else play('move')
     if (!checkEnd()) setStatus(g.inCheck() ? 'Check! Defend the king.' : g.turn() === 'w' ? 'White to move.' : 'Black to move.')
     return true
   }, [sync, checkEnd])
@@ -319,7 +319,10 @@ export default function Play() {
             </div>
           )}
           {over && (
-            <div className="px-panel absolute inset-x-2 bottom-2 z-20 p-4 text-center sm:inset-x-4 sm:bottom-4 sm:p-5">
+            <div className="px-panel absolute inset-x-2 bottom-2 z-20 overflow-hidden p-4 text-center sm:inset-x-4 sm:bottom-4 sm:p-5" role="alertdialog" aria-label={over.title}>
+              {over.result === 'win' && Array.from({ length: 26 }, (_, i) => (
+                <span key={i} aria-hidden className="confetti-piece" style={{ left: `${(i * 37) % 100}%`, background: ['#69b93e', '#e8b93e', '#2f9fd8', '#e5484d', '#f59e1b'][i % 5], animationDelay: `${(i % 9) * 0.14}s` }} />
+              ))}
               <PixelIcon name={over.result === 'win' ? 'trophy' : over.result === 'loss' ? 'heart' : 'shield'} className="bob mx-auto mb-1 h-14 w-14" />
               <p className="font-castle text-5xl leading-[0.9]">{over.title}</p>
               <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{profile ? ' · counted in your stats' : ' · guest game, uncounted'}</p>

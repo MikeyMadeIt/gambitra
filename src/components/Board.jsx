@@ -3,6 +3,7 @@ const Board3D = lazy(() => import('./Board3D.jsx'))
 import Piece from './Piece.jsx'
 import { usePrefs } from '../lib/prefs.js'
 const FILES = 'abcdefgh'
+const NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }
 // Custom Gambitra board: Cburnett SVG pieces, click-click + drag (2D), legal dots,
 // last-move & check highlights, coordinates, optional CSS-3D tilt view.
 export default function Board({ game, orientation = 'w', onMove, interactive = true, sizeClass = 'w-full max-w-[640px]', arrows = [], onSquare, force2d = false }) {
@@ -11,6 +12,7 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
   const [selected, setSelected] = useState(null)
   const [drag, setDrag] = useState(null)
   const boardRef = useRef(null)
+  const lastPointer = useRef(0)
   const board = game.board()
   const history = game.history({ verbose: true })
   const last = history[history.length - 1]
@@ -65,7 +67,7 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
       {settings?.coords !== false && <div aria-hidden className="coord-files absolute left-[26px] right-[8px] top-0 flex h-[26px]">
         {[...coordFiles].map(c=><span key={c} className="flex flex-1 items-center justify-center font-mono text-lg uppercase leading-none text-[#f6ecd2]">{c}</span>)}
       </div>}
-      <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
+      <div ref={boardRef} role="group" aria-label={`Chessboard, ${game.turn() === 'w' ? 'White' : 'Black'} to move${game.inCheck() ? ', in check' : ''}`} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
         className="relative aspect-square w-full overflow-hidden border-[3px] border-[#2b140b]"
         style={{ touchAction: 'none' }}>
         <div className="grid h-full w-full grid-cols-8 grid-rows-8">
@@ -79,13 +81,16 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
               : light ? 'var(--sq-light)' : 'var(--sq-dark)'
             const coord = light ? 'var(--sq-dark)' : 'var(--sq-light)'
             return (
-              <button key={sq} type="button" aria-label={sq + (piece ? ` ${piece.color === 'w' ? 'white' : 'black'} ${piece.type}` : '')}
-                onPointerDown={(e) => onPointerDown(e, sq, piece)}
+              <button key={sq} type="button" aria-pressed={selected === sq}
+                aria-label={sq + (piece ? `, ${piece.color === 'w' ? 'white' : 'black'} ${NAMES[piece.type]}` : ', empty') + (target ? ', legal move' : '')}
+                onPointerDown={(e) => { lastPointer.current = Date.now(); onPointerDown(e, sq, piece) }}
+                onClick={() => { if (Date.now() - lastPointer.current > 350) onPointerDown({ clientX: 0, clientY: 0 }, sq, piece) }}
                 className="relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 style={{ background: bg }}>
                 {settings?.legal !== false && target && !piece && <span className="absolute h-[26%] w-[26%] border-[3px] border-[#171008] bg-[#ffe08a]/90" />}
                 {settings?.legal !== false && target && piece && <span className="absolute inset-[3%] border-4 border-[#d93a2b]" />}
-                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[96%] w-[96%] drop-shadow-[3px_3px_0_rgba(0,0,0,.25)] ${last && last.to === sq ? 'piece-pop' : ''}`} />}
+                {last?.captured && last.to === sq && <span key={history.length} aria-hidden className="capture-burst"><i /><i /><i /><i /><i /><i /></span>}
+                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[99%] w-[99%] drop-shadow-[2px_2px_0_rgba(0,0,0,.28)] ${last && last.to === sq ? 'piece-pop' : ''} ${kingSq === sq ? 'king-shake' : ''}`} />}
               </button>
             )
           }))}

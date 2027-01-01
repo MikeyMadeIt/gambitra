@@ -1,0 +1,23 @@
+{
+  "name": "Gambitra — Think Beyond the Move",
+  "short_name": "Gambitra",
+  "description": "Pixel chess arena: play, puzzles, openings, academy, Stockfish analysis.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#241a10",
+  "theme_color": "#241a10",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Play vs Computer", "url": "/play?mode=ai" },
+    { "name": "Daily Puzzle", "url": "/puzzles" },
+    { "name": "Analysis Studio", "url": "/analysis" }
+  ]
+}

@@ -1,11 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import { Swords, Puzzle, Sun, Moon, Menu, X, Star, LogIn, UserPlus, Globe, Bot, Users, ChevronRight } from 'lucide-react'
-import Home from './pages/Home.jsx'
-import Play from './pages/Play.jsx'
-import Analysis, { Review } from './pages/Analysis.jsx'
-import { Openings, Puzzles, Academy } from './pages/Study.jsx'
-import { Library, Statistics, SettingsPage } from './pages/Personal.jsx'
+// Route-level code splitting: first load ships shell + home only; Play,
+// Analysis (Stockfish UI), Study and Personal chunks load on demand.
+const Home = lazy(() => import('./pages/Home.jsx'))
+const Play = lazy(() => import('./pages/Play.jsx'))
+const Analysis = lazy(() => import('./pages/Analysis.jsx'))
+const Review = lazy(() => import('./pages/Analysis.jsx').then(m => ({ default: m.Review })))
+const Openings = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Openings })))
+const Puzzles = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Puzzles })))
+const Academy = lazy(() => import('./pages/Study.jsx').then(m => ({ default: m.Academy })))
+const Library = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.Library })))
+const Statistics = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.Statistics })))
+const SettingsPage = lazy(() => import('./pages/Personal.jsx').then(m => ({ default: m.SettingsPage })))
 import { loadStore, saveStore } from './lib/store.js'
 import { PrefsCtx, SCHEMES, GITHUB_URL } from './lib/prefs.js'
 import Piece from './components/Piece.jsx'
@@ -195,7 +202,9 @@ function Shell() {
           </div>
         )}
       </header>
-      <main className="pt-16 lg:pl-60"><div key={loc.pathname} className="page-in">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[#69b93e] focus:px-4 focus:py-3 focus:font-pixel focus:text-white">Skip to content</a>
+      <main id="main" className="pt-16 lg:pl-60"><div key={loc.pathname} className="page-in">
+        <Suspense fallback={<div className="flex min-h-[50vh] flex-col items-center justify-center gap-3" role="status" aria-label="Loading page"><Piece color="b" type="n" className="bob h-16 w-16" /><p className="font-pixel text-sm uppercase tracking-widest text-[var(--muted)]">Entering the hall…</p></div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/play" element={<Play />} />
@@ -207,10 +216,11 @@ function Shell() {
           <Route path="/library" element={<Library />} />
           <Route path="/statistics" element={<Statistics />} />
           <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra stores your guest profile, preferences, and — only when a profile exists — games, puzzle attempts, lessons and library items in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies today. Stockfish analysis runs locally in your browser (engine file loads from the jsDelivr CDN). Clear everything anytime in Settings → Data. Real accounts (Phase 7, Supabase) will update this page before launch." />} />
+          <Route path="/privacy" element={<Legal title="Privacy" body="Gambitra stores your guest profile, preferences, and — only when a profile exists — games, puzzle attempts, lessons and library items in your browser localStorage on this device. Nothing is uploaded: there are no accounts, analytics, ads or tracking cookies today. Stockfish analysis runs locally in your browser (engine file is self-hosted with Gambitra). Clear everything anytime in Settings → Data. Real accounts (Phase 7, Supabase) will update this page before launch." />} />
           <Route path="/terms" element={<Legal title="Terms" body="Gambitra is a free chess learning arena provided as-is. Guest play is uncounted; stats and saved data require a profile and live on your device until cloud accounts arrive. Engine evaluations come from Stockfish (GPL-3.0) running in your browser and are guidance, not guarantees. Do not use engine assistance in rated games elsewhere. Pixel artwork is original or credited in the README." />} />
           <Route path="*" element={<Legal title="Off the board" body="That square does not exist. Head back home and choose a battle." />} />
         </Routes>
+        </Suspense>
         <Footer />
       </div></main>
       <nav className="bottom-nav fixed inset-x-2.5 bottom-3 z-30 sm:inset-x-3 lg:hidden" aria-label="Primary">

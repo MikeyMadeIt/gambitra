@@ -2,3 +2,5 @@ node_modules
 dist
 .DS_Store
 *.local
+# generated at build by scripts/gen-assets.mjs
+public/*.png

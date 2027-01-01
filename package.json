@@ -1,13 +1,14 @@
 {
   "name": "gambitra",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/gen-assets.mjs && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tests/content.test.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

@@ -1,14 +1,15 @@
-// Real Stockfish (stockfish.js 10.0.2, GPL-3.0) loaded as a Web Worker from
-// jsDelivr on demand — only when the user starts analysis. The asm.js build is
-// a single file, so no WASM path juggling; it is genuine Stockfish UCI.
-// License: https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/Copying.txt
-// Source:  https://github.com/nmrugg/stockfish.js
-const ENGINE_URLS = ['https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js','https://unpkg.com/stockfish.js@10.0.2/stockfish.js']
+// Real Stockfish (stockfish.js 10.0.2, GPL-3.0) loaded as a Web Worker on
+// demand — only when the user starts analysis. Self-hosted first
+// (public/engine/stockfish.js, license in public/engine/Copying.txt) so it
+// works offline via the service worker and never depends on a CDN; jsDelivr
+// and unpkg remain fallbacks. Genuine Stockfish UCI, single-file asm.js build.
+// Source: https://github.com/nmrugg/stockfish.js
+const ENGINE_URLS = ['/engine/stockfish.js','https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js','https://unpkg.com/stockfish.js@10.0.2/stockfish.js']
 let worker = null, readyPromise = null, listeners = new Set()
 function ensureWorker(attempt = 0) {
   if (worker) return readyPromise
-  const blob = new Blob([`importScripts(${JSON.stringify(ENGINE_URLS[attempt])});`], { type: 'text/javascript' })
-  worker = new Worker(URL.createObjectURL(blob))
+  if (ENGINE_URLS[attempt].startsWith('/')) worker = new Worker(ENGINE_URLS[attempt])
+  else { const blob = new Blob([`importScripts(${JSON.stringify(ENGINE_URLS[attempt])});`], { type: 'text/javascript' }); worker = new Worker(URL.createObjectURL(blob)) }
   worker.onmessage = (e) => { const line = typeof e.data === 'string' ? e.data : ''; listeners.forEach(fn => fn(line)) }
   worker.onerror = () => { listeners.forEach(fn => fn('__error__')) }
   readyPromise = new Promise((resolve, reject) => {
