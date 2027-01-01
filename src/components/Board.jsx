@@ -5,9 +5,9 @@ import { usePrefs } from '../lib/prefs.js'
 const FILES = 'abcdefgh'
 // Custom Gambitra board: Cburnett SVG pieces, click-click + drag (2D), legal dots,
 // last-move & check highlights, coordinates, optional CSS-3D tilt view.
-export default function Board({ game, orientation = 'w', onMove, interactive = true, sizeClass = 'w-full max-w-[640px]' }) {
-  const { view } = usePrefs()
-  const is3d = view === '3d'
+export default function Board({ game, orientation = 'w', onMove, interactive = true, sizeClass = 'w-full max-w-[640px]', arrows = [], onSquare, force2d = false }) {
+  const { view, settings } = usePrefs()
+  const is3d = !force2d && view === '3d'
   const [selected, setSelected] = useState(null)
   const [drag, setDrag] = useState(null)
   const boardRef = useRef(null)
@@ -21,7 +21,7 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     return null
   }, [game, board])
   if (is3d) return (
-    <Suspense fallback={<div className={`${sizeClass} mx-auto flex aspect-square items-center justify-center rounded-2xl text-sm font-bold`} style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>Carving the pieces…</div>}>
+    <Suspense fallback={<div className={`${sizeClass} mx-auto flex aspect-square items-center justify-center text-sm font-bold`} style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>Carving the pieces…</div>}>
       <Board3D game={game} orientation={orientation} onMove={onMove} interactive={interactive} sizeClass={sizeClass} />
     </Suspense>
   )
@@ -42,6 +42,7 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     return FILES[files[Math.floor(x * 8)]] + (8 - ranks[Math.floor(y * 8)])
   }
   function onPointerDown(e, sq, piece) {
+    if (onSquare) { onSquare(sq); return }
     if (!interactive) return
     if (selected && sq !== selected && tryMove(selected, sq)) return
     if (piece && piece.color === game.turn()) { setSelected(sq); if (!is3d) setDrag({ from: sq, x: e.clientX, y: e.clientY }) }
@@ -58,12 +59,12 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
   return (
     <div className={`${sizeClass} mx-auto select-none`}>
      <div className="board-frame">
-      <div aria-hidden className="absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
+      {settings?.coords !== false && <div aria-hidden className="absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
         {coordRanks.map(n=><span key={n} className="flex flex-1 items-center justify-center font-mono text-lg leading-none text-[#f6ecd2]">{n}</span>)}
-      </div>
-      <div aria-hidden className="absolute left-[26px] right-[8px] top-0 flex h-[26px]">
+      </div>}
+      {settings?.coords !== false && <div aria-hidden className="absolute left-[26px] right-[8px] top-0 flex h-[26px]">
         {[...coordFiles].map(c=><span key={c} className="flex flex-1 items-center justify-center font-mono text-lg uppercase leading-none text-[#f6ecd2]">{c}</span>)}
-      </div>
+      </div>}
       <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
         className="relative aspect-square w-full overflow-hidden border-[3px] border-[#2b140b]"
         style={{ touchAction: 'none' }}>
@@ -82,13 +83,19 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
                 onPointerDown={(e) => onPointerDown(e, sq, piece)}
                 className="relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 style={{ background: bg }}>
-                {target && !piece && <span className="absolute h-[26%] w-[26%] border-[3px] border-[#171008] bg-[#ffe08a]/90" />}
-                {target && piece && <span className="absolute inset-[3%] border-4 border-[#d93a2b]" />}
+                {settings?.legal !== false && target && !piece && <span className="absolute h-[26%] w-[26%] border-[3px] border-[#171008] bg-[#ffe08a]/90" />}
+                {settings?.legal !== false && target && piece && <span className="absolute inset-[3%] border-4 border-[#d93a2b]" />}
                 {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[96%] w-[96%] drop-shadow-[3px_3px_0_rgba(0,0,0,.25)] ${last && last.to === sq ? 'piece-pop' : ''}`} />}
               </button>
             )
           }))}
         </div>
+        {arrows.length > 0 && (
+          <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 8 8" aria-hidden>
+            <defs><marker id="ah" markerWidth="0.45" markerHeight="0.45" refX="0.22" refY="0.22" orient="auto"><path d="M0,0 L0.45,0.22 L0,0.45 z" fill="#69b93e" /></marker></defs>
+            {arrows.map(([a,b],i)=>{ const xy=(sq)=>{const f=files.indexOf(FILES.indexOf(sq[0]));const r=ranks.indexOf(8-+sq[1]);return [f+0.5,r+0.5]}; const [x1,y1]=xy(a),[x2,y2]=xy(b);
+              return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#69b93e" strokeWidth="0.16" strokeOpacity="0.85" markerEnd="url(#ah)" /> })}
+          </svg>)}
         {drag && (() => { const p = game.get(drag.from); const rect = boardRef.current?.getBoundingClientRect(); if (!p || !rect) return null
           const s = rect.width / 8
           return <Piece color={p.color} type={p.type} className="absolute z-10 drop-shadow-[0_6px_6px_rgba(0,0,0,.3)]"

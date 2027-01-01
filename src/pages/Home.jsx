@@ -7,7 +7,8 @@ import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
 import { usePrefs } from '../lib/prefs.js'
-import { dailyPuzzle } from '../lib/store.js'
+import { dailyPuzzle, loadStore } from '../lib/store.js'
+import PixelIcon from '../components/PixelIcon.jsx'
 
 // Marquee: a shuffled parade of black/white pieces (seeded so it is stable per load)
 const MARQUEE = ['wq','bn','wr','bp','wk','bb','wn','bq','wp','br','wb','bk','wn','bp','wq','bn','wr','bb','wp','bk','wb','bq','wk','br']
@@ -30,9 +31,9 @@ export default function Home() {
   }
   const modes = [
     { to: '/play?mode=ai', Icon: Bot, piece: ['b', 'k'], title: 'Vs Computer', sub: 'Casual, Club, or Master engine', tag: 'GO', cls: 'px-green' },
-    { to: '/play?mode=online', Icon: Globe, piece: ['w', 'q'], title: 'Play Online', sub: profile ? 'Accounts + matchmaking in Phase 7' : 'Needs an account — Phase 7', tag: 'P7', cls: 'px-blue' },
-    { to: '/play?mode=local', Icon: Users, piece: ['b', 'n'], title: 'Vs Friend', sub: 'Pass-and-play on one board', tag: '2P', cls: 'px-orange' },
-    { to: '#daily', Icon: Puzzle, piece: ['w', 'r'], title: 'Daily Puzzle', sub: `${puzzle.theme} · mate in one`, tag: pState === 'solved' ? '✓' : '1', cls: 'px-red' },
+    { to: '/analysis', Icon: LineChart, piece: ['w', 'b'], title: 'Analyze a Position', sub: 'Real Stockfish in your browser', tag: 'SF', cls: 'px-blue' },
+    { to: '/play?mode=local', Icon: Users, piece: ['b', 'n'], title: 'Local 2-Player', sub: 'Pass-and-play on one board', tag: '2P', cls: 'px-orange' },
+    { to: '/puzzles', Icon: Puzzle, piece: ['w', 'r'], title: 'Solve a Puzzle', sub: 'Forks, pins, mates and more', tag: 'GO', cls: 'px-red' },
   ]
   return (
     <div className="mx-auto w-full max-w-[1240px] px-4 pb-28 pt-5 sm:px-5 lg:pb-16 lg:pt-8">
@@ -65,15 +66,15 @@ export default function Home() {
           <p className="px-chip px-orange inline-flex items-center gap-2 px-3.5 py-1.5 text-[12px]">
             <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
           </p>
-          <h1 className="font-castle mt-4 text-[64px] leading-[0.82] sm:text-[92px] lg:text-[110px]">Think Beyond<br/>the <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Move.</span></h1>
+          <h1 className="font-castle mt-4 text-[64px] leading-[0.82] sm:text-[92px] lg:text-[110px]">Every Move<br/>Has a <span className="text-[var(--accent)] [text-shadow:4px_4px_0_#171008]">Purpose.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
             Play, learn, practice, and analyze chess in one arena — built to teach you <strong className="text-[var(--ink)]">why</strong> a move is good, not just which move to play.
           </p>
           <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-            <Link to="/play" className="w-full sm:w-auto"><Button size="lg" className="w-full sm:min-w-44"><Swords size={19} />Play Chess</Button></Link>
+            <Link to="/play" className="w-full sm:w-auto"><Button size="lg" className="w-full sm:min-w-44"><Swords size={19} />Start Playing</Button></Link>
             {profile
               ? <a href="#daily" className="w-full sm:w-auto"><Button size="lg" variant="soft" className="w-full sm:w-auto"><Puzzle size={18} />Daily puzzle</Button></a>
-              : <Button size="lg" variant="blue" className="w-full sm:w-auto" onClick={() => openAuth('signup')}>Sign Up Free</Button>}
+              : <Link to="/academy" className="w-full sm:w-auto"><Button size="lg" variant="blue" className="w-full sm:w-auto">Explore Chess</Button></Link>}
           </div>
           <p className="mt-4 flex max-w-md items-start gap-2 text-[13px] font-semibold leading-relaxed text-[var(--muted)]">
             <Lock size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" />
@@ -135,10 +136,10 @@ export default function Home() {
           <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Get stronger, on purpose.</h2>
           <div className="mt-4">
             {[
-              ['/analysis', 'wb', 'Analysis Studio', 'Stockfish eval + blunder check · account required', 'P2', 'px-blue'],
-              ['/openings', 'br', 'Opening Explorer', 'Italian to King’s Indian, move by move', 'P3', 'px-green'],
-              ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', 'P4', 'px-orange'],
-              ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', 'P5', 'px-red'],
+              ['/analysis', 'wb', 'Analysis Studio', 'Stockfish eval + best moves', 'SF', 'px-blue'],
+              ['/openings', 'br', 'Opening Explorer', 'Italian to King’s Indian, move by move', '8', 'px-green'],
+              ['/puzzles', 'wq', 'Tactical Puzzles', 'Forks, pins, mates, streaks', '14', 'px-orange'],
+              ['/academy', 'bk', 'Chess Academy', 'Fundamentals to endgames', '12', 'px-red'],
             ].map(([to, pc, title, sub, phase, cls]) => (
               <Link key={title} to={to} className={`px-bar ${cls} group mb-2.5 flex items-center gap-3.5 px-4 py-3 transition hover:-translate-y-0.5`}>
                 <Piece color={pc[0]} type={pc[1]} className="h-11 w-11 shrink-0 drop-shadow-[2px_2px_0_rgba(0,0,0,.35)]" />
@@ -152,10 +153,50 @@ export default function Home() {
           </div>
           <p className="mt-8 flex items-start gap-3 text-sm font-medium leading-relaxed text-[var(--muted)]">
             <Piece color="b" type="n" className="mt-0.5 h-8 w-8 shrink-0" />
-            <span><strong className="text-[var(--ink)]">Recommended next:</strong> opening principles, then tactics. Academy lessons land in Phase 5 — until then, solve the daily puzzle, then play one Club game and watch where your pieces end up.</span>
+            <span><strong className="text-[var(--ink)]">Recommended next:</strong> opening principles, then tactics. Start with opening principles, then tactics — or solve the daily puzzle and play one Club game.</span>
           </p>
         </div>
       </section>
+
+      {/* Explore + (profile only) progress & recent */}
+      <section className="mt-14">
+        <Eyebrow>Explore Gambitra</Eyebrow>
+        <h2 className="font-castle mt-1 text-5xl leading-[0.9]">One arena, every tool.</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+          {[['/openings','br','Opening Explorer','px-green'],['/analysis','wb','Analysis Studio','px-blue'],['/academy','bk','Chess Academy','px-orange'],['/puzzles','wq','Tactical Puzzles','px-red'],['/review','wn','Game Review','px-blue']].map(([to,pc,title,cls])=>(
+            <Link key={to} to={to} className={`px-bar ${cls} group flex flex-col items-start gap-2 p-4 transition hover:-translate-y-1`}>
+              <Piece color={pc[0]} type={pc[1]} className="h-12 w-12 drop-shadow-[3px_3px_0_rgba(0,0,0,.35)] transition group-hover:-translate-y-1" />
+              <span className="font-pixel text-[14px] uppercase leading-tight">{title}</span>
+            </Link>))}
+        </div>
+      </section>
+      {profile && (() => { const st = loadStore(); const games = st.games || []; const pl = st.puzzleLog || []
+        const solved = pl.filter(x=>x.solved).length
+        return (<section className="mt-14 grid gap-6 lg:grid-cols-2">
+          <div>
+            <Eyebrow>Learning progress</Eyebrow>
+            <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Keep the streak alive.</h2>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {[['Lessons completed', (st.lessonsDone||[]).length + ' / 12','book'],['Puzzles solved', solved,'potion'],
+                ['Puzzle accuracy', pl.length ? Math.round(solved/pl.length*100)+'%' : '—','gem'],['Games played', games.length,'sword']].map(([label,value,icon])=>(
+                <div key={label} className="px-panel p-4 text-center"><PixelIcon name={icon} className="mx-auto h-9 w-9" />
+                  <p className="font-mono text-3xl leading-none">{value}</p>
+                  <p className="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">{label}</p></div>))}
+            </div>
+          </div>
+          <div>
+            <Eyebrow>Recent games</Eyebrow>
+            <h2 className="font-castle mt-1 text-5xl leading-[0.9]">Review and grow.</h2>
+            {games.length === 0 ? <p className="px-panel mt-4 p-5 font-semibold">No counted games yet — finish one vs Computer and it lands here.</p> :
+              <div className="mt-4 space-y-2">{games.slice(0,5).map((g,i)=>(
+                <div key={i} className="px-panel flex items-center gap-3 px-4 py-3">
+                  <PixelIcon name={g.result==='win'?'trophy':g.result==='loss'?'heart':'shield'} className="h-8 w-8 shrink-0" />
+                  <span className="min-w-0 flex-1"><span className="block truncate font-bold">{g.title || 'Game'}</span>
+                  <span className="text-sm font-semibold text-[var(--muted)]">{g.result} · {new Date(g.date).toLocaleDateString()}</span></span>
+                  {g.pgn && <button className="px-chip px-blue px-3 py-2 text-[12px]" onClick={()=>{sessionStorage.setItem('gambitra_review_pgn', g.pgn); location.href='/review'}}>Review</button>}
+                </div>))}</div>}
+          </div>
+        </section>) })()}
     </div>
   )
 }

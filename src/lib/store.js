@@ -4,6 +4,11 @@ export function loadStore() {
   catch { return { theme: 'dark' } }
 }
 export function saveStore(s) { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch {} }
+export function patchStore(patch){ const s=loadStore(); Object.assign(s, typeof patch==='function'?patch(s):patch); saveStore(s); return s }
+// Personal records: only written when a profile exists (guest play is uncounted).
+export function recordGame(rec){ const s=loadStore(); if(!s.profile) return false; s.games=[rec,...(s.games||[])].slice(0,100); saveStore(s); return true }
+export function recordPuzzle(rec){ const s=loadStore(); if(!s.profile) return false; s.puzzleLog=[rec,...(s.puzzleLog||[])].slice(0,200); saveStore(s); return true }
+export function toast(msg){ window.dispatchEvent(new CustomEvent('gambitra-toast',{detail:msg})) }
 // Daily puzzles: verified mate-in-1 positions (solution SAN checked in QA script)
 export const PUZZLES = [
   { fen: '6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1', theme: 'Back-rank mate', hint: 'The king has no escape square. Use the open file.' },

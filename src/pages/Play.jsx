@@ -10,6 +10,8 @@ import { usePrefs } from '../lib/prefs.js'
 import { Box, Square } from 'lucide-react'
 import { Button, Segmented, Eyebrow } from '../components/ui.jsx'
 import { bestMove, evaluate, GLYPH, LEVELS } from '../lib/engine.js'
+import { recordGame } from '../lib/store.js'
+import PixelIcon from '../components/PixelIcon.jsx'
 
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }
 function captured(game, color) {
@@ -27,15 +29,17 @@ const fmt = (s) => {
 }
 
 export default function Play() {
-  const { view, setView, profile, openAuth } = usePrefs()
+  const { view, setView, profile, openAuth, settings } = usePrefs()
   const [params] = useSearchParams()
   const [stage, setStage] = useState('lobby') // lobby | game
   const [lobbyMode, setLobbyMode] = useState(() => ['ai','local','online'].includes(params.get('mode')) ? params.get('mode') : 'ai')
   const [fen, setFen] = useState(() => new Chess().fen())
   const [mode, setMode] = useState('ai')           // ai | local
-  const [playerColor, setPlayerColor] = useState('w')
-  const [level, setLevel] = useState('club')
-  const [minutes, setMinutes] = useState(10)
+  const [playerColor, setPlayerColor] = useState(settings.color === 'b' ? 'b' : 'w')
+  const [viewPly, setViewPly] = useState(null)
+  const recordedRef = useRef(false)
+  const [level, setLevel] = useState(settings.level || 'club')
+  const [minutes, setMinutes] = useState(settings.minutes ?? 10)
   const [clocks, setClocks] = useState({ w: 600, b: 600 })
   const [status, setStatus] = useState('Your move. Think beyond it.')
   const [over, setOver] = useState(null)           // {title, detail}
@@ -55,9 +59,14 @@ export default function Play() {
   const sync = useCallback(() => { setFen(gameRef.current.fen()); setHistory(gameRef.current.history({verbose:true})) }, [])
 
   const finish = useCallback((title, detail, result) => {
-    setOver({ title, detail }); setStatus(detail)
-    // Guest games are not counted: stats/saved games/analysis require an account (Phase 7).
-  }, [])
+    setOver({ title, detail, result }); setStatus(detail)
+    // Counted only with a profile; guest games stay uncounted.
+    if (!recordedRef.current && result) {
+      recordedRef.current = true
+      recordGame({ id: Date.now(), title: mode === 'ai' ? `Vs ${LEVELS[level].label} Engine` : 'Local duel', result,
+        color: playerColor, pgn: gameRef.current.pgn(), moves: gameRef.current.history().length, date: Date.now() })
+    }
+  }, [mode, level, playerColor])
 
   const checkEnd = useCallback(() => {
     const g = gameRef.current
@@ -117,6 +126,7 @@ export default function Play() {
   function newGame(next = {}) {
     const m = next.mode ?? mode, c = next.playerColor ?? playerColor, mins = next.minutes ?? minutes
     gameRef.current = new Chess()
+    recordedRef.current = false; setViewPly(null)
     setOver(null); setPromo(null); setClocks({ w: mins * 60, b: mins * 60 }); play('start')
     setStatus(m === 'ai' ? (c === 'w' ? 'Your move. Think beyond it.' : 'Engine opens. Watch the centre.') : 'White to move. Local duel — pass and play.')
     sync()
@@ -131,6 +141,7 @@ export default function Play() {
     if (thinking) return
     const g = gameRef.current
     g.undo(); if (mode === 'ai' && g.turn() !== playerColor) g.undo()
+    setOver(null); recordedRef.current = false; sync()
   }
   function resign() {
     if (over) return
@@ -145,6 +156,7 @@ export default function Play() {
     else setStatus('Draw declined. The engine smells blood — keep fighting.')
   }
   const orientation = mode === 'ai' ? playerColor : 'w'
+  const viewGame = (() => { if (viewPly == null) return game; const g = new Chess(); history.slice(0, viewPly).forEach(m => { try { g.move({ from: m.from, to: m.to, promotion: m.promotion }) } catch {} }); return g })()
   const topColor = orientation === 'w' ? 'b' : 'w'
   const capByTop = captured(game, orientation)      // pieces top player captured from bottom
   const capByBottom = captured(game, topColor)
@@ -278,7 +290,7 @@ export default function Play() {
           )}
         </motion.section>
         <p className="mt-4 text-center text-[13px] font-semibold text-[var(--muted)]">
-          Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins Analysis Studio in Phase 2. <Link to="/#daily" className="font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
+          Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio. <Link to="/#daily" className="font-extrabold text-[var(--accent)]">Or solve today’s puzzle →</Link>
         </p>
       </div>
     )
@@ -294,7 +306,7 @@ export default function Play() {
         </div>
         <p className="turn-banner py-1 text-center text-lg sm:text-2xl" role="status">{turnText}</p>
         <div className="relative">
-          <Board game={game} orientation={orientation} onMove={onBoardMove} interactive={!over} />
+          <Board game={viewGame} orientation={orientation} onMove={onBoardMove} interactive={!over && viewPly == null} />
           {promo && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/55 backdrop-blur-[2px]">
               <div className="px-panel p-5 text-center">
@@ -312,10 +324,14 @@ export default function Play() {
           )}
           {over && (
             <div className="px-panel absolute inset-x-4 bottom-4 z-20 p-5 text-center">
-              <Piece color="w" type="q" className="bob mx-auto mb-1 h-14 w-14" />
+              <PixelIcon name={over.result === 'win' ? 'trophy' : over.result === 'loss' ? 'heart' : 'shield'} className="bob mx-auto mb-1 h-14 w-14" />
               <p className="font-castle text-5xl leading-[0.9]">{over.title}</p>
-              <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail}</p>
-              <button onClick={() => newGame()} className="px-btn px-green mt-3 px-7 py-3 text-[15px]">Rematch</button>
+              <p className="text-[15px] font-semibold text-[var(--muted)]">{over.detail} · {history.length} moves{profile ? ' · counted in your stats' : ' · guest game, uncounted'}</p>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                <button onClick={() => newGame()} className="px-btn px-green px-6 py-3 text-[15px]">Play again</button>
+                <button onClick={() => { sessionStorage.setItem('gambitra_review_pgn', gameRef.current.pgn()); location.href = '/review' }} className="px-btn px-blue px-6 py-3 text-[15px]">Analyze game</button>
+                <Link to="/" className="px-btn px-orange px-6 py-3 text-[15px]">Home</Link>
+              </div>
             </div>
           )}
         </div>
@@ -327,7 +343,7 @@ export default function Play() {
           <button onClick={() => setStage('lobby')} className="mb-2 inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />Back to lobby</button>
           <Eyebrow>{mode === 'ai' ? `Vs Computer · ${LEVELS[level].label}` : 'Vs Friend · Local'}</Eyebrow>
           <h1 className="font-castle mt-1 text-5xl leading-[0.9]">The Board Is Set</h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins in Analysis Studio (Phase 2).</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">Opponent is the built-in Gambitra Engine. Real Stockfish lives in Analysis Studio.</p>
         </div>
         <section className="px-panel p-5">
           <Segmented label="Board view" value={view} onChange={setView} options={[
@@ -376,12 +392,12 @@ export default function Play() {
             {history.length===0 ? <p className="text-[15px] font-semibold text-[var(--muted)]">No moves yet. e4 is a classic for a reason.</p> : (
               <div ref={histRef} className="max-h-72 space-y-2 overflow-y-auto pr-1">
                 {history.map((m,i)=>(
-                  <div key={i} className={`move-row flex items-center gap-2 px-3 py-1.5 font-mono text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${i===history.length-1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
+                  <button key={i} onClick={() => setViewPly(viewPly === i + 1 ? null : i + 1)} aria-pressed={viewPly === i + 1} className={`move-row flex w-full items-center gap-2 px-3 py-1.5 font-mono text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${(viewPly ?? history.length)===i+1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
                     <span className="text-[#ffe08a]">{Math.floor(i/2)+1}</span>
                     <Piece color={m.color} type={m.piece} className="h-7 w-7 shrink-0"/>
                     <span>{m.from}→{m.to}{m.captured?' ×':''}{m.san.includes('+')?' +':''}{m.san.includes('#')?' #':''}</span>
                     <span className="ml-auto text-[18px] opacity-80">{m.san}</span>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
