@@ -5,6 +5,7 @@ import Board from '../components/Board.jsx'
 import Piece from '../components/Piece.jsx'
 import { usePrefs } from '../lib/prefs.js'
 import { Box, Square } from 'lucide-react'
+import { Button, Segmented, Eyebrow } from '../components/ui.jsx'
 import { bestMove, evaluate, GLYPH, LEVELS } from '../lib/engine.js'
 import { recordGame } from '../lib/store.js'
 
@@ -151,14 +152,14 @@ export default function Play() {
     const name = mode === 'ai' ? (color === playerColor ? 'You' : 'Gambitra Engine') : (color === 'w' ? 'White' : 'Black')
     const sub = mode === 'ai' ? (color === playerColor ? (color === 'w' ? 'White pieces' : 'Black pieces') : `${LEVELS[level].label} · built-in engine`) : 'Local player'
     return (
-      <div className={`flex items-center justify-between gap-3 border px-3 py-2 transition ${active ? 'border-[var(--accent)] bg-[var(--surface)] shadow-[0_8px_24px_rgba(0,0,0,.18)]' : 'border-[var(--line)] bg-[var(--surface)]/70'}`}>
+      <div className="flex items-center justify-between gap-3 px-1 py-1">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`relative flex h-10 w-10 shrink-0 items-center justify-center border ${color === 'w' ? 'border-[var(--line)] bg-[#f3ead8]' : 'border-black/40 bg-[#241611]'}`}>
+          <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${color === 'w' ? 'bg-[#f3ead8]' : 'bg-[#241611]'}`}>
             <Piece color={color} type="k" className="h-8 w-8" />
             {active && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface)] bg-emerald-500" />}
           </span>
           <span className="min-w-0">
-            <span className="flex items-center gap-1.5 truncate text-sm font-extrabold leading-tight">{name}
+            <span className="flex items-center gap-1.5 truncate text-[15px] font-extrabold leading-tight">{name}
               {thinking && color !== playerColor && mode === 'ai' && (
                 <span className="flex gap-0.5" aria-label="thinking">{[0,1,2].map(i => <span key={i} className="think-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" style={{ animationDelay: `${i * 0.18}s` }} />)}</span>
               )}
@@ -170,7 +171,7 @@ export default function Play() {
             </span>
           </span>
         </div>
-        <span className={`shrink-0 px-3 py-1.5 font-mono text-xl font-semibold tabular-nums leading-none ${low && active ? 'clock-low bg-[#d93a2b] text-white' : active ? 'text-white [background:var(--accent)]' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
+        <span className={`shrink-0 rounded-xl px-3.5 py-2 font-mono text-[22px] font-semibold tabular-nums leading-none ${low && active ? 'clock-low bg-[#d93a2b] text-white' : active ? 'text-white [background:var(--accent)]' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
           {minutes ? fmt(clocks[color]) : '∞'}
         </span>
       </div>
@@ -178,19 +179,19 @@ export default function Play() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-24 pt-6 lg:grid-cols-[minmax(0,600px)_1fr] lg:pb-10">
-      <div className="flex flex-col gap-2">
+    <div className="mx-auto grid w-full max-w-[1180px] gap-8 px-4 pb-28 pt-5 sm:px-5 lg:grid-cols-[minmax(0,660px)_1fr] lg:pb-12">
+      <div className="flex flex-col gap-1.5">
         <PlayerBar color={topColor} caps={capByTop} adv={-diff} />
         <div className="relative">
           <Board game={game} orientation={orientation} onMove={onBoardMove} interactive={!over} />
           {promo && (
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/55 backdrop-blur-[2px]">
-              <div className="rounded-md border border-[var(--line)] bg-[var(--surface)] p-4 text-center shadow-2xl">
+              <div className="rounded-3xl bg-[var(--surface)] p-5 text-center">
                 <p className="mb-3 font-sans tracking-tight text-xl font-semibold">Promote to</p>
                 <div className="flex gap-2">
                   {['q', 'r', 'b', 'n'].map(t => (
                     <button key={t} onClick={() => { const m = promo; setPromo(null); applyMove({ from: m.from, to: m.to, promotion: t }) }}
-                      className="flex h-16 w-16 items-center justify-center rounded border border-[var(--line)] bg-[var(--surface2)] text-5xl transition hover:border-[var(--accent)]" aria-label={`Promote to ${t}`}>
+                      className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface2)] text-5xl transition hover:bg-[color-mix(in_srgb,var(--surface2)_65%,var(--accent)_35%)]" aria-label={`Promote to ${t}`}>
                       <Piece color={game.turn()} type={t} className="h-14 w-14" />
                     </button>
                   ))}
@@ -199,73 +200,59 @@ export default function Play() {
             </div>
           )}
           {over && (
-            <div className="absolute inset-x-4 bottom-4 z-20 rounded-md border border-[var(--accent)] bg-[#171008]/92 p-4 text-center text-cream shadow-2xl">
+            <div className="absolute inset-x-4 bottom-4 z-20 rounded-3xl bg-[#171008]/92 p-5 text-center text-cream">
               <Crown className="mx-auto mb-1 text-brass" size={22} />
               <p className="font-sans tracking-tight text-2xl font-bold">{over.title}</p>
               <p className="text-sm text-cream/80">{over.detail}</p>
-              <button onClick={() => newGame()} className="mt-3 rounded-md px-5 py-2 text-sm font-bold text-white transition hover:opacity-90 [background:var(--accent)]">Rematch</button>
+              <button onClick={() => newGame()} className="mt-3 rounded-full px-6 py-2.5 text-sm font-bold text-white transition hover:opacity-90 [background:var(--accent)]">Rematch</button>
             </div>
           )}
         </div>
         <PlayerBar color={orientation} caps={capByBottom} adv={diff} />
-        <p className="border-l-4 border-[var(--accent)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold" role="status">{status}</p>
+        <p className="px-1 pt-1.5 text-sm font-bold text-[var(--muted)]" role="status">{status}</p>
       </div>
 
       <aside className="flex flex-col gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent)]">Play</p>
-          <h1 className="font-sans tracking-tight text-4xl font-bold leading-tight">The board is set.</h1>
+          <Eyebrow>Play</Eyebrow>
+          <h1 className="mt-1 text-4xl font-black">The board is set.</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins in Analysis Studio (Phase 2).</p>
         </div>
-        <section className="rounded-md border border-[var(--line)] bg-[var(--surface)] p-4">
-          <div className="mb-3 grid grid-cols-2 gap-2" role="group" aria-label="Board view">
-            {[['2d', Square, '2D board'], ['3d', Box, '3D hall']].map(([v, Icon, label]) => (
-              <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`flex items-center justify-center gap-2 rounded border px-3 py-2.5 text-sm font-semibold transition ${view === v ? 'border-transparent text-white [background:var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]'}`}><Icon size={16} />{label}</button>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Mode">
-            {[['ai', Bot, 'Vs Engine'], ['local', Users, 'Local 2P']].map(([m, Icon, label]) => (
-              <button key={m} onClick={() => { setMode(m); newGame({ mode: m }) }}
-                className={`flex items-center justify-center gap-2 rounded border px-3 py-2.5 text-sm font-semibold transition ${mode === m ? 'border-transparent text-white [background:var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]'}`}><Icon size={17} />{label}</button>
-            ))}
-          </div>
+        <section className="rounded-3xl bg-[var(--surface)] p-5">
+          <Segmented label="Board view" value={view} onChange={setView} options={[
+            { value: '2d', label: '2D board', icon: <Square size={15} /> },
+            { value: '3d', label: '3D hall', icon: <Box size={15} /> }]} />
+          <Segmented label="Mode" className="mt-2.5" value={mode} onChange={(m) => { setMode(m); newGame({ mode: m }) }} options={[
+            { value: 'ai', label: 'Vs Engine', icon: <Bot size={15} /> },
+            { value: 'local', label: 'Local 2P', icon: <Users size={15} /> }]} />
           {mode === 'ai' && <>
-            <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Difficulty</p>
-            <div className="grid grid-cols-3 gap-2">
-              {Object.entries(LEVELS).map(([k, v]) => (
-                <button key={k} onClick={() => setLevel(k)} className={`rounded border px-2 py-2 text-sm font-semibold transition ${level === k ? 'border-transparent text-white [background:var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]'}`}>{v.label}</button>
-              ))}
-            </div>
-            <p className="mt-1.5 text-xs text-[var(--muted)]">{LEVELS[level].note}</p>
-            <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Play as</p>
-            <div className="grid grid-cols-2 gap-2">
-              {[['w', 'White'], ['b', 'Black']].map(([c, label]) => (
-                <button key={c} onClick={() => { setPlayerColor(c); newGame({ playerColor: c }) }}
-                  className={`rounded border px-3 py-2.5 text-sm font-semibold transition ${playerColor === c ? 'border-transparent text-white [background:var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]'}`}>{label}</button>
-              ))}
-            </div>
+            <p className="mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Difficulty</p>
+            <Segmented label="Difficulty" value={level} onChange={setLevel}
+              options={Object.entries(LEVELS).map(([k, v]) => ({ value: k, label: v.label }))} />
+            <p className="mt-1.5 text-[13px] font-medium text-[var(--muted)]">{LEVELS[level].note}</p>
+            <p className="mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Play as</p>
+            <Segmented label="Play as" value={playerColor} onChange={(c) => { setPlayerColor(c); newGame({ playerColor: c }) }}
+              options={[{ value: 'w', label: 'White' }, { value: 'b', label: 'Black' }]} />
           </>}
-          <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">Clock</p>
-          <div className="grid grid-cols-5 gap-2">
-            {[0, 1, 3, 5, 10].map(m => (
-              <button key={m} onClick={() => { setMinutes(m); newGame({ minutes: m }) }}
-                className={`rounded border px-2 py-2 text-sm font-semibold transition ${minutes === m ? 'border-transparent text-white [background:var(--accent)]' : 'border-[var(--line)] hover:border-[var(--accent)]'}`}>{m === 0 ? 'None' : `${m}m`}</button>
-            ))}
+          <p className="mb-2 mt-5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">Clock</p>
+          <Segmented label="Clock" value={minutes} onChange={(m) => { setMinutes(m); newGame({ minutes: m }) }}
+            options={[0, 1, 3, 5, 10].map(m => ({ value: m, label: m === 0 ? 'None' : `${m}m` }))} />
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <Button onClick={() => newGame()}><RefreshCw size={16} />New game</Button>
+            <Button variant="soft" onClick={undo} disabled={!history.length}><Undo2 size={16} />Undo</Button>
+            <Button variant="soft" onClick={offerDraw} disabled={!!over}><Handshake size={16} />Offer draw</Button>
+            <Button variant="danger" onClick={resign} disabled={!!over}><Flag size={16} />Resign</Button>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <button onClick={() => newGame()} className="flex items-center justify-center gap-2 rounded px-3 py-2.5 text-sm font-bold text-white transition hover:opacity-90 [background:var(--accent)]"><RefreshCw size={16} />New game</button>
-            <button onClick={undo} disabled={!history.length} className="flex items-center justify-center gap-2 rounded border border-[var(--line)] px-3 py-2.5 text-sm font-semibold transition enabled:hover:border-[var(--accent)] disabled:opacity-40"><Undo2 size={16} />Undo</button>
-            <button onClick={offerDraw} disabled={!!over} className="flex items-center justify-center gap-2 rounded border border-[var(--line)] px-3 py-2.5 text-sm font-semibold transition enabled:hover:border-[var(--accent)] disabled:opacity-40"><Handshake size={16} />Offer draw</button>
-            <button onClick={resign} disabled={!!over} className="flex items-center justify-center gap-2 rounded border border-[var(--line)] px-3 py-2.5 text-sm font-semibold text-[#c0453a] transition enabled:hover:border-[#c0453a] disabled:opacity-40"><Flag size={16} />Resign</button>
-          </div>
-          <button onClick={() => { setPlayerColor(playerColor === 'w' ? 'b' : 'w'); newGame({ playerColor: playerColor === 'w' ? 'b' : 'w' }) }} className="mt-2 flex w-full items-center justify-center gap-2 rounded border border-dashed border-[var(--line)] px-3 py-2 text-xs font-semibold text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--ink)]"><RotateCcw size={14} />Flip sides &amp; restart</button>
+          <button onClick={() => { setPlayerColor(playerColor === 'w' ? 'b' : 'w'); newGame({ playerColor: playerColor === 'w' ? 'b' : 'w' }) }}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full py-2 text-[13px] font-bold text-[var(--muted)] transition hover:text-[var(--ink)]">
+            <RotateCcw size={14} />Flip sides &amp; restart</button>
         </section>
-        <section className="min-h-40 flex-1 border border-[var(--line)] bg-[var(--surface)]">
+        <section className="min-h-40 flex-1 overflow-hidden rounded-3xl bg-[var(--surface)]">
           <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--muted)]">Move history{history.length > 0 && ` · ${Math.ceil(history.length / 2)} moves`}</p>
             <button onClick={() => { navigator.clipboard?.writeText(gameRef.current.pgn() || ''); setStatus('PGN copied to clipboard.') }}
               disabled={!history.length}
-              className="flex items-center gap-1.5 border border-[var(--line)] px-2.5 py-1 text-xs font-bold transition enabled:hover:border-[var(--accent)] disabled:opacity-40">
+              className="flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold transition enabled:hover:text-[var(--accent)] disabled:opacity-40">
               <Copy size={13} />Copy PGN
             </button>
           </div>
@@ -279,8 +266,8 @@ export default function Play() {
                   {pairs.map(([w, b], i) => (
                     <tr key={i} className={i % 2 ? 'bg-[var(--surface2)]/50' : ''}>
                       <td className="px-3 py-1.5 text-[var(--muted)]">{i + 1}</td>
-                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 1 ? 'bg-[var(--accent)] font-bold text-white' : ''}`}>{w}</td>
-                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 2 ? 'bg-[var(--accent)] font-bold text-white' : ''}`}>{b || '…'}</td>
+                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 1 ? 'bg-[var(--accent)] font-bold text-white dark:text-[#171208]' : ''}`}>{w}</td>
+                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 2 ? 'bg-[var(--accent)] font-bold text-white dark:text-[#171208]' : ''}`}>{b || '…'}</td>
                     </tr>
                   ))}
                 </tbody>

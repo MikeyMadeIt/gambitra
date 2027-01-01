@@ -78,7 +78,7 @@ function pieceMesh(type, mat, accent) {
 function labelSprite(text, color) {
   const c = document.createElement('canvas'); c.width = c.height = 128
   const ctx = c.getContext('2d')
-  ctx.font = '800 72px "Plus Jakarta Sans", sans-serif'
+  ctx.font = '800 72px Outfit, sans-serif'
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
   ctx.fillStyle = color; ctx.fillText(text, 64, 68)
   const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4
@@ -88,7 +88,7 @@ function labelSprite(text, color) {
 }
 const cssVar = (name, fb) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb
 
-export default function Board3D({ game, orientation = 'w', onMove, interactive = true, sizeClass = 'w-full max-w-[560px]' }) {
+export default function Board3D({ game, orientation = 'w', onMove, interactive = true, sizeClass = 'w-full max-w-[640px]' }) {
   const mountRef = useRef(null)
   const stateRef = useRef({})
   const [selected, setSelected] = useState(null)
@@ -114,9 +114,9 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
     renderer.domElement.style.touchAction = 'none'
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
-    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2a1a0c, 0.95))
-    const sun = new THREE.DirectionalLight(0xffe9c4, 2.4)
-    sun.position.set(5, 9, 4); sun.castShadow = true
+    scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2a1a0c, 1.25))
+    const sun = new THREE.DirectionalLight(0xffe9c4, 1.7)
+    sun.position.set(4, 10, 3); sun.castShadow = true; sun.shadow.radius = 6
     sun.shadow.mapSize.set(1024, 1024)
     sun.shadow.camera.left = -7; sun.shadow.camera.right = 7
     sun.shadow.camera.top = 7; sun.shadow.camera.bottom = -7
@@ -126,7 +126,7 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
     fill.position.set(-6, 4, -5); scene.add(fill)
     const world = new THREE.Group(); scene.add(world)
     const S = stateRef.current
-    Object.assign(S, { renderer, scene, camera, world, az: 0, pol: 0.98, dist: 14.6, pieces: new Map(), markers: new THREE.Group(), dirty: true })
+    Object.assign(S, { renderer, scene, camera, world, az: 0, pol: 0.98, dist: 13.4, pieces: new Map(), markers: new THREE.Group(), dirty: true })
     world.add(S.markers)
     const resize = () => {
       const w = mount.clientWidth, h = mount.clientHeight
@@ -144,7 +144,7 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
         if (d > 0.002) {
           moving = true
           cur.lerp(tgt, 0.16)
-          p.group.position.y = Math.sin(Math.min(1, d) * Math.PI) * 0.35
+          p.group.position.y = Math.sin(Math.min(1, d / 2) * Math.PI) * 0.22
         } else if (cur.y !== 0) { cur.copy(tgt); p.group.position.y = 0 }
       })
       if (!moving && !S.dirty) return // render on demand: idle board costs nothing
@@ -188,10 +188,10 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
     }
     // frame
     const frameMat = new THREE.MeshStandardMaterial({ color: rail, roughness: 0.42, metalness: 0.15 })
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(9.3, 0.34, 9.3), frameMat)
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(8.9, 0.3, 8.9), frameMat)
     frame.position.y = -0.30; frame.receiveShadow = true; frame.castShadow = true
     bg.add(frame)
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(9.42, 0.07, 9.42),
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.06, 9.0),
       new THREE.MeshStandardMaterial({ color: accent, roughness: 0.3, metalness: 0.75 }))
     trim.position.y = -0.46; bg.add(trim)
     // coordinates on frame (near + far edges)
@@ -199,44 +199,73 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
     for (let i = 0; i < 8; i++) {
       const f = flip ? 7 - i : i, r = flip ? 7 - i : i
       const file = labelSprite(FILES[f], labelColor)
-      file.position.set(i - 3.5, 0.02, 4.32); bg.add(file)
+      file.position.set(i - 3.5, 0.02, 4.22); bg.add(file)
       const file2 = labelSprite(FILES[f], labelColor)
-      file2.position.set(i - 3.5, 0.02, -4.32); bg.add(file2)
+      file2.position.set(i - 3.5, 0.02, -4.22); bg.add(file2)
       const rank = labelSprite(String(8 - r), labelColor)
-      rank.position.set(-4.32, 0.02, i - 3.5); bg.add(rank)
+      rank.position.set(-4.22, 0.02, i - 3.5); bg.add(rank)
       const rank2 = labelSprite(String(8 - r), labelColor)
-      rank2.position.set(4.32, 0.02, i - 3.5); bg.add(rank2)
+      rank2.position.set(4.22, 0.02, i - 3.5); bg.add(rank2)
     }
-    // pieces: reuse by identity key color+type+occurrence for smooth travel
-    const ivory = new THREE.MeshStandardMaterial({ color: 0xf3ead8, roughness: 0.32, metalness: 0.08 })
-    const ebony = new THREE.MeshStandardMaterial({ color: 0x241611, roughness: 0.3, metalness: 0.22 })
-    const gold = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.28, metalness: 0.8 })
-    const seen = new Map()
-    const counts = {}
+    // Pieces keep a STABLE identity across moves. Previous version keyed by
+    // color+type+scan-order occurrence, so one pawn move reshuffled every
+    // pawn's target (all pawns slid, captures flew in from the edge).
+    // Now: diff previous square->id map against the new position; unchanged
+    // squares keep their id, moved pieces are matched disappeared->appeared,
+    // leftover disappeared = captured (removed), leftover appeared = new.
+    const ivory = new THREE.MeshStandardMaterial({ color: 0xf3ead8, roughness: 0.45, metalness: 0.02 })
+    const ebony = new THREE.MeshStandardMaterial({ color: 0x2a1c14, roughness: 0.42, metalness: 0.05 })
+    const gold = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.35, metalness: 0.55 })
+    const now = new Map() // square -> {color,type,f,r}
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-      const p = board[r][f]; if (!p) continue
-      const base = p.color + p.type
-      counts[base] = (counts[base] || 0) + 1
-      const key = base + counts[base]
-      seen.set(key, true)
-      const { x, z } = pos(f, r)
-      let entry = S.pieces.get(key)
-      if (!entry) {
-        const group = pieceMesh(p.type, p.color === 'w' ? ivory : ebony, gold)
-        group.traverse(o => { o.userData.square = p.square })
-        group.position.set(x, 0, z)
+      const pc = board[r][f]; if (pc) now.set(pc.square, { color: pc.color, type: pc.type, f, r })
+    }
+    const prev = S.squareIds || new Map() // square -> id
+    const nextIds = new Map()
+    const gone = []   // {square,id,color,type}
+    const born = []   // squares needing an id
+    now.forEach((pc, sq) => {
+      const id = prev.get(sq)
+      const entry = id && S.pieces.get(id)
+      if (entry && entry.color === pc.color && entry.type === pc.type) nextIds.set(sq, id)
+      else born.push(sq)
+    })
+    prev.forEach((id, sq) => { if (![...nextIds.values()].includes(id)) { const e = S.pieces.get(id); if (e) gone.push({ square: sq, id, color: e.color, type: e.type }) } })
+    const dist2 = (a, b) => { const A = { f: FILES.indexOf(a[0]), r: 8 - +a[1] }, B = { f: FILES.indexOf(b[0]), r: 8 - +b[1] }; return (A.f - B.f) ** 2 + (A.r - B.r) ** 2 }
+    born.forEach(sq => {
+      const pc = now.get(sq)
+      // prefer same color+type (normal move / castling rook), else same color (promotion)
+      let cand = gone.filter(g => g.color === pc.color && g.type === pc.type)
+      if (!cand.length) cand = gone.filter(g => g.color === pc.color)
+      if (cand.length) {
+        cand.sort((a, b) => dist2(a.square, sq) - dist2(b.square, sq))
+        const g = cand[0]; gone.splice(gone.indexOf(g), 1)
+        nextIds.set(sq, g.id)
+      } else {
+        S.idSeq = (S.idSeq || 0) + 1; nextIds.set(sq, 'id' + S.idSeq)
+      }
+    })
+    // captured / vanished pieces leave the scene
+    gone.forEach(g => { const e = S.pieces.get(g.id); if (e) { world.remove(e.group); S.pieces.delete(g.id) } })
+    S.squareIds = nextIds
+    now.forEach((pc, sq) => {
+      const id = nextIds.get(sq)
+      const { x, z } = pos(pc.f, pc.r)
+      let entry = S.pieces.get(id)
+      if (!entry || entry.type !== pc.type || entry.color !== pc.color) {
+        const at = entry ? entry.group.position.clone() : new THREE.Vector3(x, 0, z)
+        if (entry) world.remove(entry.group)
+        const group = pieceMesh(pc.type, pc.color === 'w' ? ivory : ebony, gold)
+        group.position.copy(at)
         world.add(group)
-        entry = { group, target: new THREE.Vector3(x, 0, z) }
-        S.pieces.set(key, entry)
+        entry = { group, target: new THREE.Vector3(x, 0, z), color: pc.color, type: pc.type }
+        S.pieces.set(id, entry)
       }
       entry.target.set(x, 0, z)
-      entry.group.rotation.y = p.type === 'n' ? (p.color === 'w' ? (flip ? Math.PI - 0.45 : 0.45) : (flip ? -0.45 : Math.PI + 0.45)) : 0
-      entry.group.traverse(o => { o.userData.square = p.square })
-    }
-    S.dirty = true
-    S.pieces.forEach((entry, key) => {
-      if (!seen.has(key)) { world.remove(entry.group); S.pieces.delete(key) }
+      entry.group.rotation.y = pc.type === 'n' ? (pc.color === 'w' ? (flip ? Math.PI - 0.45 : 0.45) : (flip ? -0.45 : Math.PI + 0.45)) : 0
+      entry.group.traverse(o => { o.userData.square = sq })
     })
+    S.dirty = true
   }, [fenKey, orientation]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // markers: selected ring, legal dots, last-move, check
@@ -314,7 +343,7 @@ export default function Board3D({ game, orientation = 'w', onMove, interactive =
   return (
     <div className={`${sizeClass} relative mx-auto select-none`}>
       <div ref={mountRef} role="application" aria-label="3D chessboard. Drag to orbit, tap a piece then a square to move."
-        className="aspect-[4/3.4] w-full cursor-grab overflow-hidden border-2 shadow-[0_24px_60px_rgba(0,0,0,.5)] active:cursor-grabbing"
+        className="aspect-[4/3.55] w-full cursor-grab overflow-hidden rounded-2xl active:cursor-grabbing"
         style={{ borderColor: 'var(--rail)', background: 'radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--rail) 55%, var(--accent) 45%), var(--rail) 72%)' }}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} />
       <button type="button" aria-label="Reset 3D camera"
