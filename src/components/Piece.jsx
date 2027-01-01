@@ -17,8 +17,8 @@ const MAPS = {
   bk: ["........................", "........................", "........................", "...........##...........", "..........#oo#..........", "...........##...........", "...........##...........", "..........#oo#..........", ".....#####oooo#####.....", "...#ddssdsoooosdssdd#...", "...dsoooosdoodsoooosd...", "...doooooossssooooood...", "...doooooooddoooooood...", "...#doooooossooooood#...", "....#dooossddssoood#....", ".....#dddssoossddd#.....", "......#oosddddsso#......", "......#dssoooossd#......", "......#osddddddso#......", ".....#oddddddddddo#.....", ".....#ssssssssssss#.....", "......############......", "........................", "........................"],
 }
 const PAL = {
-  w: { '#': '#1d1508', o: '#fff6dc', s: '#d9b878', d: '#b07d1e' },
-  b: { '#': '#05070d', o: '#2e3442', s: '#5b6a82', d: '#e0aa3e' },
+  w: { '#': '#221a0c', o: '#f8efdb', s: '#cdb27e', d: '#a87f24' },
+  b: { '#': '#0b0e0b', o: '#2c332c', s: '#66735f', d: '#d9b44a' },
 }
 function runs(row) {
   const out = []
@@ -48,9 +48,9 @@ const FACE = [
   '..SSEESSSSEESS..','..SSSSSSSSSSSS..','...SSSSMMSSSS...','....SSSSSSSS....',
   '.....SSSSSS.....','...CCCCCCCCCC...','..CCCCCCCCCCCC..','.CCCCCCCCCCCCCC.']
 const PALETTES = {
-  hero: { H: '#4a2c5a', S: '#f2c49b', E: '#1b2430', M: '#b3543f', C: '#2f6db3' },
-  engine: { H: '#141a24', S: '#a8bdd0', E: '#e8b93e', M: '#39424e', C: '#7a2430' },
-  guest: { H: '#5a3a22', S: '#e8b088', E: '#1b2430', M: '#a34a38', C: '#3f7a4a' },
+  hero: { H: '#2c2118', S: '#eec39c', E: '#171a16', M: '#a8543f', C: '#406b32' },
+  engine: { H: '#10140f', S: '#b9c2ae', E: '#c9a227', M: '#39423a', C: '#5d2a26' },
+  guest: { H: '#4a3421', S: '#e8b088', E: '#171a16', M: '#a34a38', C: '#38607f' },
 }
 export function PixelAvatar({ variant = 'hero', className = '' }) {
   const pal = PALETTES[variant] || PALETTES.hero

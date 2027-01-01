@@ -18,6 +18,10 @@ export const sfx={
   illegal:()=>tone(140,.12,'sawtooth',.05),
   lowtime:()=>{tone(1175,.07,'square',.05);tone(1175,.07,'square',.05,.12)},
   puzzle:()=>[659,784,988].forEach((f,i)=>tone(f,.12,'square',.05,i*.09)),
+  premove:()=>{tone(880,.05,'square',.035);tone(1175,.06,'square',.03,.05)},
+  hint:()=>[1047,1319].forEach((f,i)=>tone(f,.1,'sine',.05,i*.09)),
+  tick:()=>tone(1568,.04,'square',.028),
+  draw:()=>[523,523].forEach((f,i)=>tone(f,.14,'triangle',.05,i*.16)),
 }
 const SONG=[262,0,392,0,523,0,392,0,440,0,523,0,659,0,523,0,349,0,440,0,523,0,440,0,392,0,330,0,262,0,0,0]
 export function setMusic(on){ if(musicTimer){clearInterval(musicTimer);musicTimer=null}

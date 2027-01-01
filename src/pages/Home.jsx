@@ -56,7 +56,7 @@ export default function Home() {
               {pState==='solved'?'Solved ✓':pState==='wrong'?'Not mate':'Your move'}
             </span>
           </div>
-          <div className="board-stage-inner"><span className="stage-badge -top-4 left-3 bg-[#fbbf24] text-[#451a03]">Daily mate</span><span className="stage-badge -bottom-4 right-3 bg-[#a3e635] text-[#1a2e05]">1 move only</span><Board game={pGame} orientation={new Chess(puzzle.fen).turn()} onMove={puzzleMove} interactive={pState!=='solved'} sizeClass="w-full" /></div>
+          <div className="board-stage-inner"><span className="stage-badge -top-4 left-3 bg-[#c9a227] text-[#241a05]">Daily mate</span><span className="stage-badge -bottom-4 right-3 bg-[#406b32] text-white">1 move only</span><Board game={pGame} orientation={new Chess(puzzle.fen).turn()} onMove={puzzleMove} interactive={pState!=='solved'} sizeClass="w-full" /></div>
           <div className="mt-3 flex gap-2.5">
             <button onClick={() => setShowHint(h=>!h)} className="px-btn px-soft flex h-12 flex-1 items-center justify-center gap-1.5 text-[13px]"><Lightbulb size={15}/>{showHint?'Hide hint':'Hint'}</button>
             <button onClick={() => { setPFen(puzzle.fen); setPState('open'); setAttempts(0); setShowHint(false) }} className="px-btn px-soft flex h-12 flex-1 items-center justify-center gap-1.5 text-[13px]"><RotateCcw size={15}/>Reset</button>

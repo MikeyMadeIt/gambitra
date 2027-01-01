@@ -38,8 +38,8 @@ function Footer() {
   return (<footer className="px-4 pb-32 pt-4 sm:px-6 lg:pb-10">
     <div className="footer-band mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-4 text-[13px] font-semibold">
       <span className="flex items-center gap-2"><Piece color="b" type="n" className="h-6 w-6"/>Gambitra · Think beyond the move · Local-first</span>
-      <span className="flex gap-4">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[#a3e635]">{l}</Link>)}
-      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[#a3e635]">GitHub</a></span>
+      <span className="flex gap-4">{[['/about','About'],['/privacy','Privacy'],['/terms','Terms'],['/settings','Settings']].map(([to,l])=><Link key={to} to={to} className="py-2 hover:text-[#e3bc4a]">{l}</Link>)}
+      <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-2 hover:text-[#e3bc4a]">GitHub</a></span>
     </div></footer>)
 }
 function Shell() {

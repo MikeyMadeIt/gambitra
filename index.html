@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gambitra — Think Beyond the Move</title>
 <meta name="description" content="Gambitra is a local-first pixel chess arena: play, learn, practice, and analyze chess with real Stockfish. No account — your stats stay on your device." />
-<meta name="theme-color" content="#120c22" />
+<meta name="theme-color" content="#0a0d0a" />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://gambitra.vercel.app/" />
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -31,11 +31,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
-#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0820;color:#f6f1ff;font-family:"Pixelify Sans",sans-serif;font-weight:700}
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a0d0a;color:#f3ecd9;font-family:"Pixelify Sans",sans-serif;font-weight:700}
 #boot .boot-word{font-size:56px;line-height:.85}
 #boot .boot-tag{font-family:"Silkscreen",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8b93a1}
 #boot .boot-track{width:210px;height:16px;border:2px solid #f2efe6;background:#000;border-radius:4px;padding:2px}
-#boot .boot-fill{height:100%;background:repeating-linear-gradient(90deg,#a3e635 0 16px,#65a30d 16px 22px);transform-origin:left;animation:boot-bar .85s steps(12) both}
+#boot .boot-fill{height:100%;background:repeating-linear-gradient(90deg,#c9a227 0 16px,#8a6a14 16px 22px);transform-origin:left;animation:boot-bar .85s steps(12) both}
 @keyframes boot-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 <script>try{var s=JSON.parse(localStorage.getItem('gambitra_v1')||'{}');if(s.theme==='light')document.documentElement.classList.remove('dark');if(s.scheme)document.documentElement.dataset.scheme=s.scheme}catch(e){}</script>
@@ -46,7 +46,7 @@
   <div class="boot-knight">&#9822;</div>
   <div class="boot-letters"><span>G</span><span>A</span><span>M</span><span>B</span><span>I</span><span>T</span><span>R</span><span>A</span></div>
   <div class="boot-track"><div class="boot-fill"></div></div>
-  <div class="boot-tag">Entering the arena</div>
+  <div class="boot-tag">Entering the hall</div>
 </div>
 <div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
 </html>

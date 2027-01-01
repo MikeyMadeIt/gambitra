@@ -21,7 +21,7 @@ export function Segmented({ options, value, onChange, label, className }) {
       {options.map(o => (
         <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}
           className={cn('flex h-12 min-w-0 items-center justify-center gap-1 px-1.5 font-pixel text-[13px] uppercase sm:gap-1.5 sm:px-2 sm:text-[14px]',
-            value === o.value ? 'px-chip px-gold' : 'text-[var(--muted)] hover:text-[var(--ink)]')}>
+            value === o.value ? 'rounded-[10px] bg-[var(--surface2)] font-bold text-[var(--ink)] shadow-[inset_0_0_0_1.5px_#c9a227]' : 'rounded-[10px] text-[var(--muted)] hover:text-[var(--ink)]')}>
           {o.icon}{o.label}
         </button>
       ))}

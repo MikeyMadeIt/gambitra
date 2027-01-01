@@ -20,6 +20,9 @@ export function Openings() {
   const [q, setQ] = useState(''), [cat, setCat] = useState('All')
   const [sel, setSel] = useState(null), [ply, setPly] = useState(0), [alt, setAlt] = useState(false)
   const [quiz, setQuiz] = useState(null)
+  const [autoplay, setAutoplay] = useState(false)
+  useEffect(() => { if (!autoplay || !sel) return; if (ply >= line.length) { setAutoplay(false); return }
+    const t = setTimeout(() => { setPly(p => Math.min(line.length, p + 1)); sfx.move() }, 900); return () => clearTimeout(t) }, [autoplay, ply, sel, line.length])
   const list = OPENINGS.filter(o => (cat === 'All' || o.cat === cat) && (o.name + o.eco).toLowerCase().includes(q.toLowerCase()))
   const line = sel ? (alt ? sel.alt : sel.line) : []
   const game = useMemo(() => sel ? fenAfter(line, ply) : new Chess(), [sel, alt, ply])
@@ -73,6 +76,7 @@ export function Openings() {
                 <button aria-label="Next" onClick={() => setPly(p => Math.min(line.length, p + 1))} className="px-chip px-soft flex h-12 w-12 items-center justify-center"><ChevronRight size={18} /></button>
                 <Button variant="blue" onClick={() => { setAlt(a => !a); setPly(0); setQuiz(null) }}>{alt ? 'Main line' : 'Alternative variation'}</Button>
                 <Button variant="orange" onClick={practice}>Practice: next move?</Button>
+                <Button variant="soft" onClick={() => { if (ply >= line.length) setPly(0); setAutoplay(a => !a) }}>{autoplay ? 'Pause line' : '▶ Play line'}</Button>
               </div>
               <p className="px-panel mt-3 px-4 py-3 font-semibold" role="status">
                 {ply === 0 ? 'Starting position. Step through the line.' : <><strong>{Math.ceil(ply / 2)}{ply % 2 ? '.' : '…'} {line[ply - 1]}</strong>{!alt && sel.notes[ply - 1] ? ` — ${sel.notes[ply - 1]}` : ''}</>}
@@ -144,7 +148,7 @@ export function Puzzles() {
     const uci = m.from + m.to
     const expected = puzzle.sol[step]
     if (uci !== expected) {
-      setTries(t => t + 1); setState('wrong'); sfx.lose()
+      setTries(t => t + 1); setState('wrong'); sfx.illegal()
       setTimeout(() => setState('open'), 900); return
     }
     const g = new Chess(fen)
@@ -156,11 +160,15 @@ export function Puzzles() {
       recordPuzzle({ id: puzzle.id, cat: puzzle.cat, diff: puzzle.diff, solved: true, tries: tries + 1, seconds, date: Date.now() })
       return
     }
-    // opponent reply
+    // opponent reply after a beat, so the player's move lands first
+    setFen(g.fen()); setStep(nextStep); setState('replying')
     const reply = puzzle.sol[nextStep]
-    try { g.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: 'q' }) } catch {}
-    setFen(g.fen()); setStep(nextStep + 1)
-    if (nextStep + 1 >= puzzle.sol.length) { setState('solved'); recordPuzzle({ id: puzzle.id, cat: puzzle.cat, diff: puzzle.diff, solved: true, tries: tries + 1, seconds, date: Date.now() }) }
+    setTimeout(() => {
+      try { g.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: 'q' }) } catch {}
+      sfx.move(); setFen(g.fen()); setStep(nextStep + 1)
+      if (nextStep + 1 >= puzzle.sol.length) { setState('solved'); sfx.win(); recordPuzzle({ id: puzzle.id, cat: puzzle.cat, diff: puzzle.diff, solved: true, tries: tries + 1, seconds, date: Date.now() }) }
+      else setState('open')
+    }, 550)
   }
   function giveUp() {
     setState('shown')
@@ -186,7 +194,7 @@ export function Puzzles() {
       <div className="mt-2 max-w-md"><Segmented label="Difficulty" value={diff} onChange={d => { setDiff(d); setIdx(0) }} options={DIFFS.map(d => ({ value: d, label: { All: 'All', Beginner: 'Beg', Intermediate: 'Int', Advanced: 'Adv', Expert: 'Exp' }[d] || d }))} /></div>
       {pool.length === 0 ? <p className="px-panel mt-6 p-6 text-center font-semibold">No puzzles at this filter yet — widen category or difficulty.</p> : (
         <div className="mt-5 grid gap-5 sm:mt-6 lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-6">
-          <Board game={game} orientation={new Chess(puzzle.fen).turn()} onMove={onMove} interactive={state === 'open'} />
+          <Board game={game} orientation={new Chess(puzzle.fen).turn()} onMove={onMove} interactive={state === 'open'} arrows={hint && state === 'open' && puzzle.sol[step] ? [[puzzle.sol[step].slice(0, 2), puzzle.sol[step].slice(2, 4)]] : []} />
           <aside className="flex flex-col gap-3 sm:gap-4">
             <section className="px-panel p-4 sm:p-5">
               <div className="flex items-center gap-3"><PixelIcon name="potion" className="h-10 w-10" />
@@ -195,7 +203,7 @@ export function Puzzles() {
               </div>
               <p className="mt-3 font-semibold" role="status">
                 {state === 'solved' ? `Solved in ${seconds}s${tries ? ` after ${tries} wrong ${tries === 1 ? 'try' : 'tries'}` : ' — first try!'}` :
-                 state === 'wrong' ? 'Not the move — look for checks, captures, threats.' :
+                 state === 'wrong' ? 'Not the move — look for checks, captures, threats.' : state === 'replying' ? 'Good. Watch the reply…' :
                  state === 'shown' ? 'Solution shown on the board.' : 'Find the best move. Tap a piece to see legal squares.'}
               </p>
               {(state === 'solved' || state === 'shown') && <p className="mt-2 font-medium text-[var(--muted)]">{puzzle.why}</p>}
