@@ -53,10 +53,19 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
     if (to && to !== drag.from) tryMove(drag.from, to)
     setDrag(null)
   }
+  const coordRanks = orientation==='w' ? [8,7,6,5,4,3,2,1] : [1,2,3,4,5,6,7,8]
+  const coordFiles = orientation==='w' ? 'abcdefgh' : 'hgfedcba'
   return (
     <div className={`${sizeClass} mx-auto select-none`}>
+     <div className="board-frame">
+      <div aria-hidden className="absolute left-0 top-[26px] bottom-[8px] flex w-[26px] flex-col">
+        {coordRanks.map(n=><span key={n} className="flex flex-1 items-center justify-center font-mono text-lg leading-none text-[#f6ecd2]">{n}</span>)}
+      </div>
+      <div aria-hidden className="absolute left-[26px] right-[8px] top-0 flex h-[26px]">
+        {[...coordFiles].map(c=><span key={c} className="flex flex-1 items-center justify-center font-mono text-lg uppercase leading-none text-[#f6ecd2]">{c}</span>)}
+      </div>
       <div ref={boardRef} onPointerUp={onPointerUp} onPointerMove={(e) => drag && setDrag(d => d && { ...d, x: e.clientX, y: e.clientY })}
-        className="relative aspect-square w-full overflow-hidden rounded-2xl"
+        className="relative aspect-square w-full overflow-hidden border-[3px] border-[#2b140b]"
         style={{ touchAction: 'none' }}>
         <div className="grid h-full w-full grid-cols-8 grid-rows-8">
           {ranks.map((r, ri) => files.map((f, fi) => {
@@ -73,11 +82,9 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
                 onPointerDown={(e) => onPointerDown(e, sq, piece)}
                 className="relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 style={{ background: bg }}>
-                {fi === 0 && <span aria-hidden className="pointer-events-none absolute left-[5%] top-[3%] text-[clamp(9px,1.6vw,13px)] font-extrabold leading-none" style={{ color: coord }}>{8 - r}</span>}
-                {ri === 7 && <span aria-hidden className="pointer-events-none absolute bottom-[3%] right-[6%] text-[clamp(9px,1.6vw,13px)] font-extrabold uppercase leading-none" style={{ color: coord }}>{FILES[f]}</span>}
-                {target && !piece && <span className="absolute h-[27%] w-[27%] rounded-full bg-black/30" />}
-                {target && piece && <span className="absolute inset-[2%] rounded-full border-[5px] border-black/35" />}
-                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[94%] w-[94%] drop-shadow-[0_2px_2px_rgba(0,0,0,.22)] ${last && last.to === sq ? 'piece-pop' : ''}`} />}
+                {target && !piece && <span className="absolute h-[26%] w-[26%] border-[3px] border-[#171008] bg-[#ffe08a]/90" />}
+                {target && piece && <span className="absolute inset-[3%] border-4 border-[#d93a2b]" />}
+                {piece && !(drag?.from === sq) && <Piece color={piece.color} type={piece.type} className={`piece-img h-[96%] w-[96%] drop-shadow-[3px_3px_0_rgba(0,0,0,.25)] ${last && last.to === sq ? 'piece-pop' : ''}`} />}
               </button>
             )
           }))}
@@ -87,6 +94,7 @@ export default function Board({ game, orientation = 'w', onMove, interactive = t
           return <Piece color={p.color} type={p.type} className="absolute z-10 drop-shadow-[0_6px_6px_rgba(0,0,0,.3)]"
             style={{ left: drag.x - rect.left - s / 2, top: drag.y - rect.top - s / 2, width: s, height: s }} /> })()}
       </div>
+     </div>
     </div>
   )
 }

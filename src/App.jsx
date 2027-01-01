@@ -163,7 +163,7 @@ function Footer() {
     <footer className="relative overflow-hidden pb-24 pt-9 lg:pb-8" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
       <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-2.5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="text-2xl font-black tracking-wide">GAMBITRA</span></p>
+          <p className="flex items-center gap-2.5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]"><Piece color="b" type="n" className="h-9 w-9" /></span><span className="font-display text-lg">GAMBITRA</span></p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--rail-muted)]">Think beyond the move. Play, learn, practice, and analyze chess — built to teach why a move is good.</p>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-extrabold text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] transition hover:brightness-105"><GithubIcon size={16} />Star on GitHub<Star size={14} /></a>
         </div>
@@ -172,7 +172,7 @@ function Footer() {
       </div>
       <div className="relative mx-auto mt-7 flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-white/10 px-5 pt-5 text-xs font-semibold text-[var(--rail-muted)]">
         <span>© 2027 Gambitra · Guest play is uncounted — stats need an account</span>
-        <span>Pieces: Cburnett set (BSD) · Stockfish in Phase 2</span>
+        <span>Pixel pieces/avatars: original code-drawn · Stockfish in Phase 2</span>
       </div>
     </footer>
   )
@@ -204,9 +204,9 @@ function Shell() {
   const prefs = { scheme, setScheme, view, setView, theme, toggleTheme, profile, setProfile: setProfileState, openAuth: (m = 'signup') => setAuth(m) }
   const Brand = ({ small }) => (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className={`flex items-center justify-center rounded-xl bg-[var(--accent)] ${small ? 'h-10 w-10' : 'h-11 w-11'}`}><Piece color="b" type="n" className={small ? 'h-8 w-8' : 'h-9 w-9'} /></span>
+      <span className={`flex items-center justify-center border-[3px] border-[#171008] bg-[var(--accent)] ${small ? 'h-10 w-10' : 'h-11 w-11'}`}><Piece color="b" type="n" className={small ? 'h-8 w-8' : 'h-9 w-9'} /></span>
       <span className="leading-none">
-        <span className={`block font-black tracking-wide ${small ? 'text-xl' : 'text-[22px]'}`}>GAMBITRA</span>
+        <span className={`font-display block ${small ? 'text-[13px]' : 'text-[15px]'}`}>GAMBITRA</span>
         <span className={`block text-[9px] font-extrabold uppercase tracking-[0.22em] opacity-60 ${small ? 'hidden min-[420px]:block' : ''}`}>Think beyond the move</span>
       </span>
     </Link>
@@ -215,7 +215,7 @@ function Shell() {
     <nav className="flex flex-col gap-0.5" aria-label="Main">
       {NAV.map(([to, Icon, label, phase]) => (
         <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) =>
-          `group flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-[14px] font-bold transition ${isActive ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--rail-muted)] hover:bg-white/[0.06] hover:text-[var(--rail-ink)]'}`}>
+          `group flex items-center gap-3 whitespace-nowrap px-3 py-2.5 text-[16px] font-bold transition ${isActive ? 'border-[3px] border-[#171008] bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--rail-muted)] hover:bg-white/[0.06] hover:text-[var(--rail-ink)]'}`}>
           <Icon size={19} className="shrink-0" /><span className="flex-1">{label}</span>
           {phase && <span className="rounded-md bg-white/10 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wide">{phase}</span>}
         </NavLink>
@@ -238,7 +238,7 @@ function Shell() {
     <div className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col overflow-y-auto px-3.5 py-4 lg:flex" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
         <div className="px-1.5"><Brand /></div>
-        <Link to="/play" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-[15px] font-black text-[var(--accent-ink)] shadow-[0_4px_0_var(--accent-deep)] transition hover:brightness-105 active:translate-y-[3px] active:shadow-none">
+        <Link to="/play" className="pixel-btn mt-5 flex h-12 items-center justify-center gap-2 bg-[var(--accent)] text-[16px] font-bold text-[var(--accent-ink)] hover:brightness-110">
           <Swords size={18} />Play Chess
         </Link>
         <div className="mt-4"><NavList /></div>
@@ -283,9 +283,9 @@ function Shell() {
         <Footer />
       </div></main>
       <nav className="fixed inset-x-3 bottom-3 z-30 lg:hidden" aria-label="Primary">
-        <div className="grid grid-cols-5 items-end rounded-[26px] p-1.5 shadow-[0_12px_32px_rgba(0,0,0,.45)] ring-1 ring-white/10" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
+        <div className="grid grid-cols-5 items-end border-[3px] border-[#171008] p-1.5 shadow-[6px_6px_0_rgba(0,0,0,.45)]" style={{ background: 'var(--rail)', color: 'var(--rail-ink)' }}>
           {[['/', HomeIcon, 'Home'], ['/puzzles', Puzzle, 'Puzzles'], ['/play', Swords, 'Play'], ['/academy', GraduationCap, 'Learn'], ['/settings', Settings, 'More']].map(([to, Icon, label], i) => i === 2 ? (
-            <NavLink key={to} to={to} aria-label="Play" className="relative -top-4 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] shadow-[0_4px_0_var(--accent-deep)] ring-4 ring-[var(--bg)] transition active:translate-y-[2px]">
+            <NavLink key={to} to={to} aria-label="Play" className="pixel-btn relative -top-4 mx-auto flex h-14 w-14 items-center justify-center bg-[var(--accent)]">
               <Piece color="b" type="n" className="h-10 w-10" />
             </NavLink>
           ) : (

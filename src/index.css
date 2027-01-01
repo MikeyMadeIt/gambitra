@@ -1,12 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
-  --font-sans: "Outfit", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans:"Pixelify Sans",system-ui,sans-serif; --font-display:"Press Start 2P",monospace;
+  --font-mono:"VT323",ui-monospace,monospace;
 }
 /* Gambitra — midnight arena, volt accent. Modern game platform, own identity. */
-:root{--bg:#eef1f0;--surface:#ffffff;--surface2:#e2e8e4;--ink:#15211a;--muted:#5b6f63;--line:#d3ddd5;--accent:#84cc16;--accent-2:#bef264;--accent-deep:#4d7c0f;--accent-ink:#1a2e05;--sq-light:#eaeed2;--sq-dark:#739552;--rail:#101812;--rail-ink:#eef5ee;--rail-muted:#93a89a}
-.dark{--bg:#0e130f;--surface:#171f19;--surface2:#212c23;--ink:#eef5ee;--muted:#9db3a4;--line:#2a382e;--accent:#a3d635;--accent-2:#d9f99d;--accent-deep:#3f6212;--accent-ink:#1a2e05;--rail:#0a0f0b}
+:root{--bg:#e8dcc0;--surface:#f6ecd2;--surface2:#e3d3ab;--ink:#2b1d12;--muted:#6f5a40;--line:#c9b183;--accent:#e8b93e;--accent-2:#ffe08a;--accent-deep:#9a6b14;--accent-ink:#2b1d05;--sq-light:#efe6c8;--sq-dark:#6d8f5a;--rail:#3d2c1c;--rail-ink:#f6ecd2;--rail-muted:#c9b183}
+.dark{--bg:#2e2a1c;--surface:#3d3626;--surface2:#4c4330;--ink:#f6ecd2;--muted:#c9b183;--line:#5d4f36;--accent:#e8b93e;--accent-2:#ffe08a;--accent-deep:#9a6b14;--accent-ink:#2b1d05;--sq-light:#efe6c8;--sq-dark:#5d7d4c;--rail:#241a10}
 [data-scheme="ocean"]{--accent:#0ea5e9;--accent-2:#7dd3fc;--accent-deep:#0369a1;--accent-ink:#082f49;--sq-light:#dee3e6;--sq-dark:#7d94a8;--rail:#0a1420;--rail-muted:#8fa9bd}
 .dark[data-scheme="ocean"]{--bg:#0a1119;--surface:#121e2b;--surface2:#1a2a3d;--line:#273d55;--muted:#93aec4;--accent:#38bdf8}
 [data-scheme="clay"]{--accent:#f97316;--accent-2:#fdba74;--accent-deep:#9a3412;--accent-ink:#431407;--sq-light:#f2dfc2;--sq-dark:#c08a52;--rail:#1a110a;--rail-muted:#c2a184}
@@ -56,3 +56,29 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   ::view-transition-new(root){animation:none;clip-path:none}
   button{transition:none} html{scroll-behavior:auto}
 }
+
+/* ===== GAMBITRA pixel game layer (original, refs: RPG chess UI) ===== */
+body{font-size:17px;background-image:repeating-conic-gradient(rgba(0,0,0,.14) 0% 25%,transparent 0% 50%);background-size:56px 56px}
+.dark body{background-image:repeating-conic-gradient(rgba(0,0,0,.22) 0% 25%,transparent 0% 50%)}
+h1,h2,h3{font-family:var(--font-sans);letter-spacing:.01em}
+.font-display{font-family:var(--font-display)!important;line-height:1.5!important;letter-spacing:0!important}
+.font-mono{font-size:1.25em;letter-spacing:.04em}
+img,svg{image-rendering:pixelated}
+.rounded-3xl,.rounded-2xl,.rounded-xl,.rounded-\[28px\],.rounded-t-\[28px\],.rounded-\[26px\]{border-radius:6px!important}
+.rounded-full{border-radius:6px!important}
+.pixel-panel{background:var(--surface);border:3px solid #171008;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--surface) 55%,#fff),6px 6px 0 rgba(0,0,0,.35)}
+.pixel-btn{border:3px solid #171008!important;box-shadow:0 5px 0 #171008!important}
+.pixel-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #171008!important}
+.turn-banner{font-family:var(--font-display);color:#38bdf8;text-shadow:3px 3px 0 #0b2a44,-2px 0 0 #0b2a44,0 -2px 0 #0b2a44;animation:turn-blink 1.2s steps(2) infinite}
+@keyframes turn-blink{50%{filter:brightness(1.35)}}
+@keyframes torch{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25) translateY(-2px)}}
+.torch{animation:torch .5s steps(2) infinite;transform-origin:bottom}
+.floaty{animation-timing-function:steps(6)!important}
+.ticker{animation-timing-function:steps(240)!important}
+.piece-pop{animation-timing-function:steps(3)!important}
+.board-frame{background:linear-gradient(180deg,#8a4a34,#6e3423 55%,#57271a);border:4px solid #2b140b;box-shadow:inset 0 0 0 3px #b06a44,8px 8px 0 rgba(0,0,0,.4);padding:26px 8px 8px 26px;position:relative}
+.sq-tex{background-image:repeating-conic-gradient(rgba(0,0,0,.05) 0% 25%,transparent 0% 50%);background-size:10px 10px}
+.move-row{border:3px solid #171008;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.vs-plate{background:linear-gradient(180deg,#5d2b1e,#3d1c12);border:3px solid #171008;box-shadow:inset 0 0 0 2px #8a4a34,5px 5px 0 rgba(0,0,0,.35);color:#f6ecd2}
+.castle-wall{background-image:linear-gradient(rgba(0,0,0,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.16) 2px,transparent 2px);background-size:64px 32px}
+@media (prefers-reduced-motion:reduce){.turn-banner,.torch{animation:none}}

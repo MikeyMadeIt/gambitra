@@ -44,28 +44,28 @@ export default function Home() {
           style={{ backgroundImage: 'repeating-conic-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 0% 25%, transparent 0% 50%)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)', WebkitMaskImage: 'radial-gradient(760px 460px at 80% 34%, black, transparent 70%)' }} />
         <div aria-hidden className="pointer-events-none absolute -right-16 top-0 h-[420px] w-[420px] rounded-full opacity-70"
           style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%)' }} />
-        <svg aria-hidden viewBox="0 0 520 520" className="ring-spin pointer-events-none absolute -right-28 -top-20 hidden h-[480px] w-[480px] md:block" fill="none">
-          <circle cx="260" cy="260" r="248" stroke="var(--accent)" strokeOpacity=".35" strokeWidth="1.5" strokeDasharray="3 10" />
-          <circle cx="260" cy="260" r="196" stroke="var(--ink)" strokeOpacity=".14" strokeWidth="1.5" />
-          <circle cx="260" cy="260" r="140" stroke="var(--accent)" strokeOpacity=".22" strokeWidth="1.5" strokeDasharray="40 14" />
-        </svg>
-        {/* line-art knight: hand-drawn contour strokes, no fill card */}
-        <svg aria-hidden viewBox="0 0 200 240" className="floaty pointer-events-none absolute right-[3%] top-2 hidden h-[340px] lg:block" fill="none" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M58 228h96M70 228v-18c0-26 8-44 24-62l-30 4c-6 1-11-5-9-11l4-13c1-4 5-7 9-8l34-9c3-12 11-22 24-28l8-14c2-3 7-2 8 2l3 16c14 4 24 14 29 29 4 12 2 24-4 34l-14 24c-4 7-4 14-3 22l4 24" strokeOpacity=".9"/>
-          <path d="M96 164c10-14 24-24 40-29M104 96l34-12M124 66c-2 12-8 22-18 30" strokeOpacity=".45"/>
-          <circle cx="132" cy="76" r="3.5" fill="var(--accent)" stroke="none"/>
-          <path d="M44 228h124" strokeOpacity=".35"/>
-        </svg>
-        <div aria-hidden className="pointer-events-none absolute right-[16%] top-[52%] hidden items-end md:flex">
+        {/* castle hall dressing: banners + torches (original pixel shapes) */}
+        <div aria-hidden className="castle-wall pointer-events-none absolute inset-x-0 top-0 h-full opacity-40" />
+        <div aria-hidden className="pointer-events-none absolute right-[6%] top-0 hidden gap-16 md:flex">
+          {['#7a2430','#2f5d3a','#31456e'].map(c=>(
+            <span key={c} className="block w-12 border-[3px] border-[#171008] pt-3 text-center" style={{background:c,height:110,clipPath:'polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)'}}>
+              <Piece color="w" type="n" className="mx-auto h-9 w-9 opacity-90" />
+            </span>))}
+        </div>
+        <div aria-hidden className="pointer-events-none absolute right-[42%] top-16 hidden lg:block">
+          <span className="torch block h-8 w-4 bg-[#ffb02e] [clip-path:polygon(50%_0,100%_70%,70%_100%,30%_100%,0_70%)]" />
+          <span className="mx-auto block h-10 w-2 bg-[#4a3220]" />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute right-[10%] top-[46%] hidden items-end md:flex">
           <Piece color="w" type="q" className="floaty h-44 w-44 drop-shadow-[0_22px_24px_rgba(0,0,0,.35)]" />
           <Piece color="b" type="r" className="floaty -ml-6 h-28 w-28" style={{ '--rot': '5deg', animationDelay: '.9s' }} />
         </div>
         <Piece color="w" type="q" className="floaty pointer-events-none absolute -right-2 top-14 h-24 w-24 opacity-40 md:hidden" />
         <div className="relative max-w-xl">
-          <p className="inline-flex items-center gap-2 rounded-full bg-[var(--surface)] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--accent)] ring-1 ring-[var(--line)]">
+          <p className="inline-flex items-center gap-2 border-[3px] border-[#171008] bg-[var(--surface)] px-3.5 py-1.5 font-display text-[9px] uppercase text-[var(--accent)]">
             <Flame size={13} /> The chess arena{profile ? ` · ${profile.name}` : ''}
           </p>
-          <h1 className="mt-5 text-5xl font-black leading-[0.98] sm:text-6xl lg:text-7xl">Think beyond<br />the <span className="text-[var(--accent)]">move.</span></h1>
+          <h1 className="font-display mt-6 text-[26px] sm:text-4xl lg:text-[42px]">THINK BEYOND<br/>THE <span className="text-[var(--accent)] [text-shadow:3px_3px_0_#171008]">MOVE.</span></h1>
           <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-[var(--muted)]">
             Play, learn, practice, and analyze chess in one arena — built to teach you <strong className="text-[var(--ink)]">why</strong> a move is good, not just which move to play.
           </p>
@@ -95,9 +95,9 @@ export default function Home() {
         {modes.map(({ to, Icon, piece, title, sub, tag }, i) => (
           <motion.div key={title} className="h-full" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i, duration: 0.4 }}>
             {to.startsWith('#')
-              ? <a href={to} className="group relative flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--line)] transition hover:-translate-y-1 hover:ring-[var(--accent)]/50">
+              ? <a href={to} className="pixel-panel group relative flex h-full flex-col p-5 transition hover:-translate-y-1">
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></a>
-              : <Link to={to} className="group relative flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--line)] transition hover:-translate-y-1 hover:ring-[var(--accent)]/50">
+              : <Link to={to} className="pixel-panel group relative flex h-full flex-col p-5 transition hover:-translate-y-1">
                   <ModeCard Icon={Icon} piece={piece} title={title} sub={sub} tag={tag} /></Link>}
           </motion.div>
         ))}
@@ -109,7 +109,7 @@ export default function Home() {
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
               <Eyebrow>Daily puzzle</Eyebrow>
-              <h2 className="mt-1 text-3xl font-black">{puzzle.theme}</h2>
+              <h2 className="mt-2 text-3xl font-bold">{puzzle.theme}</h2>
               <p className="mt-0.5 text-sm font-semibold text-[var(--muted)]">{new Chess(puzzle.fen).turn() === 'w' ? 'White' : 'Black'} to move · mate in one</p>
             </div>
             <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${pState === 'solved' ? 'bg-emerald-600 text-white' : pState === 'wrong' ? 'bg-[#d93a2b] text-white' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
@@ -132,7 +132,7 @@ export default function Home() {
         </div>
         <div>
           <Eyebrow>Study hall</Eyebrow>
-          <h2 className="mt-1 text-3xl font-black">Get stronger, on purpose.</h2>
+          <h2 className="mt-2 text-3xl font-bold">Get stronger, on purpose.</h2>
           <div className="mt-2 divide-y divide-[var(--line)]">
             {[
               ['/analysis', LineChart, 'Analysis Studio', 'Stockfish eval + blunder check · account required', 'P2'],

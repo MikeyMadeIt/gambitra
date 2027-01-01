@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
-import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy, Globe, Swords, ChevronLeft, Timer, Lock } from 'lucide-react'
+import { Bot, Users, Flag, Handshake, RotateCcw, Undo2, RefreshCw, Crown, Copy, Globe, Swords, ChevronLeft, Timer, Lock, Music, Volume2, VolumeX, DoorOpen } from 'lucide-react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import Board from '../components/Board.jsx'
-import Piece from '../components/Piece.jsx'
+import Piece, { PixelAvatar } from '../components/Piece.jsx'
+import { sfx, setMusic } from '../lib/sound.js'
 import { usePrefs } from '../lib/prefs.js'
 import { Box, Square } from 'lucide-react'
 import { Button, Segmented, Eyebrow } from '../components/ui.jsx'
@@ -40,13 +41,18 @@ export default function Play() {
   const [over, setOver] = useState(null)           // {title, detail}
   const [promo, setPromo] = useState(null)
   const [thinking, setThinking] = useState(false)
+  const [soundOn, setSoundOn] = useState(()=>localStorage.getItem('gambitra_sound')!=='0')
+  const [musicOn, setMusicOn] = useState(false)
+  const soundRef=useRef(soundOn); soundRef.current=soundOn
+  const play=(k)=>{ if(soundRef.current) sfx[k]?.() }
+  useEffect(()=>{ setMusic(musicOn); return ()=>setMusic(false) },[musicOn])
   const gameRef = useRef(new Chess())
   const histRef = useRef(null)
   const game = useMemo(() => { const g = new Chess(); try { g.load(fen) } catch {} return g }, [fen])
   // keep a full-history game for SAN list
   const [history, setHistory] = useState([])
   useEffect(() => { const el = histRef.current; if (el) el.scrollTop = el.scrollHeight }, [history.length])
-  const sync = useCallback(() => { setFen(gameRef.current.fen()); setHistory(gameRef.current.history()) }, [])
+  const sync = useCallback(() => { setFen(gameRef.current.fen()); setHistory(gameRef.current.history({verbose:true})) }, [])
 
   const finish = useCallback((title, detail, result) => {
     setOver({ title, detail }); setStatus(detail)
@@ -69,8 +75,9 @@ export default function Play() {
 
   const applyMove = useCallback((m) => {
     const g = gameRef.current
-    try { g.move(m) } catch { return false }
+    let mv; try { mv = g.move(m) } catch { return false }
     sync()
+    if (g.isCheckmate()) play('win'); else if (g.inCheck()) play('check'); else if (mv.captured) play('capture'); else play('move')
     if (!checkEnd()) setStatus(g.inCheck() ? 'Check! Defend the king.' : g.turn() === 'w' ? 'White to move.' : 'Black to move.')
     return true
   }, [sync, checkEnd])
@@ -109,7 +116,8 @@ export default function Play() {
 
   function newGame(next = {}) {
     const m = next.mode ?? mode, c = next.playerColor ?? playerColor, mins = next.minutes ?? minutes
-    setOver(null); setPromo(null); setClocks({ w: mins * 60, b: mins * 60 })
+    gameRef.current = new Chess()
+    setOver(null); setPromo(null); setClocks({ w: mins * 60, b: mins * 60 }); play('start')
     setStatus(m === 'ai' ? (c === 'w' ? 'Your move. Think beyond it.' : 'Engine opens. Watch the centre.') : 'White to move. Local duel — pass and play.')
     sync()
   }
@@ -144,37 +152,31 @@ export default function Play() {
   const pairs = []
   for (let i = 0; i < history.length; i += 2) pairs.push([history[i], history[i + 1]])
 
-  const PlayerBar = ({ color, caps, adv }) => {
-    const active = game.turn() === color && !over
+
+  const eloOf = (color) => mode==='ai' ? (color===playerColor ? (profile?'—':'GUEST') : ({casual:'~400',club:'~900',master:'~1600'}[level]||'—')) : '—'
+  const nameOf = (color) => mode==='ai' ? (color===playerColor ? (profile?.name||'YOU') : 'GAMBITRA CPU') : (color==='w'?'WHITE':'BLACK')
+  const VsPlate = ({ color, caps, adv, flip }) => {
+    const active = game.turn()===color && !over
     const low = minutes && clocks[color] < 30
-    const name = mode === 'ai' ? (color === playerColor ? (profile?.name || 'You') : 'Gambitra Engine') : (color === 'w' ? 'White' : 'Black')
-    const sub = mode === 'ai' ? (color === playerColor ? (color === 'w' ? 'White pieces' : 'Black pieces') : `${LEVELS[level].label} · built-in engine`) : 'Local player'
     return (
-      <div className="flex items-center justify-between gap-3 px-1 py-1">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${color === 'w' ? 'bg-[#f3ead8]' : 'bg-[#241611]'}`}>
-            <Piece color={color} type="k" className="h-8 w-8" />
-            {active && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface)] bg-emerald-500" />}
+      <div className={`vs-plate flex min-w-0 flex-1 items-center gap-2 p-1.5 ${flip?'flex-row-reverse text-right':''} ${active?'outline outline-[3px] outline-[#e8b93e]':''}`}>
+        <span className="shrink-0 border-[3px] border-[#171008] bg-[#2f6db3]"><PixelAvatar variant={mode==='ai'&&color!==playerColor?'engine':profile?'hero':'guest'} className="block h-12 w-12 sm:h-14 sm:w-14" /></span>
+        <span className="min-w-0 flex-1">
+          <span className={`flex items-center gap-1.5 truncate text-[15px] font-bold uppercase leading-tight ${flip?'flex-row-reverse':''}`}>
+            <Piece color={color} type="k" className="h-5 w-5 shrink-0" />{nameOf(color)}
+            {thinking && color!==playerColor && mode==='ai' && <span className="flex gap-0.5">{[0,1,2].map(i=><span key={i} className="think-dot h-1.5 w-1.5 bg-[#e8b93e]" style={{animationDelay:`${i*.18}s`}}/>)}</span>}
           </span>
-          <span className="min-w-0">
-            <span className="flex items-center gap-1.5 truncate text-[15px] font-extrabold leading-tight">{name}
-              {thinking && color !== playerColor && mode === 'ai' && (
-                <span className="flex gap-0.5" aria-label="thinking">{[0,1,2].map(i => <span key={i} className="think-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)]" style={{ animationDelay: `${i * 0.18}s` }} />)}</span>
-              )}
-            </span>
-            <span className="block truncate text-[11px] font-semibold text-[var(--muted)]">{sub}</span>
-            <span className="mt-0.5 flex h-5 items-center overflow-hidden">
-              <span className="flex -space-x-2">{caps.map((t, i) => <Piece key={i} color={color === 'w' ? 'b' : 'w'} type={t} className="h-5 w-5 shrink-0" />)}</span>
-              {adv > 0 && <span className="ml-1.5 text-xs font-extrabold text-[var(--accent)]">+{adv}</span>}
-            </span>
+          <span className="block font-mono text-lg leading-none"><span className="text-[#e8b93e]">ELO</span> {eloOf(color)}{adv>0&&<span className="text-[#a3d635]"> +{adv}</span>}</span>
+          <span className={`mt-0.5 flex h-5 items-center overflow-hidden ${flip?'flex-row-reverse':''}`}>
+            <span className="flex -space-x-1.5">{caps.map((t,i)=><Piece key={i} color={color==='w'?'b':'w'} type={t} className="h-5 w-5 shrink-0"/>)}</span>
           </span>
-        </div>
-        <span className={`shrink-0 rounded-xl px-3.5 py-2 font-mono text-[22px] font-semibold tabular-nums leading-none ${low && active ? 'clock-low bg-[#d93a2b] text-white' : active ? 'text-white [background:var(--accent)]' : 'bg-[var(--surface2)] text-[var(--muted)]'}`}>
-          {minutes ? fmt(clocks[color]) : '∞'}
         </span>
+        <span className={`shrink-0 border-[3px] border-[#171008] px-2 py-1 font-mono text-2xl leading-none tabular-nums ${low&&active?'clock-low bg-[#d93a2b] text-white':active?'bg-[#e8b93e] text-[#2b1d05]':'bg-[#241a10] text-[#c9b183]'}`}>{minutes?fmt(clocks[color]):'∞'}</span>
       </div>
     )
   }
+  const turnText = over ? over.title.toUpperCase() : thinking ? 'CPU THINKING…' : mode==='ai' ? (game.turn()===playerColor?'YOUR TURN':'CPU TURN') : (game.turn()==='w'?'WHITE TO MOVE':'BLACK TO MOVE')
+
 
   if (stage === 'lobby') {
     const MODES = [
@@ -185,13 +187,13 @@ export default function Play() {
     return (
       <div className="mx-auto w-full max-w-[1100px] px-4 pb-28 pt-6 sm:px-5 lg:pb-16 lg:pt-10">
         <Eyebrow>Play chess</Eyebrow>
-        <h1 className="mt-1 text-4xl font-black sm:text-5xl">Choose your battle.</h1>
+        <h1 className="font-display mt-2 text-2xl sm:text-3xl">CHOOSE YOUR<br/>BATTLE</h1>
         <p className="mt-2 max-w-lg text-[15px] font-medium text-[var(--muted)]">Pick a mode, set the terms, then the board appears — like a real game lobby.</p>
         <div className="mt-7 grid gap-3 md:grid-cols-3" role="group" aria-label="Game mode">
           {MODES.map(({ id, Icon, piece, title, sub }, i) => (
             <motion.button key={id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07, duration: 0.4 }}
               onClick={() => setLobbyMode(id)} aria-pressed={lobbyMode === id}
-              className={`group relative overflow-hidden rounded-3xl p-5 text-left transition hover:-translate-y-1 ${lobbyMode === id ? 'bg-[var(--surface)] ring-[3px] ring-[var(--accent)]' : 'bg-[var(--surface)] ring-1 ring-[var(--line)]'}`}>
+              className={`group relative overflow-hidden rounded-3xl p-5 text-left transition hover:-translate-y-1 ${lobbyMode === id ? 'pixel-panel outline outline-[3px] outline-[var(--accent)]' : 'pixel-panel opacity-90'}`}>
               <Piece color={piece[0]} type={piece[1]} className="pointer-events-none absolute -bottom-6 -right-3 h-32 w-32 opacity-[0.13] transition group-hover:scale-110" />
               <span className="relative flex items-center justify-between">
                 <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${lobbyMode === id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface2)] text-[var(--accent)]'}`}><Icon size={22} /></span>
@@ -203,7 +205,7 @@ export default function Play() {
           ))}
         </div>
         <motion.section key={lobbyMode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-          className="mt-4 rounded-3xl bg-[var(--surface)] p-5 sm:p-6">
+          className="pixel-panel mt-4 p-5 sm:p-6">
           {lobbyMode === 'online' ? (
             <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
               <div>
@@ -283,9 +285,14 @@ export default function Play() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1180px] gap-8 px-4 pb-28 pt-5 sm:px-5 lg:grid-cols-[minmax(0,660px)_1fr] lg:pb-12">
-      <div className="flex flex-col gap-1.5">
-        <PlayerBar color={topColor} caps={capByTop} adv={-diff} />
+    <div className="mx-auto grid w-full max-w-[1180px] gap-8 px-4 pb-28 pt-5 sm:px-5 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:pb-12">
+      <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex items-stretch gap-2">
+          <VsPlate color={orientation} caps={capByBottom} adv={diff} />
+          <span className="font-display flex items-center text-sm text-[#e8b93e] [text-shadow:2px_2px_0_#171008]">VS</span>
+          <VsPlate color={topColor} caps={capByTop} adv={-diff} flip />
+        </div>
+        <p className="turn-banner py-1 text-center text-lg sm:text-2xl" role="status">{turnText}</p>
         <div className="relative">
           <Board game={game} orientation={orientation} onMove={onBoardMove} interactive={!over} />
           {promo && (
@@ -312,18 +319,17 @@ export default function Play() {
             </div>
           )}
         </div>
-        <PlayerBar color={orientation} caps={capByBottom} adv={diff} />
-        <p className="px-1 pt-1.5 text-sm font-bold text-[var(--muted)]" role="status">{status}</p>
+        <p className="pixel-panel px-3 py-2 text-center text-[15px] font-bold" role="status">{status}</p>
       </div>
 
       <aside className="flex flex-col gap-4">
         <div>
           <button onClick={() => setStage('lobby')} className="mb-2 inline-flex items-center gap-1 text-[13px] font-extrabold text-[var(--accent)]"><ChevronLeft size={15} />Back to lobby</button>
           <Eyebrow>{mode === 'ai' ? `Vs Computer · ${LEVELS[level].label}` : 'Vs Friend · Local'}</Eyebrow>
-          <h1 className="mt-1 text-4xl font-black">The board is set.</h1>
+          <h1 className="font-display mt-2 text-xl">THE BOARD IS SET</h1>
           <p className="mt-1 text-sm text-[var(--muted)]">Phase 1 opponent is the built-in Gambitra Engine. Stockfish joins in Analysis Studio (Phase 2).</p>
         </div>
-        <section className="rounded-3xl bg-[var(--surface)] p-5">
+        <section className="pixel-panel p-5">
           <Segmented label="Board view" value={view} onChange={setView} options={[
             { value: '2d', label: '2D board', icon: <Square size={15} /> },
             { value: '3d', label: '3D hall', icon: <Box size={15} /> }]} />
@@ -352,33 +358,34 @@ export default function Play() {
             className="mt-3 flex w-full items-center justify-center gap-2 rounded-full py-2 text-[13px] font-bold text-[var(--muted)] transition hover:text-[var(--ink)]">
             <RotateCcw size={14} />Flip sides &amp; restart</button>
         </section>
-        <section className="min-h-40 flex-1 overflow-hidden rounded-3xl bg-[var(--surface)]">
-          <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--muted)]">Move history{history.length > 0 && ` · ${Math.ceil(history.length / 2)} moves`}</p>
-            <button onClick={() => { navigator.clipboard?.writeText(gameRef.current.pgn() || ''); setStatus('PGN copied to clipboard.') }}
-              disabled={!history.length}
-              className="flex items-center gap-1.5 rounded-full bg-[var(--surface2)] px-3 py-1.5 text-xs font-bold transition enabled:hover:text-[var(--accent)] disabled:opacity-40">
-              <Copy size={13} />Copy PGN
-            </button>
+        <section className="pixel-panel flex min-h-40 flex-1 gap-2 p-2.5">
+          <div className="flex flex-col gap-2">
+            <button aria-label="Toggle music" aria-pressed={musicOn} onClick={()=>setMusicOn(m=>!m)}
+              className={`pixel-btn flex h-12 w-12 items-center justify-center ${musicOn?'bg-[#e8b93e] text-[#2b1d05]':'bg-[#c98a2d] text-[#2b1d05] opacity-70'}`}><Music size={22}/></button>
+            <button aria-label="Toggle sound effects" aria-pressed={soundOn} onClick={()=>{const n=!soundOn;setSoundOn(n);localStorage.setItem('gambitra_sound',n?'1':'0');if(n)sfx.select()}}
+              className={`pixel-btn flex h-12 w-12 items-center justify-center bg-[#c98a2d] text-[#2b1d05] ${soundOn?'':'opacity-70'}`}>{soundOn?<Volume2 size={22}/>:<VolumeX size={22}/>}</button>
+            <button aria-label="Back to lobby" onClick={()=>setStage('lobby')}
+              className="pixel-btn flex h-12 w-12 items-center justify-center bg-[#d93a2b] text-white"><DoorOpen size={22}/></button>
           </div>
-          {pairs.length === 0 ? <p className="px-4 py-3 text-sm text-[var(--muted)]">No moves yet. e4 is a classic for a reason.</p> : (
-            <div ref={histRef} className="max-h-72 overflow-y-auto">
-              <table className="w-full border-collapse font-mono text-sm">
-                <thead className="sticky top-0 bg-[var(--surface2)] text-left text-[11px] uppercase tracking-widest text-[var(--muted)]">
-                  <tr><th className="w-12 px-3 py-1.5 font-bold">#</th><th className="px-3 py-1.5 font-bold">White</th><th className="px-3 py-1.5 font-bold">Black</th></tr>
-                </thead>
-                <tbody>
-                  {pairs.map(([w, b], i) => (
-                    <tr key={i} className={i % 2 ? 'bg-[var(--surface2)]/50' : ''}>
-                      <td className="px-3 py-1.5 text-[var(--muted)]">{i + 1}</td>
-                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 1 ? 'bg-[var(--accent)] font-bold text-white dark:text-[#171208]' : ''}`}>{w}</td>
-                      <td className={`px-3 py-1.5 ${history.length === i * 2 + 2 ? 'bg-[var(--accent)] font-bold text-white dark:text-[#171208]' : ''}`}>{b || '…'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <div className="min-w-0 flex-1">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="font-display text-[10px]">MOVE LOG{history.length>0&&` · ${Math.ceil(history.length/2)}`}</p>
+              <button onClick={()=>{navigator.clipboard?.writeText(gameRef.current.pgn()||'');setStatus('PGN copied to clipboard.')}}
+                disabled={!history.length} className="flex items-center gap-1 border-2 border-[#171008] bg-[var(--surface2)] px-2 py-1 text-[13px] font-bold disabled:opacity-40"><Copy size={13}/>PGN</button>
             </div>
-          )}
+            {history.length===0 ? <p className="text-[15px] font-semibold text-[var(--muted)]">No moves yet. e4 is a classic for a reason.</p> : (
+              <div ref={histRef} className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                {history.map((m,i)=>(
+                  <div key={i} className={`move-row flex items-center gap-2 px-3 py-1.5 font-mono text-[22px] leading-none text-white ${i%2===0?'bg-[#3a7bd5]':'bg-[#d94f4f]'} ${i===history.length-1?'outline outline-[3px] outline-[#ffe08a]':''}`}>
+                    <span className="text-[#ffe08a]">{Math.floor(i/2)+1}</span>
+                    <Piece color={m.color} type={m.piece} className="h-7 w-7 shrink-0"/>
+                    <span>{m.from}→{m.to}{m.captured?' ×':''}{m.san.includes('+')?' +':''}{m.san.includes('#')?' #':''}</span>
+                    <span className="ml-auto text-[18px] opacity-80">{m.san}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       </aside>
     </div>
