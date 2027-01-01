@@ -1,7 +1,30 @@
 {
   "name": "gambitra",
-  "private": true,
   "version": "7.0.0",
+  "description": "Gambitra \u2014 local-first pixel chess arena. Play, learn, practice, and analyze chess with real Stockfish. No account.",
+  "homepage": "https://gambitra.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MikeyMadeIt/gambitra.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MikeyMadeIt/gambitra/issues"
+  },
+  "license": "MIT",
+  "author": "Michael Angelo Ricamata",
+  "keywords": [
+    "chess",
+    "stockfish",
+    "chess-engine",
+    "puzzles",
+    "openings",
+    "pixel-art",
+    "react",
+    "vite",
+    "pwa",
+    "local-first"
+  ],
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",

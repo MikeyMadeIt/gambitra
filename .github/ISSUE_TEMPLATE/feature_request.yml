@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement for Gambitra
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: How would this make playing/learning chess in Gambitra better?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Play
+        - Puzzles
+        - Openings
+        - Academy
+        - Analysis / Game Review
+        - Library
+        - Settings
+        - Design / UI
+        - Other

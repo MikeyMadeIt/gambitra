@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Play Gambitra
+    url: https://gambitra.vercel.app
+    about: Try the live app before reporting — your bug may already be fixed.

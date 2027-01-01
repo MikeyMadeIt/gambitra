@@ -1,40 +1,135 @@
-# Gambitra — Think Beyond the Move
+<div align="center">
 
-Interactive chess platform for playing, learning, practicing, and analyzing chess.
+<img src="https://gambitra.vercel.app/og.png" alt="Gambitra — pixel chess arena with a knight and chessboard" width="100%" />
 
-**Simpler + richer (v7.0.0, 2027-01-01):** removed unnecessary pages — About deleted, Game Review is now a tab inside Analysis (`/review` redirects), Statistics merged into Library as a progress strip (`/statistics` redirects), Home recent-games/stats line removed, footer trimmed to Privacy/Terms/GitHub, mobile dock Library instead of More, Settings local-first blurb removed. Core kept: Home, Play, Puzzles, Openings, Academy, Analysis, Library, Settings. Visible design lift: deeper arena glow + checker background, brass-edged gradient panels, stronger hero ghost wordmark, patterned door tiles.
+# ♟️ GAMBITRA
 
+**Think Beyond the Move.**
 
-**Button-safety fix (v6.1.0, 2027-01-01):** every button audited at 320/360/390/768/1280px across all routes — button text now wraps instead of clipping, long labels shortened, Analysis board controls re-gridded, footer links wrap, chip rows fade to show scroll. Also fixed an Openings page crash (TDZ). QA: `scripts/qa-buttons.mjs` (0 bad pages), `scripts/qa-v61.mjs`.
+A local-first pixel chess arena — play, learn, practice, and analyze chess.
+No account. No sign-up. Your games, stats, streaks, and library save automatically on your device.
 
-**Tournament Table (v6.0.0, 2027-01-01):** gameplay screens redesigned — ink-green + bone + brass identity replaces violet/lime candy; classic cream/green board with walnut edge, slim player bars (avatar, name, ELO, captures, big clock), turn status line, Hint/Analyze/Takeback/Draw/Resign action row within thumb reach, move log as a clean White/Black pairs table, lobby rebuilt with mode tiles, opponent cards with ELO, play-as and time-control grids, sticky Start button. Premoves, Stockfish hint, increment clocks and the stronger engine from v5 kept. Local-only, no account.
+[![Play Gambitra](https://img.shields.io/badge/▶_Play-gambitra.vercel.app-c9a227?style=for-the-badge)](https://gambitra.vercel.app)
+[![Version](https://img.shields.io/badge/version-7.0.0-2f6b4f?style=for-the-badge)](https://github.com/MikeyMadeIt/gambitra)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
-**Blueprint build (2027-01-01):** all ten areas are live in the pixel-game theme — Home (hero, modes, daily puzzle, explore; learning progress + recent games always counted locally), Play lobby (Vs Computer / Local 2P, color, difficulty, clock, VS plates, move log with position navigation, result modal with Analyze), Analysis Studio (real Stockfish, eval bar, best move + PV, depth, arrows, position editor, FEN/PGN import-export, save position), Opening Explorer (12 openings, main + alternative lines, ideas/traps/pros/cons, practice-next-move, save), Tactical Puzzles (20 verified puzzles across 8 categories, hints, timer, feedback), Academy (16 lessons, demo boards, quizzes, completion), Game Review (PGN import/sample, Stockfish move classification, eval graph, critical moments), Library (saved games/positions/openings/notes, search/filter/sort), Statistics (real local counts only — no fabricated rating), Settings (themes, board, sound, defaults, data export/import/clear), Privacy/Terms.
+[Play now](https://gambitra.vercel.app) · [Report a bug](https://github.com/MikeyMadeIt/gambitra/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/MikeyMadeIt/gambitra/issues/new?template=feature_request.yml)
 
-**Local-only (v2.0.0, 2027-01-01):** no account, no login/sign-up, no online mode. Every game, puzzle, lesson, stat, streak and library item counts automatically and lives in localStorage on the device; export/import a backup in Settings → Data. Visual system refreshed: clean premium arena depth, glass bottom bar, refined cards/buttons/board frame.
+</div>
 
-**Gameplay v5.0.0 (2027-01-01):** stronger/faster built-in engine (negamax + quiescence + MVV-LVA ordering + opening book + iterative deepening under a time budget; Casual ~500 / Club ~1100 / Master ~1900 approx), premoves (queue while CPU thinks, Esc/right-click cancels), sliding piece animation + drag hover highlight, Stockfish Hint arrow in-game, live eval strip, increment clocks (3+2, 5+3, 10+5), low-time tick, takeback, Analyze-position shortcut, puzzle reply delay + hint arrow, opening line autoplay. Still local-only, no account.
+---
 
-**Violet Arena (v4.0.0, 2027-01-01):** dramatic visible redesign — violet-night + lime identity, floating island top bar, pill bottom dock with raised Play, checker-floor loading screen with letter tiles, outlined GAMBITRA hero with sticker badges and tilted daily board, colored Play/Learn/Analyze door tiles, offset-shadow cards, pill buttons, violet board frame with lime trim. Still local-only, no account.
+## Why Gambitra?
 
-Engines: Play opponent is the built-in Gambitra minimax engine (Casual/Club/Master). Analysis/Review use **real Stockfish** (stockfish.js 10.0.2, GPL-3.0) self-hosted at `public/engine/stockfish.js` (license: `public/engine/Copying.txt`) and loaded on demand as a Web Worker, with jsDelivr/unpkg fallbacks; if it cannot load, the UI reports that instead of inventing an evaluation. License: https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/Copying.txt · Source: https://github.com/nmrugg/stockfish.js
+Most chess sites want an account before you can do anything. Gambitra doesn't.
+Open it and play — against the built-in engine or a friend on the same device —
+then solve puzzles, study openings, take lessons, and analyze any position with
+**real Stockfish**. Everything you do is counted and saved locally, and you can
+export a backup anytime.
 
-Stack: React + Vite, JavaScript, Tailwind CSS 4, Three.js (lazy-loaded 3D board), pixel fonts Jacquard 12 / Press Start 2P / Silkscreen / Pixelify Sans / VT323 (Google Fonts, SIL OFL), shadcn/ui-style primitives (cva + clsx + tailwind-merge, in `src/components/ui.jsx`), Lucide React, Motion, chess.js, React Router, Zod, Recharts (installed for later phases), Vercel.
+## What's inside
 
-Run: `npm install && npm run dev` · Build: `npm run build` · Test: `npm test` (validates every opening/puzzle/lesson line with chess.js, checkmate puzzles really mate, engine finds mate-in-1)
+| Area | What you get |
+|---|---|
+| **Play** | Vs Computer (Casual ~500 / Club ~1100 / Master ~1900) or local 2-player. Choose color, time control (incl. increments like 3+2), 2D or true 3D board, premoves, Stockfish hint, takeback, draw/resign, move log with position navigation. |
+| **Puzzles** | 20 verified tactical puzzles across 8 categories (mate, fork, pin, skewer, discovered attack, deflection, endgame…), hints with solution arrow, timer, streaks, and accuracy. |
+| **Openings** | 12 openings — Italian, Sicilian, Ruy Lopez, Queen's Gambit, French, Caro-Kann, London, King's Indian, English, King's Gambit, Slav, Dutch — with main + alternative lines, ideas, traps, pros/cons, and practice-next-move quizzes. |
+| **Academy** | 16 interactive lessons across 5 paths, demo boards you step through, quizzes with instant feedback, and completion tracking. |
+| **Analysis** | Real **Stockfish** (self-hosted, runs in a Web Worker): eval bar, best move + principal variation, depth control, arrows, position editor, FEN/PGN import & export. Game Review tab classifies every move Best → Blunder from real centipawn loss, with a clickable eval graph. |
+| **Library** | Your saved games, positions, favorite openings, and notes — plus a progress strip (games, win rate, puzzles, streak, lessons). Search, filter, sort. |
+| **Settings** | Arena themes, light/dark, 2D/3D, coordinates, legal-move dots, sound/music, gameplay defaults, and data export/import/clear. |
 
-**Level-up round (2027-01-01, v1.1.0):** route-level code splitting (initial JS 571 kB → 331 kB, pages load on demand), installable PWA (manifest, pixel knight icons incl. maskable, service worker with offline shell + cached Stockfish), pre-rendered 1200×630 OG/Twitter card, self-hosted Stockfish (verified end-to-end: finds mate `e1e8` in the back-rank test position), content depth (12 openings incl. English/King's Gambit/Slav/Dutch, 20 puzzles, 16 lessons — all lines test-verified), accessibility (skip link, keyboard-playable board with full square/piece labels, aria-pressed selection, board group label), game juice (capture burst, king shake on check, win confetti, castle/promote/illegal/low-time SFX through a compressor), cleaner readable pixel text (bigger body/label scale, no real content under ~13px), improved pixel cards (gradient face, cleaner bevel), and higher-contrast recognizable pieces on both square colours.
+Plus: a daily mate puzzle on the home screen, pixel-art pieces and UI, chiptune
+sound effects and music (original WebAudio, no audio files), installable PWA
+with offline support, and a keyboard-playable board.
 
-## v1.2 clean arena (2027-01-01)
+## Honest notes
 
-Charcoal + chess-green palette, readable clean pixel type (Pixelify Sans headings/body, Silkscreen buttons, VT323 numbers), tinted cards instead of rainbow slabs, high-contrast ivory vs near-black pixel pieces, slim board frame with coordinates inside squares so the board stays big on phones.
+- **Local-only by design.** No accounts, no online matchmaking, no tracking.
+  Data lives in your browser's localStorage — switching device or browser
+  means exporting a backup in **Settings → Data** and importing it there.
+- **Two engines, labeled.** Your Play opponent is Gambitra's built-in engine
+  (negamax + alpha-beta + quiescence search + opening book). Analysis, hints,
+  and Game Review use real Stockfish. If Stockfish can't load, the UI says so
+  instead of inventing an evaluation.
+- **No fabricated stats.** Every number shown comes from your own local
+  games, puzzles, and lessons. There is no fake rating.
 
-## Credits
-Chess piece artwork: Cburnett Staunton set by Colin M.L. Burnett (Wikimedia Commons, Chess_{k,q,r,b,n,p}{l,d}t45.svg), used under the BSD 3-clause license. Copyright (c) Colin M.L. Burnett. Redistribution and use in source and binary forms, with or without modification, are permitted provided the copyright notice, conditions, and disclaimer are retained; neither the author's name nor contributors' names may be used to endorse derived products without permission. This software is provided "as is" without warranty.
+## Tech stack
 
-## Tools & resources used
-Tool selection cross-checked against [ItzAshOffcl/awesome-webdev-resources](https://github.com/ItzAshOffcl/awesome-webdev-resources/) (MIT-licensed curated list). Picks actually used here: **Shadcn UI** component pattern (UI Components section), **Lucide** icons, **Google Fonts** (pixel set below), **Motion** (Framer Motion) for page/hero animation, Tailwind CSS 4. Considered and not adopted: template/UI kits from the list (UI Verse, Flowbite, Tailgrids) — Gambitra keeps its own chess-hall identity instead of a template look; chessground (Lichess board UI) — GPL-3.0, would force GPL on the app, so the board is custom (2D) + Three.js (3D); react-chessboard (MIT) was evaluated, custom board kept for full control of coordinates/themes/3D parity.
+- **React 19 + Vite** — route-level code splitting, pages load on demand
+- **Tailwind CSS 4** — custom pixel design system
+- **chess.js** — move validation and game state everywhere
+- **Stockfish** (stockfish.js 10.0.2) — self-hosted Web Worker for analysis
+- **Three.js** — lazy-loaded true 3D board and pieces
+- **Motion**, **Lucide** icons, shadcn/ui-style primitives (cva + clsx + tailwind-merge)
+- **Pixel fonts** — Pixelify Sans, Silkscreen, VT323, Press Start 2P, Outfit (Google Fonts, SIL OFL)
+- **PWA** — manifest, maskable icons, service worker (offline shell + cached engine)
+- Deployed on **Vercel**
 
-Pixel game UI (2027-01-01, full redo): 24x24 pixel Staunton pieces (`src/components/Piece.jsx`) pixelated from the Cburnett Staunton shapes above (BSD, credit retained) and recolored ivory vs blue-ebony; original 16x16 pixel avatar portraits; original WebAudio chiptune SFX/music (`src/lib/sound.js`, no audio assets). Fonts: Jacquard 12 (castle blackletter pixel), Press Start 2P, Silkscreen, Pixelify Sans, VT323 via Google Fonts, SIL OFL 1.1. Chunky colored game-menu buttons/cards and stepped borders are original CSS; reference screenshots (pixel chess RPG, font/button/card sheets) were mood/UX inspiration only — no art, fonts, or assets copied from them.
+## Run locally
 
-Blueprint round assets: original 12x12 pixel icons (`src/components/PixelIcon.jsx`, technique inspired by Kenney CC0 pixel UI packs — no assets copied; Kenney: https://kenney.nl/assets/pixel-ui-pack, CC0), original study content (`src/lib/data.js`; opening move orders are standard chess theory, explanations written for Gambitra, puzzle solutions verified legal with chess.js).
+```bash
+git clone https://github.com/MikeyMadeIt/gambitra.git
+cd gambitra
+npm install
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Generate icons/OG assets, then build for production |
+| `npm run preview` | Preview the production build |
+| `npm test` | Validate all content — every opening/puzzle/lesson line is legal (chess.js), checkmate puzzles really mate, engine finds mate-in-1 |
+| `npm run lint` | Lint with oxlint |
+
+## Project structure
+
+```
+src/
+  App.jsx            # shell: top bar, mobile dock, routes
+  components/        # Board (2D), Board3D (Three.js), Piece, PixelIcon, ui primitives
+  pages/             # Home, Play, Study (puzzles/openings/academy), Analysis, Personal (library/settings)
+  lib/
+    data.js          # openings, puzzles, lessons (original content, test-verified)
+    engine.js        # built-in Play opponent
+    stockfish.js     # Stockfish worker wrapper
+    store.js         # localStorage state (games, stats, library)
+    sound.js         # original WebAudio chiptune SFX/music
+public/
+  engine/            # self-hosted Stockfish + GPL license
+  manifest.webmanifest, sw.js
+scripts/             # asset generation + QA audits
+tests/               # content validation (npm test)
+```
+
+## Feedback & contributing
+
+Found a bug or have an idea? [Open an issue](https://github.com/MikeyMadeIt/gambitra/issues) —
+templates are ready. Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Please run `npm test` before submitting — content changes must stay legal and verified.
+
+## Credits & licenses
+
+- **Gambitra code** — [MIT](LICENSE) © Michael Angelo Ricamata
+- **Chess pieces** — pixelated from the Cburnett Staunton set by Colin M.L. Burnett
+  (Wikimedia Commons), used under the BSD 3-clause license; credit retained in-app.
+- **Stockfish** — stockfish.js 10.0.2, GPL-3.0, self-hosted at `public/engine/`
+  with its license (`public/engine/Copying.txt`).
+  Source: https://github.com/nmrugg/stockfish.js
+- **Fonts** — Google Fonts under SIL OFL 1.1.
+- **Pixel icons, avatars, sounds, study content** — original to Gambitra.
+  Opening move orders are standard chess theory; explanations are written for Gambitra.
+- Tool selection cross-checked against
+  [ItzAshOffcl/awesome-webdev-resources](https://github.com/ItzAshOffcl/awesome-webdev-resources/) (MIT).
+
+---
+
+<div align="center">
+
+**[▶ Play Gambitra](https://gambitra.vercel.app)** — every move has a purpose.
+
+Built with AI assistance. Designed, directed, and play-tested by Michael.
+
+</div>
