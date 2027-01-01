@@ -1,5 +1,14 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
   - name: Play Gambitra
     url: https://gambitra.vercel.app
     about: Try the live app before reporting — your bug may already be fixed.
+  - name: Support & FAQ
+    url: https://github.com/MikeyMadeIt/gambitra/blob/main/SUPPORT.md
+    about: Quick answers about local data, backups, offline use, and engines.
+  - name: Roadmap
+    url: https://github.com/MikeyMadeIt/gambitra/blob/main/docs/ROADMAP.md
+    about: See what is shipped, what is next, and what is out of scope before requesting a feature.
+  - name: Security issue
+    url: https://github.com/MikeyMadeIt/gambitra/security/advisories/new
+    about: Report vulnerabilities privately — do not open a public issue with exploit details.

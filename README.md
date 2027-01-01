@@ -10,14 +10,40 @@ A local-first pixel chess arena — play, learn, practice, and analyze chess.
 No account. No sign-up. Your games, stats, streaks, and library save automatically on your device.
 
 [![Play Gambitra](https://img.shields.io/badge/▶_Play-gambitra.vercel.app-c9a227?style=for-the-badge)](https://gambitra.vercel.app)
-[![Version](https://img.shields.io/badge/version-7.0.0-2f6b4f?style=for-the-badge)](https://github.com/MikeyMadeIt/gambitra)
+[![Version](https://img.shields.io/badge/version-7.0.0-2f6b4f?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
-[Play now](https://gambitra.vercel.app) · [Report a bug](https://github.com/MikeyMadeIt/gambitra/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/MikeyMadeIt/gambitra/issues/new?template=feature_request.yml)
+[![GitHub stars](https://img.shields.io/github/stars/MikeyMadeIt/gambitra?style=flat-square&color=c9a227)](https://github.com/MikeyMadeIt/gambitra/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/MikeyMadeIt/gambitra?style=flat-square&color=2f6b4f)](https://github.com/MikeyMadeIt/gambitra/commits)
+[![Open issues](https://img.shields.io/github/issues/MikeyMadeIt/gambitra?style=flat-square)](https://github.com/MikeyMadeIt/gambitra/issues)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![PWA](https://img.shields.io/badge/PWA-installable-5a4fcf?style=flat-square)](https://gambitra.vercel.app)
+[![No account](https://img.shields.io/badge/account-not_required-success?style=flat-square)](#honest-notes)
+
+[![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Stockfish](https://img.shields.io/badge/Stockfish-real_engine-2f6b4f?style=flat-square)](#honest-notes)
+[![Three.js](https://img.shields.io/badge/Three.js-3D_board-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Vercel](https://img.shields.io/badge/Vercel-live-000000?style=flat-square&logo=vercel&logoColor=white)](https://gambitra.vercel.app)
+
+[Play now](https://gambitra.vercel.app) · [Report a bug](https://github.com/MikeyMadeIt/gambitra/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/MikeyMadeIt/gambitra/issues/new?template=feature_request.yml) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
 ---
+
+## Contents
+
+- [Why Gambitra?](#why-gambitra)
+- [What's inside](#whats-inside)
+- [Honest notes](#honest-notes)
+- [Tech stack](#tech-stack)
+- [Run locally](#run-locally)
+- [Project structure](#project-structure)
+- [Docs](#docs)
+- [Feedback & contributing](#feedback--contributing)
+- [Credits & licenses](#credits--licenses)
 
 ## Why Gambitra?
 
@@ -104,11 +130,23 @@ scripts/             # asset generation + QA audits
 tests/               # content validation (npm test)
 ```
 
+## Docs
+
+- 🗺️ [Roadmap](docs/ROADMAP.md) — shipped, next, and deliberately out of scope
+- 🏗️ [Architecture](docs/ARCHITECTURE.md) — principles, stack, data flow
+- 📝 [Changelog](CHANGELOG.md) — version history
+- 🆘 [Support](SUPPORT.md) — FAQ and where to ask
+- 🔒 [Security policy](SECURITY.md) — how to report vulnerabilities privately
+- 🤝 [Code of conduct](CODE_OF_CONDUCT.md)
+
 ## Feedback & contributing
 
 Found a bug or have an idea? [Open an issue](https://github.com/MikeyMadeIt/gambitra/issues) —
-templates are ready. Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
-Please run `npm test` before submitting — content changes must stay legal and verified.
+templates are ready. Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md)
+and the PR template checklist. Please run `npm test` before submitting —
+content changes must stay legal and verified.
+
+If Gambitra made your chess better, a ⭐ on the repo helps other players find it.
 
 ## Credits & licenses
 
